@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时代电气（688187.SH）研究报告</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>5 章 · 15 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">一、基本信息</a><a class="sblv3" href="#sec0">1、企业基本信息</a><a class="sblv3" href="#sec1">2、股权结构</a><a class="sblv3" href="#sec2">3、ST 风险分析</a><a class="sblv3" href="#sec3">4、运营情况</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">二、基本面分析（非ST·通用部分）</a><a class="sblv3" href="#sec4">1、业务拆解：六块业务，三种命运</a><a class="sblv3" href="#sec5">2、电网与 IGCT：从"卖器件"到"定路线"</a><a class="sblv3" href="#sec6">3、AI 电源（HVDC/SST）：从 0 到 1，但公司自己不肯给数字</a><a class="sblv3" href="#sec7">4、竞争格局：三条战线的对手完全不同</a><a class="sblv3" href="#sec8">5、产能与供需：8 英寸是全行业的瓶颈，也是时代电气的赌注</a><a class="sblv3" href="#sec9">6、与 ST 派瑞对比：同一赛道，两种生意</a><a class="sblv3" href="#sec10">7、估值：分部加总 800 亿，对现价 1.27 倍</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">三、情绪分析</a><a class="sblv3" href="#sec11">1、主板映射：三条主线都在，但都不是主线</a><a class="sblv3" href="#sec12">2、主题催化：新·大·强打分</a><a class="sblv3" href="#sec13">3、历史类似行为：异动符号是"功率半导体"，不是"电网"</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">四、技术分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">五、投资结论</a><a class="sblv3" href="#sec14">版本记录</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">时代电气（688187.SH）研究报告</h1>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>操作结论</td><td><strong>买入</strong></td></tr><tr><td>红线分类</td><td><span class="sttag sttag-teal"><a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225647837.PDF" target="_blank" rel="noopener">非ST·无退市风险</a></span></td></tr><tr><td>生死定级</td><td>不适用（非ST，经营与审计均无异常）</td></tr><tr><td>自救空间</td><td>不适用；对应表述为"重估空间"：净现金 186 亿占市值 29.6%，主业被市场按 10 倍定价</td></tr><tr><td>主要看点</td><td>IGCT 柔直换流阀（国内唯一同时具备芯片—模块—阀全链条，2026-06 张北 6.5kV/8kA 挂网）与 AI 电源 HVDC（双极+IGBT+SiC 已批量交付）两条 0→1 期权，尚未进入任何一份卖方盈利预测</td></tr><tr><td>潜在增长倍数</td><td><strong>约 1.27 倍</strong>（分部估值中枢 800 亿 ÷ 现市值 628 亿；保守档 1.01、乐观档 1.38）</td></tr><tr><td>基本面路径</td><td>非ST</td></tr><tr><td>版本与基准日</td><td>第 1 次修改 · 2026-11-29；研究基准日 2026-11-29；行情截止 2026-11-27 收盘（A 股 47.19 元、H 股 27.08 港元）</td></tr></tbody></table>
+<details class="fold"><summary>全篇时间口径与数据来源</summary><div class="fold-body">
+
+<table><thead><tr><th>口径</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>最新定期报告</td><td>2026 年三季报（2026-10-31 披露）</td><td>法定截止 10-31，已过即视为必披露</td></tr><tr><td>财务数据期别</td><td>26Q1—Q3 累计、26Q3 单季、26H1、2025A、2024A、2023A</td><td>正文逐处标注期别，未标者为 26Q1—Q3 累计</td></tr><tr><td>分板块收入</td><td>26H1（半年报口径）、2025A（年报口径）</td><td>三季报无分板块披露，不据月度数据外推</td></tr><tr><td>行情</td><td>A 股 2026-11-27 收盘 47.19 元；H 股 27.08 港元</td><td>腾讯行情接口；前复权月线用于分位与技术</td></tr><tr><td>股东户数</td><td>截至 2026-11-20，22783 户（A 股）</td><td>公司互动答复</td></tr><tr><td>派瑞对比数据</td><td>2025A、26Q1—Q3、2026-11-27 收盘</td><td>巨潮公告原文</td></tr><tr><td>未采用</td><td>财富号/雪球对特高压份额与订单的测算</td><td>仅作线索，正文标注"测算"</td></tr></tbody></table>
+<p>数据来源：巨潮资讯网公告原文（PDF 直链）、公司同花顺互动问答全量 355 条（2025-12-22 至 2026-11-27）、国家电网报、腾讯行情。已知异常：8 英寸 SiC 具体月产能与良率公司未披露，正文不填数；特高压单条线路器件价值量公司明确"无法测算"，凡出现单线价值量均为第三方测算。</p>
+
+</div></details>
+<h2 id="chap0">一、基本信息</h2>
+<p><strong>结论：这不是一家"轨交设备公司"，而是一个"用轨交现金流养三条半导体产线"的央企平台——问题不在技术，在于技术都长在了回报率最低的业务上。</strong> 26Q1—Q3 营收 208.18 亿元、归母 28.05 亿元，增速仅 10.56% 与 3.11%；而同期半导体板块收入增长 13.43%，26H1 半导体子公司净利却腰斩 52.14%。收入在长、利润不动，是这份报表的全部矛盾。</p>
+<h3 id="sec0">1、企业基本信息</h3>
+<p><strong>结论：身份是"中车系央企高端装备平台"，但收入结构已经变了——新兴装备占 41.53%，这家公司不再能用"轨交设备"给它定价。</strong> 2026 年半年报的分板块口径下，轨交占比回落到 57.99%（同比 +1.41pct），新兴装备因新能源塌方占比下降 1.41pct，<strong>结构没有向"高科技"倾斜，反而向"传统基建"回摆</strong>，这是市场杀估值的直接理由。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>公司全称</td><td>株洲中车时代电气股份有限公司（2005 年由中车株洲所牵引电气业务改制设立）</td></tr><tr><td>A 股上市</td><td>2021-09-07 科创板，首发募资约 75.6 亿元（含超募）</td></tr><tr><td>H 股上市</td><td>2006-12 港交所（03898.HK），2026 年为 H 股上市二十周年</td></tr><tr><td>注册地/办公地</td><td>湖南省株洲市</td></tr><tr><td>所属行业</td><td>轨道交通装备（申万：轨交设备Ⅱ）</td></tr><tr><td>主营业务</td><td>"器件+系统+整机"：轨交牵引变流与网络控制、轨道工程机械、通信信号；功率半导体（晶圆—模块—装置）、新能源汽车电驱、新能源变流、海工装备、工业变流、传感器</td></tr><tr><td>总股本</td><td>13.307 亿股（A 股 8.689 亿 + H 股 4.618 亿）</td></tr><tr><td>最新市值</td><td>A 股口径 627.96 亿元；H 股口径 360.35 亿港元</td></tr></tbody></table>
+<p>收入结构（26H1）：轨交 75.80 亿元占 57.99%，新兴装备 54.28 亿元占 41.53%，其他 0.63 亿元（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF" target="_blank" rel="noopener">2026 年半年度报告</a>）。</p>
+<h3 id="sec1">2、股权结构</h3>
+<p><strong>结论：国务院国资委—中车集团—中车株洲所的三级控股，45.12% 的绝对控制权决定了"市值管理诉求弱、分红刚性、关联交易占比高"三个特征同时存在。</strong> 前五大客户中关联方销售 107.99 亿元、占 2025 年营收 37.62%，这是估值折价的来源之一，也是订单稳定性的来源。</p>
+<table><thead><tr><th>股东</th><th>性质</th><th>持股比例（26Q3 末）</th></tr></thead><tbody><tr><td>中车株洲电力机车研究所</td><td>国有法人</td><td>45.12%</td></tr><tr><td>HKSCC NOMINEES LIMITED</td><td>境外法人（H 股名义持有人）</td><td>34.61%</td></tr><tr><td>中国诚通控股集团</td><td>国有法人</td><td>1.00%</td></tr><tr><td>中车株洲电力机车</td><td>国有法人</td><td>0.75%</td></tr><tr><td>中国铁建高新装备</td><td>国有法人</td><td>0.74%</td></tr><tr><td>香港中央结算（陆股通）</td><td>境外法人</td><td>0.70%</td></tr><tr><td>华夏上证科创板 50ETF</td><td>基金</td><td>0.66%</td></tr><tr><td>汇添富双利增强债券</td><td>基金</td><td>0.49%</td></tr></tbody></table>
+<table><thead><tr><th>项目</th><th>数值</th><th>日期</th></tr></thead><tbody><tr><td>A 股股东户数</td><td>22783 户</td><td>2026-11-20</td></tr><tr><td>年初股东户数</td><td>17926 户</td><td>2026-02-27</td></tr><tr><td>户数峰值</td><td>30225 户</td><td>2026-06-30</td></tr><tr><td>实控人</td><td>国务院国资委（中国中车合计间接持股 49.77%）</td><td>2025-12-31</td></tr><tr><td>质押/冻结</td><td>控股股东无质押、无冻结</td><td>26Q3</td></tr></tbody></table>
+<p>股东户数在 5—6 月股价冲高时从 1.98 万户暴增至 3.02 万户（+53%），7 月股价跌 32% 后回落至 2.28 万户——<strong>这是一次典型的"高位散户接盘、机构撤离"</strong>，当前户数仍比年初高 27%，筹码结构比 2 月更差（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）。</p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="A 股股东户数（户）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">A 股股东户数（户）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">8463</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">16926</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">25389</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">33852</text><polyline points="70.0,137.5 127.8,135.3 191.9,125.4 253.9,86.9 317.9,57.6 379.9,70.9 443.9,79.9 508.0,90.7 570.0,101.1 634.0,105.9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="137.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="127.5" font-size="10.5" fill="#334155" text-anchor="middle">17926</text><circle cx="127.8" cy="135.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="127.8" y="125.3" font-size="10.5" fill="#334155" text-anchor="middle">18259</text><circle cx="191.9" cy="125.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="191.9" y="115.4" font-size="10.5" fill="#334155" text-anchor="middle">19784</text><circle cx="253.9" cy="86.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="253.9" y="76.9" font-size="10.5" fill="#334155" text-anchor="middle">25716</text><circle cx="317.9" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="317.9" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">30225</text><circle cx="379.9" cy="70.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="379.9" y="60.9" font-size="10.5" fill="#334155" text-anchor="middle">28169</text><circle cx="443.9" cy="79.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="443.9" y="69.9" font-size="10.5" fill="#334155" text-anchor="middle">26788</text><circle cx="508.0" cy="90.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="508.0" y="80.7" font-size="10.5" fill="#334155" text-anchor="middle">25132</text><circle cx="570.0" cy="101.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="570.0" y="91.1" font-size="10.5" fill="#334155" text-anchor="middle">23521</text><circle cx="634.0" cy="105.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="95.9" font-size="10.5" fill="#334155" text-anchor="middle">22783</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/02</text><text x="127.8" y="272" font-size="11" fill="#334155" text-anchor="middle">26/03</text><text x="253.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/05</text><text x="317.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/06</text><text x="379.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/07</text><text x="443.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/08</text><text x="570.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/10</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/11</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">公司互动答复</figcaption></figure></p>
+<p>上图读数：户数与股价同向冲高、反向回落，5—6 月的增量筹码成本集中在 55—67 元区间，构成当前 47 元上方的第一层套牢盘。</p>
+<details class="fold"><summary>股权沿革与治理变动</summary><div class="fold-body">
+
+<table><thead><tr><th>时间</th><th>事件</th><th>要点</th></tr></thead><tbody><tr><td>2006-12</td><td>H 股上市</td><td>中车株洲所控股，H 股为唯一融资平台</td></tr><tr><td>2021-09</td><td>A 股科创板上市</td><td>募资投向 IGBT 二期、SiC、轨交装备研发</td></tr><tr><td>2024-12 至 2025-06</td><td>H 股回购注销</td><td>回购 5359.17 万股，金额 16.55 亿港元</td></tr><tr><td>2026-02-10 至 06-25</td><td>第二轮 H 股回购注销</td><td>回购 2724.50 万股，金额 10.26 亿港元</td></tr><tr><td>2026-06-26</td><td>股东会通过 H 股回购一般性授权</td><td>截至 11-27 尚未启动新一轮，属"已授权未使用"</td></tr><tr><td>2026-07-31</td><td>设 IGCT 合资公司</td><td>出资 1.92 亿元持股 67%，股东含怀柔实验室、清华控股、南方电网新型电力系统研究院</td></tr><tr><td>2026-11-27</td><td>董事长更替</td><td>李东林辞任（原任期至 2029-06-25），尚敬接任董事长兼法定代表人</td></tr></tbody></table>
+<p>管理层：尚敬为国家中青年科技创新领军人才、万人计划入选者，国家技术发明二等奖 1 项；总经理徐绍龙为牵引传动与新能源系统技术学科核心代表。<strong>管理层全部为技术派出身，无资本运作背景——这解释了"技术领先、市值滞后"的长期特征</strong>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-11-28/1225692654.PDF" target="_blank" rel="noopener">董事长辞任公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF" target="_blank" rel="noopener">2026 年半年度报告</a>）。</p>
+
+</div></details>
+<h3 id="sec2">3、ST 风险分析</h3>
+<p><strong>不适用。</strong> 公司非 ST/\*ST，无退市风险警示情形。</p>
+<table><thead><tr><th>排除项</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td>净资产为负</td><td>❌ 不存在</td><td>26Q3 末归母权益 428.90 亿元</td></tr><tr><td>违规占用/违规担保</td><td>❌ 不存在</td><td>毕马威 2025 年度专项说明无异常</td></tr><tr><td>最新审计意见非标</td><td>❌ 不存在</td><td>2025 年度标准无保留意见</td></tr><tr><td>内控审计非标</td><td>❌ 不存在</td><td>2025 年度内控审计标准无保留</td></tr><tr><td>违规信披/立案</td><td>❌ 不存在</td><td>无立案、无监管措施</td></tr><tr><td>重大违法强制退市</td><td>❌ 不存在</td><td>无相关情形</td></tr></tbody></table>
+<h3 id="sec3">4、运营情况</h3>
+<p><strong>结论：利润表"增收不增利"，资产负债表"应收账款 145.75 亿元 + 存货 97.91 亿元"两项合计相当于 1.9 个半年度营收，这是央企对国铁/城轨结算模式的必然结果，但也意味着任何一次交付节奏错位都会直接砸现金流——26Q1—Q3 经营现金流已转负 2.10 亿元。</strong></p>
+<table><thead><tr><th>财务项（亿元）</th><th>2023A</th><th>2024A</th><th>2025A</th><th>26H1</th><th>26Q1—Q3</th></tr></thead><tbody><tr><td>营业收入</td><td>219.62</td><td>249.09</td><td>287.03</td><td>130.71</td><td>208.18</td></tr><tr><td>同比</td><td>—</td><td>+13.42%</td><td>+15.23%</td><td>+7.01%</td><td>+10.56%</td></tr><tr><td>归母净利</td><td>30.41</td><td>37.03</td><td>40.97</td><td>17.12</td><td>28.05</td></tr><tr><td>同比</td><td>—</td><td>+21.76%</td><td>+10.64%</td><td>+2.44%</td><td>+3.11%</td></tr><tr><td>扣非净利</td><td>25.95</td><td>32.26</td><td>39.00</td><td>未披露</td><td>27.21</td></tr><tr><td>毛利率</td><td>未取</td><td>32.48%</td><td>33.43%</td><td>32.81%</td><td>未披露</td></tr><tr><td>加权 ROE</td><td>未取</td><td>9.31%</td><td>9.81%</td><td>3.96%</td><td>6.50%</td></tr><tr><td>经营现金流</td><td>27.68</td><td>33.61</td><td>39.65</td><td>14.81</td><td>-2.10</td></tr></tbody></table>
+<p>26Q3 单季：营收 77.47 亿元（+17.10%）、归母 10.93 亿元（+4.18%）、扣非 10.79 亿元（+5.18%）——<strong>单季收入增速是近两年最高，利润增速仍是个位数，量增价减的结构没有任何改善</strong>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225647837.PDF" target="_blank" rel="noopener">2026 年第三季度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-03-28/1225041946.PDF" target="_blank" rel="noopener">2025 年年度报告</a>）。</p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="营业收入（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">营业收入（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">82.88</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">165.76</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">248.64</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">331.52</text><polyline points="134.5,108.3 279.5,88.7 424.5,63.5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="424.5,63.5 569.5,57.6" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/><circle cx="134.5" cy="108.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="134.5" y="98.3" font-size="10.5" fill="#334155" text-anchor="middle">219.62</text><circle cx="279.5" cy="88.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="279.5" y="78.7" font-size="10.5" fill="#334155" text-anchor="middle">249.09</text><circle cx="424.5" cy="63.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="424.5" y="53.5" font-size="10.5" fill="#334155" text-anchor="middle">287.03</text><circle cx="569.5" cy="57.6" r="3.6" fill="#fff" stroke="#f59e0b" stroke-width="2"/><text x="569.5" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">296</text><text x="134.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2023</text><text x="279.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2024</text><text x="424.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2025</text><text x="569.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2026E</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">年报、券商一致预期</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="归母净利润（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">归母净利润（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">12.26</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">24.53</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">36.79</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">49.06</text><polyline points="134.5,117.6 279.5,87.9 424.5,70.3" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="424.5,70.3 569.5,57.6" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/><circle cx="134.5" cy="117.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="134.5" y="107.6" font-size="10.5" fill="#334155" text-anchor="middle">30.41</text><circle cx="279.5" cy="87.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="279.5" y="77.9" font-size="10.5" fill="#334155" text-anchor="middle">37.03</text><circle cx="424.5" cy="70.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="424.5" y="60.3" font-size="10.5" fill="#334155" text-anchor="middle">40.97</text><circle cx="569.5" cy="57.6" r="3.6" fill="#fff" stroke="#f59e0b" stroke-width="2"/><text x="569.5" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">43.8</text><text x="134.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2023</text><text x="279.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2024</text><text x="424.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2025</text><text x="569.5" y="272" font-size="11" fill="#334155" text-anchor="middle">2026E</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">年报、券商一致预期</figcaption></figure></p>
+<p>两张图放一起读：营收三年复合 14.3%，归母三年复合 16.0%，但 2026 年双双降到 3%—7%——<strong>增速的拐点发生在 2026 年，诱因是新能源板块塌方与半导体利润腰斩，不是轨交基本盘</strong>。</p>
+<table><thead><tr><th>资产项（亿元）</th><th>26H1 末</th><th>2025 末</th><th>变动</th></tr></thead><tbody><tr><td>货币资金</td><td>50.15</td><td>67.14</td><td>-25.3%</td></tr><tr><td>交易性金融资产</td><td>15.01</td><td>10.00</td><td>+50.0%</td></tr><tr><td>一年内到期非流动资产</td><td>30.19</td><td>11.32</td><td>+166.7%</td></tr><tr><td>其他非流动资产（大额存单）</td><td>98.64</td><td>112.52</td><td>-12.3%</td></tr><tr><td>应收账款</td><td>145.75</td><td>122.57</td><td>+18.9%</td></tr><tr><td>存货</td><td>97.91</td><td>87.06</td><td>+12.5%</td></tr><tr><td>固定资产</td><td>124.83</td><td>113.95</td><td>+9.6%</td></tr><tr><td>在建工程</td><td>24.10</td><td>34.63</td><td>-30.4%</td></tr><tr><td>合同负债</td><td>10.97</td><td>12.12</td><td>-9.5%</td></tr><tr><td>资产总计</td><td>708.94</td><td>720.84</td><td>-1.6%</td></tr></tbody></table>
+<p>现金类资产合计 194.0 亿元（货币+交易性金融+一年内到期+大额存单），有息负债约 7.8 亿元（短期借款+长期借款+一年内到期非流动负债），<strong>净现金 186.2 亿元，占 A 股市值 29.6%、占 H 股市值 51.7%</strong>。这是全篇估值的基石：扣掉净现金，主业只卖 442 亿元，对应 2026 年预测归母 43.8 亿元＝10.1 倍（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF" target="_blank" rel="noopener">2026 年半年度报告</a>）。</p>
+<p><strong>重要子公司：株洲中车时代半导体</strong>（26H1）总资产 187.40 亿元、净资产 119.69 亿元、营收 27.06 亿元、净利 2.12 亿元——净资产占母公司 27.9%，净利只贡献 12.4%，<strong>ROE 仅 1.77%（半年）</strong>，是全公司资产回报率最低的一块。</p>
+<h2 id="chap1">二、基本面分析（非ST·通用部分）</h2>
+<h3 id="sec4">1、业务拆解：六块业务，三种命运</h3>
+<p><strong>结论：轨交是"现金牛但增速见顶"，半导体是"战略资产但利润塌方"，汽车/新能源/工业是"规模换不来利润"，只有海洋是"小而美的真龙头"。</strong> 六块业务 2025 年合计 287 亿元收入，真正贡献利润的只有轨交一块（估算占净利 70% 以上）。</p>
+<table><thead><tr><th>板块</th><th>2025A 收入</th><th>同比</th><th>26H1 收入</th><th>同比</th><th>26H1 毛利率</th><th>判断</th></tr></thead><tbody><tr><td>轨交合计</td><td>158.06</td><td>+7.99%</td><td>75.80</td><td>+9.67%</td><td>41.27%</td><td>现金牛，增速 8%</td></tr><tr><td>其中：轨交电气装备</td><td>121.06</td><td>+10.15%</td><td>62.38</td><td>+13.11%</td><td>—</td><td>牵引变流，动车份额约 50%</td></tr><tr><td>轨道工程机械</td><td>18.99</td><td>+0.39%</td><td>5.90</td><td>+4.68%</td><td>—</td><td>大修计划驱动，波动大</td></tr><tr><td>通信信号</td><td>11.49</td><td>+4.02%</td><td>5.44</td><td>+15.67%</td><td>—</td><td>城轨信号首单突破</td></tr><tr><td>其他轨交</td><td>6.52</td><td>+0.26%</td><td>2.08</td><td>-42.70%</td><td>—</td><td>收缩</td></tr><tr><td>新兴装备合计</td><td>127.80</td><td>+26.35%</td><td>54.28</td><td>+3.50%</td><td>21.20%</td><td>增速失速</td></tr><tr><td>其中：半导体</td><td>53.60</td><td>+30.43%</td><td>26.99</td><td>+11.69%</td><td>未披露</td><td>利润腰斩</td></tr><tr><td>汽车</td><td>32.68</td><td>+27.22%</td><td>14.64</td><td>+46.50%</td><td>未披露</td><td>增收不增利</td></tr><tr><td>新能源</td><td>24.01</td><td>+17.93%</td><td>3.67</td><td>-64.99%</td><td>未披露</td><td>塌方</td></tr><tr><td>海洋</td><td>10.30</td><td>+19.11%</td><td>5.53</td><td>+30.76%</td><td>未披露</td><td>真龙头</td></tr><tr><td>工业</td><td>7.21</td><td>+34.61%</td><td>3.45</td><td>-3.74%</td><td>未披露</td><td>平稳</td></tr></tbody></table>
+<p><strong>四个必须看清的结构事实：</strong></p>
+<p>（1）<strong>新能源板块 -64.99% 是本期最大超预期利空</strong>。公司自己的解释是"2026H1 国内光伏新增装机 72.07GW、同比下滑约 66%，终端项目开工节奏放缓导致新签订单转化为收入规模收缩"（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）。换言之，这不是份额丢失，是行业总量腰斩——但结果一样：2025 年 24.01 亿元的新能源收入，2026 年只剩个位数。</p>
+<p>（2）<strong>半导体收入还在增长（26Q1—Q3 44.50 亿元、+13.43%），利润却从 4.42 亿元掉到 2.12 亿元（26H1）</strong>。三个原因公司说得很清楚：汽车/新能源 IGBT 价格战、金属材料涨价、中低压产线转固折旧增加、补贴收入大幅下降。26H1 固定资产折旧 7.43 亿元、同比多提 2.19 亿元——<strong>折旧是刚性的，价格是弹性的，这个剪刀差要等到涨价完全落地才能修复</strong>。</p>
+<p>（3）<strong>汽车板块 +46.50% 是靠商用车（一汽解放）和乘用车项目突破换来的，代价是低毛利</strong>。26H1 电控装机 27.33 万套、市占 4.8%、排名第 7；定子 24.92 万套、市占 3.6%、第 7；而乘用车功率模块市占 14%、排名第 2。<strong>同一家公司，做模块是第二，做电驱是第七——器件强、总成弱，这是能力边界，不是投入不足。</strong></p>
+<p>（4）<strong>海洋板块被严重低估</strong>。子公司英国 SMD 是全球深海作业机器人（ROV）第二大设计制造商，水下挖沟机器人在海底自推进式挖沟、缆线敷设领域占全球半壁市场；船舶大功率电推与轴发累计交付各近 100 船套。26H1 收入 5.53 亿元（+30.76%），是唯一"高增速+高壁垒+全球份额"三占的业务（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）。</p>
+<details class="fold"><summary>半导体板块五年轨迹与关键节点</summary><div class="fold-body">
+
+<table><thead><tr><th>年份</th><th>时代半导体收入（亿元）</th><th>净利（亿元）</th><th>净利率</th><th>关键事件</th></tr></thead><tbody><tr><td>2021</td><td>13.10</td><td>未取</td><td>—</td><td>IGBT 二期爬产</td></tr><tr><td>2024</td><td>41.10（板块口径）</td><td>未取</td><td>27.33%（公司口径）</td><td>价格战初起</td></tr><tr><td>2025</td><td>55.32</td><td>9.26</td><td>16.74%</td><td>三期宜兴 6 月达产、满产</td></tr><tr><td>26H1</td><td>27.06</td><td>2.12</td><td>7.83%</td><td>折旧+价格+补贴三重挤压</td></tr><tr><td>26Q1—Q3</td><td>44.50</td><td>未披露</td><td>—</td><td>7 月发出调价函</td></tr></tbody></table>
+<p>净利率从 27.33% 降到 7.83%，用了两年。<strong>这不是周期波动，是"产能扩张 + 价格战 + 折旧前置"三件事同时发生</strong>——三期宜兴 2025-06 才达产，折旧从达产那天开始全额计提，而价格战恰好也在 2025 年打到最狠。2026 年 7 月的调价函是拐点的第一个信号，但要看到报表上的净利率回升，最快是 2026Q4（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF" target="_blank" rel="noopener">2026 年半年度报告</a>）。</p>
+
+</div></details>
+<h3 id="sec5">2、电网与 IGCT：从"卖器件"到"定路线"</h3>
+<p><strong>结论：这是全公司最值钱、也最被误读的一块。市场把它当成"特高压晶闸管 22% 份额的二供"，实际上时代电气是国内唯一同时具备 IGCT 芯片、模块、换流阀全链条能力的企业（派瑞强在器件、许继强在阀），而 IGCT 决定的是柔直路线能不能替代常规直流。</strong> 一旦柔直成为十五五主流，价值量不是"份额提升"，是"单条线路器件价值翻倍"。</p>
+<p><strong>三条路线要分开算：晶闸管吃的是常规直流的存量，IGBT/IGCT 吃的是柔直的增量，只有后者能带来单线价值量的跃升。</strong></p>
+<details class="fold"><summary>三条技术路线的分工与 IGCT 里程碑</summary><div class="fold-body">
+
+<p>（1）<strong>常规直流（LCC）用晶闸管</strong>——派瑞股份 65% 以上份额、时代电气为二供，单条线路器件价值量低（晶闸管占换流阀成本约 30%），技术成熟、增量有限。</p>
+<p>（2）<strong>柔性直流（VSC）用 IGBT 或 IGCT</strong>——IGBT 路线（时代电气 3300V—6500V 国内份额约 50%，全球仅 4 家可量产 6500V）已批量应用；IGCT 路线是"更低成本、更低损耗、可关断"，被行业视为柔直的下一代主力器件。</p>
+<p>（3）<strong>IGCT 的产业化进度，2026 年是分水岭</strong>：</p>
+<table><thead><tr><th>时间</th><th>事件</th><th>主体</th><th>意义</th></tr></thead><tbody><tr><td>2025-12-28</td><td>世界首台 IGCT 混合换相换流阀（HCC）河南灵宝背靠背投运，120kV/360MW，核心为 8kV/3kA 逆阻型 IGCT</td><td>派瑞股份供器件</td><td>从"半控"到"全控"，根治换相失败</td></tr><tr><td>2026-06-15</td><td>张北柔直国产化 IGCT 模块挂网试运行，额定 6.5kV、最大可关断 8kA</td><td>时代电气</td><td>目前功率等级最高的 IGCT 器件，补齐柔直"卡脖子"</td></tr><tr><td>2026-07-31</td><td>设合资公司，出资 1.92 亿元持股 67%，股东含怀柔实验室、清华控股、南方电网研究院、怀柔科学城</td><td>时代电气</td><td>"央企+实验室+高校+客户+政府"五维架构</td></tr><tr><td>2026 年内</td><td>6.5kV/8kA IGCT 柔直换流阀通过国家级鉴定（许继牵头、清华、南网超高压）</td><td>许继+时代电气器件</td><td>核心性能国际领先</td></tr></tbody></table>
+<p>（依据：<a href="https://data.cloud.m.sgcctop.com/portal/omp/clt/resource/web/H5/dianwangnews/newsDetail.html?channelNodeId=2024&amp;contId=1001200754&amp;excludeContId=1001200817" target="_blank" rel="noopener">国家电网报·张北柔直国产模块挂网</a>、<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）</p>
+
+</div></details>
+<p><strong>这条线的估值含义要算清楚：</strong> 常规直流换流阀单条价值约 16 亿元（第三方测算），柔直同容量阀价格是常规阀的 3—4 倍；器件占换流阀 30%—40%。若十五五新建直流 20—25 条、其中柔直/混合 6—8 条，柔直器件市场约 6—8 条 ×（48—64 亿元阀）× 35% ≈ 100—180 亿元，时代电气若拿到 30%—50%，对应 30—90 亿元收入、分摊五年即每年 6—18 亿元——<strong>相当于当前半导体板块收入的 10%—30%，但毛利率是 50% 以上量级</strong>。</p>
+<p>这条测算的三处不确定必须写明：① 柔直/IGCT 的路线占比是券商预测，国网未公开确认；② 单条线路器件价值量公司明确回复"无法测算"，各线路差异极大；③ IGCT 的竞争对手不止派瑞，还有 ABB、以及西电/许继自研。</p>
+<h3 id="sec6">3、AI 电源（HVDC/SST）：从 0 到 1，但公司自己不肯给数字</h3>
+<p><strong>结论：HVDC 是真实订单（双极+IGBT+SiC 已在国内外数据中心批量交付），SST 还只是"研究跟进"。市场把两条腿当成一条，这是预期差的方向——但也是风险的来源。</strong> 公司在这件事上的措辞从 2026 年 3 月的"少量双极器件应用于数据中心机房"升级到 8 月的"已获得批量订单并在持续交付"，<strong>八个月的口径变化是这条线从 L1 走到 L3 的完整证据链</strong>。</p>
+<details class="fold"><summary>HVDC/SST 口径演变（全量互动问答梳理）</summary><div class="fold-body">
+
+<table><thead><tr><th>时间</th><th>公司原话（节选）</th><th>判读</th></tr></thead><tbody><tr><td>2026-03-12</td><td>"少量双极器件应用于数据中心机房设备中，正在持续关注 AI 服务器电源需求"</td><td>L1 概念布局</td></tr><tr><td>2026-05-21</td><td>"对公司目前业务暂未产生较大影响"（回答 800V HVDC 需求影响）</td><td>明确否认短期弹性</td></tr><tr><td>2026-06-18</td><td>"双极产品、IGBT 产品在 HVDC 领域已获得批量订单并在持续交付"</td><td>L3 落地</td></tr><tr><td>2026-08-24</td><td>同上；并确认"相关收入占比较小，暂无业务指引"</td><td>L3 但拒绝量化</td></tr><tr><td>2026-11-27</td><td>同上；新增"针对 SST 领域，公司也在积极研究跟进"</td><td>SST 仍为 L2</td></tr></tbody></table>
+<p>关键细节：公司明确"HVDC 相关收入已体现在半导体板块营收中"，且"公司在国内输配电领域市占率约 50%"，"具备 650V—6500V 完整产品型谱"。<strong>这意味着 HVDC 不是新业务，是既有高压器件能力的新出口——边际成本低、边际利润高，但收入体量在 2026 年仍不足以单独披露</strong>（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）。</p>
+<p>SST 必须打折看：公司在 6 月被问及"与特锐德算电岛 SST 合作"时，回答是"正在持续关注数据中心、SST 等领域需求"，11 月才补一句"积极研究跟进"。<strong>特锐德公开宣传用了时代半导体的 SiC 模块，但公司从未在公告层面确认订单规模——这是典型的"客户先宣传、公司不背书"，只能作线索</strong>。</p>
+
+</div></details>
+<h3 id="sec7">4、竞争格局：三条战线的对手完全不同</h3>
+<p><strong>结论：轨交是"无对手"（国产化率决定的），功率半导体是"打不完的对手"（国内 20 余家扩产），IGCT 是"刚开局的对手"（派瑞、ABB、西电系）。三条战线的估值上限完全不同，混在一起看就会得出错误结论。</strong></p>
+<table><thead><tr><th>战线</th><th>公司位置</th><th>主要对手</th><th>份额</th><th>竞争性质</th></tr></thead><tbody><tr><td>轨交牵引变流</td><td>国内第一</td><td>西门子、阿尔斯通、庞巴迪（存量替换）</td><td>动车约 50%、城轨连续 14 年第一</td><td>资质+业绩壁垒，价格战弱</td></tr><tr><td>高压 IGBT/晶闸管（电网）</td><td>国内第一梯队</td><td>英飞凌、ABB、派瑞（晶闸管）</td><td>新型电力系统器件过半</td><td>资质壁垒高，毛利率高</td></tr><tr><td>中低压 IGBT（车规/光储）</td><td>国内第二（模块）</td><td>英飞凌、斯达、士兰微、华润微、比亚迪半导体、扬杰</td><td>乘用车模块 14%</td><td>价格战主战场</td></tr><tr><td>SiC</td><td>追赶者</td><td>意法、英飞凌、Wolfspeed、三安、天岳（衬底）</td><td>未披露</td><td>产能爬坡期，8 英寸卡位</td></tr><tr><td>IGCT</td><td>国内唯一全链条</td><td>派瑞、ABB</td><td>未披露</td><td>路线之争，先发优势</td></tr><tr><td>深海 ROV</td><td>全球第二</td><td>TechnipFMC、Forum</td><td>挖沟铺缆全球半壁</td><td>技术+业绩壁垒</td></tr></tbody></table>
+<p><strong>中低压 IGBT 是最该被看空的一块</strong>：2026 年全行业 22 家以上厂商涨价、三轮调价，斯达半导 26H1 归母 0.65 亿元（-76.4%）、士兰微营业利润 4.27 亿元（+161%）——<strong>同一个涨价周期，有人利润翻倍、有人腰斩，差别不在价格，在成本结构（IDM vs Fabless）与赛道卡位（AI 电源 vs 车规）</strong>（依据：<a href="https://news.qq.com/rain/a/20261105A0DJF000" target="_blank" rel="noopener">腾讯新闻·功率半导体业绩兑现之年</a>）。时代电气是 IDM，成本端有优势，但车规占比高、调价慢，所以 2026 年是"受益最晚的那一个"。</p>
+<h3 id="sec8">5、产能与供需：8 英寸是全行业的瓶颈，也是时代电气的赌注</h3>
+<p><strong>结论：2026—2027 年 8 英寸产能负增长、稼动率 85%—90%、代工价涨 5%—20%，这是十年来最有利于 IDM 的供需格局；时代电气三条产线全部满产/爬坡，理论上是最佳受益者——但它的利润被折旧吃掉，这是"产能正确、时点错误"。</strong></p>
+<details class="fold"><summary>供需数据与产能明细</summary><div class="fold-body">
+
+<ul><li><strong>供给</strong>：TrendForce 数据，全球 8 英寸晶圆产能 2026 年同比 -2.4%，2027H1 前维持负增长；前十大代工厂 8 英寸稼动率从 2025 年 80% 升至 2026 年 88%—90%；部分晶圆厂代工价上调 5%—20%，封测涨价近 30%。</li><li><strong>需求</strong>：AI 数据中心（TI 数据中心业务 26Q1 同比 +90%、英飞凌预计 2027 财年 AI 电源收入约 25 亿欧元）、新能源车 800V、光储。</li><li><strong>时代电气产能</strong>：IGBT 一期、二期、三期宜兴芯片线满产（三期 2025-06 达产）；株洲三期 8 英寸 SiC 2025-12 拉通，2027 年中达第一阶段设计产能；6 英寸 SiC 年产 2.5 万片；6 英寸双极器件线（晶闸管/IGCT）。</li><li><strong>产销</strong>：2025 年半导体器件生产 706.12 万只（+33.55%）、销售 688.28 万只（+31.52%）、库存 69.03 万只（+15.07%）。</li></ul>
+
+</div></details>
+<p><strong>真正的风险在折旧</strong>：26H1 固定资产折旧 7.43 亿元（+2.19 亿元），公司在互动中承认"随着固定资产投入和转固的持续推进，固定资产折旧还将持续增加"——<strong>折旧高点未到，2027 年株洲 SiC 达产后还有一波</strong>（依据：<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>、<a href="https://news.qq.com/rain/a/20261105A0DJF000" target="_blank" rel="noopener">腾讯新闻</a>）。</p>
+<h3 id="sec9">6、与 ST 派瑞对比：同一赛道，两种生意</h3>
+<p><strong>结论：派瑞是"高毛利、小体量、纯电网"的器件商，时代电气是"低毛利、大体量、全谱系"的平台商。派瑞的毛利率是时代电气的 2.9 倍，但派瑞的营收只有时代电气的 0.9%——这两家公司不能互相替代，只能在 IGCT 这一个点上正面相遇。</strong></p>
+<table><thead><tr><th>维度</th><th>时代电气 688187</th><th>ST 派瑞 300831</th><th>差异含义</th></tr></thead><tbody><tr><td>2025A 营收</td><td>287.03 亿元</td><td>1.87 亿元（-12.61%）</td><td>153 倍</td></tr><tr><td>2025A 归母</td><td>40.97 亿元</td><td>0.44 亿元（-37.99%）</td><td>93 倍</td></tr><tr><td>26Q1—Q3 营收</td><td>208.18 亿元（+10.56%）</td><td>1.39 亿元（+74.06%）</td><td>增速反向</td></tr><tr><td>26Q1—Q3 归母</td><td>28.05 亿元（+3.11%）</td><td>0.36 亿元（+543.33%）</td><td>派瑞低基数反弹</td></tr><tr><td>毛利率</td><td>33.43%（2025A）</td><td>62.01%（2024A）</td><td>派瑞高 28.6pct</td></tr><tr><td>净利率</td><td>14.27%（2025A）</td><td>23.59%（2025A）</td><td>派瑞高 9.3pct</td></tr><tr><td>市值</td><td>627.96 亿元</td><td>34.85 亿元</td><td>18 倍</td></tr><tr><td>PE（TTM）</td><td>15.02</td><td>46.82</td><td>派瑞贵 2.1 倍</td></tr><tr><td>PB</td><td>1.46</td><td>3.56</td><td>派瑞贵 1.4 倍</td></tr><tr><td>股价（2026-11-27）</td><td>47.19 元（+5.45%）</td><td>10.89 元（+7.93%）</td><td>—</td></tr><tr><td>ST 状态</td><td>非 ST</td><td>处罚 ST（信披虚假记载）</td><td>派瑞有退市风险敞口</td></tr></tbody></table>
+<p><strong>三个关键对比结论：</strong></p>
+<p>（1）<strong>毛利差距来自"卖什么"而不是"谁更强"</strong>。派瑞收入以高压晶闸管（特高压阀芯）为主，客户只有国网系换流阀厂，属于"认证壁垒极高、年需求有限、价格不敏感"的利基市场；时代电气的半导体收入 60% 以上是中低压器件（车规/光储），是价格战正面战场。<strong>用毛利率评判两家公司的技术高低，是拿白酒的毛利率去比啤酒。</strong></p>
+<p>（2）<strong>派瑞的利润弹性来自"会计时点"，不是"能力提升"</strong>。26Q1 营收 0.48 亿元（+339%）、归母 0.16 亿元（+2218%），主因是 2025 年被延迟确认的项目在 2026Q1 完成验收回补——这正是它被处罚的那件事的会计另一面：2024 年报虚减、2025 半年报虚增、2026 年回补。<strong>这家公司的季度报表没有趋势性，只有节点性。</strong></p>
+<p>（3）<strong>IGCT 是两家唯一正面相遇的战场，且分工已经形成</strong>：派瑞供 8kV/3kA 逆阻型 IGCT（灵宝 HCC，全球首台商用），时代电气供 6.5kV/8kA IGCT（张北柔直挂网，功率等级最高）并向下做模块与阀。<strong>时代电气的优势是"芯片—模块—装置—系统"全链条，派瑞的优势是"晶闸管存量份额 65% + 国网体系内 20 年关系"。短期派瑞拿 IGCT 试点订单，中期时代电气拿柔直批量订单——两者不是替代关系，是"先试点、后放量"的上下游时序关系。</strong></p>
+<p>派瑞的 ST 是必须写清的对照项：因 2024 年报虚减营业收入 0.23 亿元（占 11.84%）、虚减利润总额 0.17 亿元（占 26.18%），2025 年半年报虚增同额（占 26.87%/50.02%），2026-07-31 收到《行政处罚决定书》，被实施其他风险警示。</p>
+<p><strong>处罚型 ST 的撤销计时从《行政处罚决定书》日起满 12 个月，即 2027-07-31 之后才具备申请资格</strong>；公司已于 2026-11-27 拟将审计机构由信永中和更换为天职国际，这是摘帽前的标准动作，但换所本身不改变 12 个月计时（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-01/1225452002.PDF" target="_blank" rel="noopener">行政处罚决定书公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-29/1225634773.PDF" target="_blank" rel="noopener">派瑞 2026 年三季报</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-11-27/1225691290.PDF" target="_blank" rel="noopener">拟变更会计师事务所公告</a>）。</p>
+<h3 id="sec10">7、估值：分部加总 800 亿，对现价 1.27 倍</h3>
+<p><strong>结论：按分部估值，时代电气的合理价值中枢约 800 亿元，对 A 股现价 628 亿元是 1.27 倍；但这个倍数里有 121 亿元是"净现金打折后的价值"，主业只贡献 679 亿元——换句话说，市场给主业的是 10.1 倍 2026 年预测净利，这是央企平台在 A 股的常态折价，不是错杀。</strong></p>
+<table><thead><tr><th>分部</th><th>2026E 净利/收入（亿元）</th><th>估值方法</th><th>倍数区间</th><th>估值（亿元）</th></tr></thead><tbody><tr><td>轨交</td><td>净利 32.0</td><td>PE</td><td>12—14</td><td>384—448</td></tr><tr><td>半导体</td><td>净利 5.6</td><td>PE（参照斯达、华润微）</td><td>30—40</td><td>168—224</td></tr><tr><td>海洋</td><td>净利 1.6</td><td>PE</td><td>18—22</td><td>29—35</td></tr><tr><td>工业</td><td>净利 0.6</td><td>PE</td><td>14—16</td><td>8—10</td></tr><tr><td>汽车</td><td>收入 31.0</td><td>PS</td><td>0.6—0.8</td><td>19—25</td></tr><tr><td>新能源</td><td>收入 8.0</td><td>PS</td><td>0.6—0.8</td><td>5—6</td></tr><tr><td>净现金</td><td>186.2</td><td>折价 35%</td><td>0.65</td><td>121</td></tr><tr><td><strong>合计</strong></td><td>—</td><td>—</td><td>—</td><td><strong>734—869</strong></td></tr></tbody></table>
+<p>中枢 800 亿元 ÷ 现市值 627.96 亿元 = <strong>1.27 倍</strong>。三处假设必须交代：① 轨交给 12—14 倍（2026 年 7 月市场实际给到 12 倍以下，属"已经杀过"的估值）；② 半导体给 30—40 倍（斯达半导当前 PS 约 3.8 倍、华润微约 6 倍，时代半导体按 PS 2.8—3.6 倍对应 171—220 亿元，与 PE 法互相验证）；③ 净现金打 35% 折价（央企资金不完全可分配，且其中 145.75 亿元应收账款是隐性占用）。</p>
+<p><strong>敏感性</strong>：若轨交只给 11 倍、半导体只给 25 倍、海洋 15 倍、工业 12 倍、汽车/新能源 PS 0.5、净现金打 5 折，合计 636 亿元，倍数降至 <strong>1.01</strong>；若轨交 14 倍、半导体 40 倍、净现金 8 折，合计 869 亿元，倍数 1.38。<strong>中枢 1.27 支撑买入，但保守档贴着 1.01——这意味着这笔交易没有安全垫：一旦"半导体修复"和"IGCT 落地"两件事同时证伪，A 股 15 倍 PE 会向 H 股 8 倍收敛，估值下杀三到四成。买入的正当性来自中枢而非下限，这是薄赔率，不是厚利。</strong></p>
+<table><thead><tr><th>参照</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>2026E PE（券商一致）</td><td>14.3 倍</td><td>归母 43.77 亿元、EPS 3.29 元</td></tr><tr><td>2027E PE</td><td>13.0 倍</td><td>归母 48.36 亿元、EPS 3.63 元</td></tr><tr><td>扣净现金后 2026E PE</td><td>10.1 倍</td><td>442 亿元 ÷ 43.8 亿元</td></tr><tr><td>A 股 PB / H 股 PB</td><td>1.46 / 0.72</td><td>H 股折价 51%</td></tr><tr><td>A 股股息率 / H 股股息率</td><td>约 2.2% / 4.89%</td><td>2026 年已宣派 8.78 亿元（31.31%）</td></tr><tr><td>A/H 溢价</td><td>约 90%</td><td>H 股 27.08 港元 ≈ 24.81 元人民币</td></tr></tbody></table>
+<p><strong>A/H 溢价 90% 是本篇最刺眼的一组数</strong>：同一家公司、同样的分红，H 股 PE 7.95 倍、PB 0.72 倍、股息率 4.89%，A 股 PE 15 倍、PB 1.46 倍。<strong>这不是"两地市场偏好不同"能解释的——它说明 A 股这 628 亿元的定价里，有接近一半是流动性溢价与期权想象，而不是资产价值。</strong></p>
+<h2 id="chap2">三、情绪分析</h2>
+<h3 id="sec11">1、主板映射：三条主线都在，但都不是主线</h3>
+<p><strong>结论：时代电气同时挂在"功率半导体涨价""特高压""AI 电源"三条主线上，但这三条线的主板龙头都不是它——它是"映射标的"，不是"主线标的"。映射标的的特征是跟涨不跟跌、涨得比龙头晚、跌得比龙头早。</strong></p>
+<ul><li><strong>功率半导体</strong>：斯达半导（603290）、士兰微（600460）、华润微（688396）、扬杰科技（300373）。2026-11-27 华润微 +12.71%、斯达 +9.97%、紫光国微 +8.21%，时代电气 +5.45%——<strong>同一天、同一板块，它涨幅最小</strong>。</li><li><strong>特高压/柔直</strong>：国电南瑞（600406，换流阀约 50%，券商测算）、许继电气（000400，约 30%）、中国西电（601179，21%）、平高电气（600312）。<strong>换流阀三巨头才是特高压主线的直接标的，时代电气是它们的上游器件商</strong>。</li><li><strong>AI 电源/HVDC</strong>：麦格米特、欧陆通、科华数据、科士达。时代电气的角色是"给这些公司的电源供器件"，弹性被下游集成商截留。</li></ul>
+<p>主板同业下跌时是负向映射：7 月它跌 32%，同期功率半导体板块同步回调，<strong>这是"高位补跌"而不是"错杀"</strong>。</p>
+<h3 id="sec12">2、主题催化：新·大·强打分</h3>
+<table><thead><tr><th>主题</th><th>新</th><th>大</th><th>强</th><th>合计</th><th>判断</th></tr></thead><tbody><tr><td>AI 电源 HVDC</td><td>3</td><td>3</td><td>1</td><td>7</td><td>题材顶级，公司维度"强"只有 1 分（收入占比小、无指引、SST 仅研究）</td></tr><tr><td>IGCT 柔直</td><td>3</td><td>2</td><td>2</td><td>7</td><td>新（2025 年才首台商用）、大（十五五柔直 6—8 条）、强（国内唯一全链条）</td></tr><tr><td>特高压 4 万亿</td><td>1</td><td>3</td><td>2</td><td>6</td><td>不新（2024 年已炒）、大、公司是二供</td></tr><tr><td>功率半导体涨价</td><td>1</td><td>2</td><td>2</td><td>5</td><td>已炒三轮，边际递减</td></tr><tr><td>深海机器人</td><td>2</td><td>1</td><td>3</td><td>6</td><td>新、小（10 亿元收入）、强（全球第二）</td></tr></tbody></table>
+<p><strong>两个 7 分主题（AI 电源、IGCT）都是"公司强、题材新、但当期收入小"</strong>——这正是"预期交易"的典型结构：能炒，但需要事件触发；没有事件就横盘。</p>
+<h3 id="sec13">3、历史类似行为：异动符号是"功率半导体"，不是"电网"</h3>
+<p><strong>结论：这只票历史上的每一次 20% 涨停，触发词都是"IGBT/SiC/光伏"，从来没有一次是"特高压"或"AI 电源"。这说明市场对它的认知锚还停留在 2021 年，新的叙事尚未被定价。</strong></p>
+<table><thead><tr><th>时间</th><th>题材</th><th>涨幅</th><th>股价（元）</th><th>异动关键词</th></tr></thead><tbody><tr><td>2026-05-13</td><td>碳化硅（三星 SiC 供应链传闻）</td><td>+20.00%</td><td>59.29</td><td>SiC+IGBT+智能电网+制氢电源+轨交</td></tr><tr><td>2024-03-01</td><td>半导体（HBM 题材外溢）</td><td>+9.55%</td><td>42.56</td><td>IGBT+制氢电源+轨交+年报增长</td></tr><tr><td>2022-08-05</td><td>芯片半导体产业链</td><td>+20.00%</td><td>66.00</td><td>IGBT+SiC+轨交</td></tr><tr><td>2022-04-27</td><td>业绩公告</td><td>+20.01%</td><td>44.21</td><td>一季度增长+功率半导体+轨交</td></tr><tr><td>2021-11-22</td><td>光伏及储能</td><td>+20.00%</td><td>86.82</td><td>光伏+牵引变流+IGBT+次新股</td></tr><tr><td>2021-09-07</td><td>新股</td><td>+83.24%</td><td>57.50</td><td>轨交牵引变流系统供应商</td></tr></tbody></table>
+<p>（依据：韭研公社异动整理表，688187 全量 11 条，按时间倒序取前 6 条）</p>
+<p><strong>炒作符号提炼</strong>：<code>SiC/IGBT</code>（5 次）、<code>轨交</code>（6 次）、<code>光伏</code>（2 次）、<code>制氢电源</code>（2 次）。<strong>没有一次是"特高压""柔直""数据中心"</strong>。当前 2026 年 11 月的叙事（IGCT+HVDC）与历史符号不重合——要么是新符号的第一次定价，要么是一次都不会发生。</p>
+<h2 id="chap3">四、技术分析</h2>
+<p><strong>结论：日线处在"7 月暴跌后的箱体震荡"末端，43.1 元是年内低点、49.35 元是箱体上沿；11-27 放量涨 5.45% 只走到箱体中部，未突破。近一年 84% 的成交量发生在现价上方，反弹的每一档都是解套盘。技术面给的是"底部区域、尚未确认反转"，不支持追高。</strong></p>
+<table><thead><tr><th>技术项</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>现价（2026-11-27 前复权）</td><td>47.19 元</td><td>+5.45%，量比 1.58</td></tr><tr><td>年内区间</td><td>43.08—68.13 元</td><td>现价距高点 -30.7%、距低点 +9.5%</td></tr><tr><td>近 60 日箱体</td><td>43.12—49.35 元</td><td>震荡 3 个月，未选择方向</td></tr><tr><td>历史区间（2021-09 起）</td><td>29.94—83.25 元</td><td>现价分位约 44%（55.6% 的月份收盘高于现价）</td></tr><tr><td>近一年成交在现价下方的占比</td><td>16.2%</td><td>84% 筹码成本高于现价</td></tr><tr><td>一年成交量加权均价</td><td>约 52.89 元</td><td>现价较之低 10.8%</td></tr><tr><td>关键支撑</td><td>43.08 / 44.05 元</td><td>10 月低点与 9 月收盘</td></tr><tr><td>关键阻力</td><td>49.35 / 52.89 / 55.0 元</td><td>箱体上沿、一年成本密集区、整数关</td></tr></tbody></table>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="A 股前复权收盘（元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">A 股前复权收盘（元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">21.74</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">43.48</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">65.22</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">86.96</text><polyline points="70.0,57.6 127.2,100.6 184.6,125.8 241.8,158.0 299.2,170.6 356.7,137.6 414.2,139.3 471.3,152.6 528.8,127.1 557.1,125.5 586.0,83.2 595.4,137.3 614.8,142.3 634.0,134.6" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">77.64</text><circle cx="127.2" cy="100.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="184.6" cy="125.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="241.8" cy="158.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="299.2" cy="170.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="299.2" y="160.6" font-size="10.5" fill="#334155" text-anchor="middle">32.97</text><circle cx="356.7" cy="137.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="414.2" cy="139.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="471.3" cy="152.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="528.8" cy="127.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="557.1" cy="125.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="586.0" cy="83.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="595.4" cy="137.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="614.8" cy="142.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="134.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="124.6" font-size="10.5" fill="#334155" text-anchor="middle">47.19</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="184.6" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="299.2" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="414.2" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="471.3" y="272" font-size="11" fill="#334155" text-anchor="middle">25/06</text><text x="557.1" y="272" font-size="11" fill="#334155" text-anchor="middle">26/03</text><text x="595.4" y="272" font-size="11" fill="#334155" text-anchor="middle">26/07</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/11</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">腾讯行情前复权月线</figcaption></figure></p>
+<p>上图读数：2021 年上市即巅峰（83.25 元），此后三年单边下行至 2023 年底 33 元；2024—2026 年三次冲高（46→58→68），一次比一次高，但 2026 年 6 月的 68 元只维持了一个月就跌回 46 元——<strong>这是一只"有波段、无趋势"的票，只能做区间，不能做趋势</strong>。</p>
+<p><strong>缠论视角（仅作辅助）</strong>：2026 年 6—7 月是日线级别的下跌段（68.13→43.08，跌 36.7%），8—11 月在 43—49 区间构筑中枢，11-27 的放量阳线是中枢内的向上笔，<strong>尚未出现第三类买点（需站稳 49.35 并回抽不破）</strong>。在站上 49.35 之前，任何买入都是"中枢下沿的低吸"，不是"突破追涨"。</p>
+<p><strong>操作含义</strong>：43—45 元是箱体下沿的合理低吸区，49 元以上是减仓区；跌破 43.08 元（年内低点）则中期趋势破坏，需止损。</p>
+<h2 id="chap4">五、投资结论</h2>
+<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td>判断</td><td><strong>买入</strong></td></tr><tr><td>主要理由</td><td>① 净现金 186 亿元占市值 29.6%，扣现金后主业 10.1 倍 2026E PE，估值有底（<a href="http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF" target="_blank" rel="noopener">半年报</a>）；② 半导体利润已在 26H1 见底（净利率 7.83%），7 月调价函 Q3 起落地、国网背靠背集中交付，2026Q4—2027H1 是修复窗口（<a href="https://basic.10jqka.com.cn/new/688187/interactive.html" target="_blank" rel="noopener">互动问答</a>）；③ IGCT 是唯一"国内全链条+已挂网"的玩家，张北 6.5kV/8kA 挂网 + 怀柔实验室合资公司，柔直若成主流则单线价值量翻倍（<a href="https://data.cloud.m.sgcctop.com/portal/omp/clt/resource/web/H5/dianwangnews/newsDetail.html?channelNodeId=2024&amp;contId=1001200754&amp;excludeContId=1001200817" target="_blank" rel="noopener">国家电网报</a>）；④ HVDC 已在国内外数据中心批量交付，是既有高压产能的新出口，边际利润高；⑤ 分部估值中枢 800 亿元对现价 1.27 倍，最保守假设下倍数仍守 1.01</td></tr><tr><td>失效条件</td><td>① 2027H1 时代半导体净利率未回到 10% 以上（调价未落地/折旧继续前置）；② 十五五柔直招标中 IGCT 份额被派瑞、西电系挤到 30% 以下，或国网选择纯 IGBT 路线；③ 应收账款继续攀升、经营现金流全年为负（26Q1—Q3 已 -2.10 亿元）；④ 新能源板块 2027 年仍未止跌</td></tr><tr><td>参考买入区间</td><td>43.0—46.0 元（箱体下沿至中枢中部）；49 元以上不追</td></tr><tr><td>目标区间</td><td>55—62 元（2027E EPS 3.63 元 × 15—17 倍）；对应市值 732—825 亿元</td></tr><tr><td>可买卖时间窗口</td><td>结论有效期至 2027 年半年报（2027-08）；兑现节点：2026 年报（2027-03，看半导体净利率）、2027Q1（看柔直招标与 IGCT 订单）、2027 年国网第一批招标</td></tr><tr><td>仓位建议</td><td>B 档 3—5%，单票上限 8%；首仓 2%—3% 在 44—46 元，跌破 43.08 元止损不加仓，站稳 49.35 元且放量可加至 5%</td></tr><tr><td>最大风险</td><td>这不是"便宜"的买入，是"期权"的买入——如果 2027 年 IGCT 与 HVDC 都没有形成可披露的订单规模，A 股 15 倍 PE 会向 H 股 8 倍收敛，估值下杀 30%—45%</td></tr></tbody></table>
+<p><strong>反方观点：五条质疑全部成立，没一条能被彻底驳回——最有力的是"A/H 溢价 90%"，它把"买 A 股"从价值判断降格为交易判断：同一资产 H 股便宜一半，A 股买的是期权而不是资产。</strong></p>
+<details class="fold"><summary>反方观点与评判（五条）</summary><div class="fold-body">
+
+<p>（1）<strong>"这就是一家轨交设备公司，半导体是拖累"</strong>——部分成立，但不完整。轨交贡献 70% 以上利润、增速 8%，确实是估值锚；但半导体即使按 26H1 的 2.12 亿元净利年化（4.24 亿元），对应 168—224 亿元的估值也高于其净资产 119.69 亿元的 1.4—1.9 倍，<strong>市场并没有为半导体支付溢价，反而是折价</strong>。这条反方观点的正确结论是"不要为半导体付溢价"，而不是"半导体没有价值"。</p>
+<p>（2）<strong>"IGCT 是伪命题，国网会用 IGBT"</strong>——需要分开看。IGCT 与 IGBT 不是替代关系，是场景分工：IGCT 在 3kV 以上、大电流、低成本场景占优（柔直 MMC、SVG、海上风电送出），IGBT 在中小功率、高频场景占优。<strong>真正的问题是 IGCT 的产业化节奏比市场预期慢</strong>——2025 年才首台商用（灵宝 120kV/360MW，是个小容量背靠背工程），要走到 ±800kV/8GW 主力线路，至少还要 2—3 年工程验证。<strong>这决定了 IGCT 是 2027—2028 年的故事，不是 2026 年的。</strong></p>
+<p>（3）<strong>"AI 电源是蹭热点，公司自己都说占比小"</strong>——这条最需要警惕。公司 2026 年 5 月明确回答"（800V HVDC）对公司目前业务暂未产生较大影响"、8 月明确"相关收入占比较小，暂无业务指引"。<strong>按公司自己的口径，HVDC 在 2026 年是 L3（已交付）但体量 L1（可忽略）。把它当买入理由，必须承认这是"看 2028 年"的钱。</strong></p>
+<p>（4）<strong>"H 股便宜一半，为什么买 A 股"</strong>——这是最有力的反方。同一资产，H 股 PB 0.72、股息率 4.89%、PE 7.95；A 股 PB 1.46、股息率 2.2%、PE 15。<strong>如果投资者可以买 H 股，H 股是更好的选择，这一点无法反驳。</strong> A 股买入的唯一理由是"0→1 的叙事在 A 股更容易被资金定价"——这是交易理由，不是价值理由。报告选择买入 A 股，承认这是"赔率交易"而非"价值投资"。</p>
+<p>（5）<strong>"7 月跌 32% 说明有雷"</strong>——已排查：不是财务造假、不是订单丢失，是"新兴装备增速失速（+3.5%）+ 新能源塌方（-65%）+ 半导体净利腰斩（-52%）+ 财务收益减少 1.26 亿元"四件事叠加，<strong>属于基本面预期修正，不是雷</strong>。但修正之后市场并未给出新的估值锚，这才是当前 47 元的意义：一个没有故事的合理价。</p>
+
+</div></details>
+<details class="fold"><summary>附录 A · 待核实清单</summary><div class="fold-body">
+
+<table><thead><tr><th>事项</th><th>状态</th><th>处理</th></tr></thead><tbody><tr><td>8 英寸 SiC 月产能、良率、2027 年客户锁定情况</td><td>公司仅答"持续爬坡""2027 年中达第一阶段设计产能"</td><td>未披露，正文不填数</td></tr><tr><td>宜兴+株洲合计月产 6 万片</td><td>出自投资者提问表述，公司未确认</td><td>仅作背景，不作依据</td></tr><tr><td>特高压单条线路器件价值量</td><td>公司明确"无法测算"</td><td>第三方测算值仅作情景区间</td></tr><tr><td>派瑞在特高压晶闸管 65%、时代电气 22%</td><td>券商/媒体测算</td><td>标注"测算"，未回公司公告</td></tr><tr><td>HVDC 在半导体板块收入占比</td><td>公司答"占比较小"</td><td>无法量化，按 5% 以内理解</td></tr><tr><td>时代半导体分拆上市</td><td>公司三次答"没有需要披露而未披露"</td><td>不作假设，仅作期权</td></tr></tbody></table>
+
+</div></details>
+<details class="fold"><summary>附录 B · 关键信源链接</summary><div class="fold-body">
+
+<table><thead><tr><th>资料</th><th>链接</th></tr></thead><tbody><tr><td>2026 年三季报</td><td>http://static.cninfo.com.cn/finalpage/2026-10-31/1225647837.PDF</td></tr><tr><td>2026 年半年度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF</td></tr><tr><td>2025 年年度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-03-28/1225041946.PDF</td></tr><tr><td>董事长辞任暨补选公告</td><td>http://static.cninfo.com.cn/finalpage/2026-11-28/1225692654.PDF</td></tr><tr><td>2026 年前三季度利润分配方案</td><td>http://static.cninfo.com.cn/finalpage/2026-11-28/1225692659.PDF</td></tr><tr><td>同花顺互动问答（全量 355 条）</td><td>https://basic.10jqka.com.cn/new/688187/interactive.html</td></tr><tr><td>张北柔直国产 IGCT 挂网（国家电网报）</td><td>https://data.cloud.m.sgcctop.com/portal/omp/clt/resource/web/H5/dianwangnews/newsDetail.html?channelNodeId=2024&amp;contId=1001200754&amp;excludeContId=1001200817</td></tr><tr><td>功率半导体 2026 年三季报综述</td><td>https://news.qq.com/rain/a/20261105A0DJF000</td></tr><tr><td>派瑞股份行政处罚决定书</td><td>http://static.cninfo.com.cn/finalpage/2026-08-01/1225452002.PDF</td></tr><tr><td>派瑞股份 2026 年三季报</td><td>http://static.cninfo.com.cn/finalpage/2026-10-29/1225634773.PDF</td></tr></tbody></table>
+
+</div></details>
+<h3 id="sec14">版本记录</h3>
+<details class="fold"><summary>版本记录</summary><div class="fold-body">
+
+<table><thead><tr><th>版本</th><th>修订日</th><th>主要改动</th></tr></thead><tbody><tr><td>第 1 次修改</td><td>2026-11-29</td><td>首次成文。按五段框架建立：基本信息（含非 ST 排除表）、基本面六板块拆解 + IGCT/HVDC 两条 0→1 线 + 与 ST 派瑞六维对比 + 分部估值 800 亿（倍数 1.27）、情绪三条映射 + 历史异动 11 条、技术箱体 43.08—49.35、结论买入（B 档 3—5%）</td></tr></tbody></table>
+
+</div></details>
+<p><strong>一句话结论：时代电气是"净现金按六五折计入、主业十倍、两条 0→1 期权白送"的央企平台，43—46 元是箱体下沿的合理买点，判买入；但买它是买 2027 年的 IGCT 与 HVDC，不是买 2026 年的利润——如果只想要价值，H 股 7.95 倍 PE、0.72 倍 PB 比 A 股便宜一半。</strong></p>
+<hr>
+<p>免责声明：本报告基于公开信息整理，数据来源已在文中标注，不构成任何投资建议。市场有风险，决策需独立判断。</p>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
