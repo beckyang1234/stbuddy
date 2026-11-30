@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST科蓝（300663.SZ）研究报告</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>6 章 · 14 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">结论前置</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">一、基本信息</a><a class="sblv3" href="#sec0">1、企业基本信息</a><a class="sblv3" href="#sec1">2、股权结构</a><a class="sblv3" href="#sec2">3、ST 风险分析</a><a class="sblv3" href="#sec3">4、运营情况</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">二、基本面分析</a><a class="sblv3" href="#sec4">1、路径认定</a><a class="sblv3" href="#sec5">2、行业六问：上下游与竞争格局</a><a class="sblv3" href="#sec6">3、商业模式</a><a class="sblv3" href="#sec7">4、估值分析与潜在增长倍数</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">三、情绪分析</a><a class="sblv3" href="#sec8">1、行业与概念的主板映射</a><a class="sblv3" href="#sec9">2、主题催化：新·大·强三维打分</a><a class="sblv3" href="#sec10">3、历史类似行为</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">四、技术分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap5">五、投资结论</a><a class="sblv3" href="#sec11">1、结论要素</a><a class="sblv3" href="#sec12">2、反方观点与评判</a><a class="sblv3" href="#sec13">版本记录</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">ST科蓝（300663.SZ）研究报告</h1>
+<h2 id="chap0">结论前置</h2>
+<table><thead><tr><th>行</th><th>内容</th></tr></thead><tbody><tr><td>操作结论</td><td><strong>卖出</strong></td></tr><tr><td>红线分类</td><td><span class="sttag sttag-orange"><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225454.html" target="_blank" rel="noopener">2020年报虚增利润总额20.08%</a></span>·<span class="sttag sttag-orange"><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225454.html" target="_blank" rel="noopener">2022年报虚减利润总额73.67%</a></span>·<span class="sttag sttag-teal"><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225456.html" target="_blank" rel="noopener">处罚型ST·最早2028年申请撤销</a></span></td></tr><tr><td>生死定级</td><td>命悬一线</td></tr><tr><td>自救空间</td><td>靠在建工程 5.31 亿（苏州研发中心）变现或转债 2.34 亿转股增厚净资产；前者需外部接盘方、后者需股价站上转股价，两头都不在自己手里</td></tr><tr><td>主要看点</td><td>负面：净资产 2.95 亿对上在建工程 5.31 亿，2026 年报一次减值就能把净资产打成负数、叠加财务类 \*ST；正面：股权极度分散（第一大股东仅 3.42%）＋ AI 柜员概念，具备壳与题材双重想象</td></tr><tr><td><strong>潜在增长倍数</strong></td><td><strong>0.19（0.10—0.29）</strong>＜1，不构成买入</td></tr><tr><td>基本面路径</td><td>处罚ST</td></tr><tr><td>版本与基准日</td><td>第 1 次修改 · 2026-12-01；研究基准日 2026-12-01；行情截止 2026-11-30 收盘（12-01 停牌）；财务最新期 2026Q3</td></tr></tbody></table>
+<p><strong>全篇时间口径</strong>：财务数据除注明外均取 2026 年三季报（2026Q3，前三季累计）；行情为 2026-11-30 收盘、前复权；市值按总股本 4.78 亿股×7.97 元计。凡跨期比较处逐格标期别。</p>
+<details class="fold"><summary>数据来源与已知数据异常</summary><div class="fold-body">
+
+<p>数据来源：巨潮资讯网公告原文（经东方财富公告库转发，链接为东财详情页）；2025 年年度报告、2026 年三季度报告、2026 年半年度报告 PDF 原文；腾讯财经行情接口（qt.gtimg.cn、web.ifzq.gtimg.cn）；东方财富 Choice 类接口（业绩报表、十大股东、龙虎榜）。同业财务为东方财富业绩报表接口 2026-09-30 期数据。</p>
+<p>已知异常：① 巨潮 <code>hisAnnouncement</code> 接口本轮对全部标的一律返回 0 条（含已验证代码 002306），故公告取数改走东方财富公告库，披露日取东财 <code>notice_date</code>，与巨潮 <code>finalpage/</code> 日期口径一致；② 东方财富 F10 每股净资产（0.5013 元）与三季报归母净资产/总股本（0.62 元）不一致，本报告统一采用三季报原表数 2.95 亿元÷4.78 亿股＝0.62 元；③ 东方财富主营构成接口的 <code>MBI_RATIO</code> 字段与本报告营收绝对值不能勾稽（银行项占比 47.7% 而实际 95.4%），本报告只用其营收与毛利率绝对值。</p>
+
+</div></details>
+<h2 id="chap1">一、基本信息</h2>
+<h3 id="sec0">1、企业基本信息</h3>
+<p>科蓝软件是国内最早做网上银行的金融 IT 厂商之一，2026 年营收已跌至 7 家可比同业最小，业务实质退化为银行渠道类人力项目承包。</p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>公司全称</td><td>北京科蓝软件系统股份有限公司（CSII）</td></tr><tr><td>成立/上市</td><td>1999 年成立；2017-06 创业板上市</td></tr><tr><td>注册地址</td><td>北京经济技术开发区西环南路 18 号 A 座 450 室</td></tr><tr><td>办公地址</td><td>北京朝阳区朝外大街 16 号中国人寿大厦</td></tr><tr><td>所属行业</td><td>软件和信息技术服务业（银行 IT 解决方案）</td></tr><tr><td>主营构成（2025A）</td><td>电子渠道及中台 3.33 亿（56.3%）、互联网银行含核心 1.95 亿（33.1%）、非银金融 0.40 亿（6.8%）、韩国数据库 0.11 亿（1.8%）、国产数据库 2.03 万元（0.0%）</td></tr></tbody></table>
+<p>主营业务按 2025 年报「营业收入构成」列示（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a>）。国内业务占 98.2%，客户行业口径银行占 95.4%。</p>
+<h3 id="sec1">2、股权结构</h3>
+<p><strong>控制权已实质空心化：第一大股东王安京与其一致行动人合计仅 6.80%，且股份仍在被司法拍卖强制处置，公司处于"无强势控股股东"状态。</strong></p>
+<p>截至 2026-09-30，王安京持 1637 万股（3.42%）、一致行动人泰安科蓝盛合持 1616 万股（3.38%），合计 6.80%，较 2026-09-21 前一日减 0.75 个百分点（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202609221829763940.html" target="_blank" rel="noopener">权益变动触及 1% 整数倍公告</a>）。王安京所持 1637 万股中 1111 万股仍在限售、其余通过司法拍卖持续被动减持；2026-10-23 科蓝盛合 375 万股被司法拍卖过户，竞买人为自然人翁天波（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202610261830939058.html" target="_blank" rel="noopener">司法拍卖完成过户公告</a>）。</p>
+<p>翁天波同期在二级市场把持股从 660 万股加到 1174 万股（+78.0%），成为第三大股东（2.45%），是当前唯一在增持的产业外资金（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202610281831125047.html" target="_blank" rel="noopener">2026 年三季度报告</a>）。法拍＋二级双线吸筹、且未披露任何举牌意图，属于典型的"低成本收集筹码"，不构成控制权落定。</p>
+<table><thead><tr><th>股东</th><th>性质</th><th>持股比例</th><th>报告期内变动</th></tr></thead><tbody><tr><td>王安京</td><td>实控人、董事长、总经理</td><td>3.42%</td><td>−0.75pct（司法处置）</td></tr><tr><td>泰安科蓝盛合（一致行动人）</td><td>合伙企业</td><td>3.38%</td><td>不变（另 375 万股已被拍出）</td></tr><tr><td>翁天波</td><td>自然人</td><td>2.45%</td><td>+78.0%（法拍＋二级）</td></tr><tr><td>华宝中证金融科技 ETF</td><td>公募</td><td>1.26%</td><td>+2.0%</td></tr><tr><td>香港中央结算</td><td>陆股通</td><td>0.89%</td><td>−41.2%</td></tr></tbody></table>
+<table><thead><tr><th>项目</th><th>市值</th><th>股价</th><th>总股本</th><th>归母净资产</th><th>每股净资产</th><th>资产负债率</th></tr></thead><tbody><tr><td>数值</td><td>38.13 亿元</td><td>7.97 元</td><td>4.78 亿股</td><td>2.95 亿元</td><td>0.62 元</td><td>82.2%</td></tr></tbody></table>
+<p>市值与股价为 2026-11-30 收盘（当日 +20.03% 涨停），净资产与负债率为 2026Q3 末。实控人无股权质押（股份已被司法处置，无可押之物）；公司无在执行回购计划。</p>
+<details class="fold"><summary>股权沿革与被动减持轨迹</summary><div class="fold-body">
+
+<ul><li>2017-06 上市，王安京持股约 35%，为绝对控股。</li><li>2020-07 蚂蚁集团全资子公司上海云鑫持有 3.42%，为战略股东（异动记录显示该持股已退出）。</li><li>2024 年公司首亏 5.35 亿元，股价自 2024-10 高点 25.58 元（前复权收盘）起持续下行。</li><li>2026-04-09 控股股东部分股份被司法划转；2026-04-03、04-27 两次披露拟被司法拍卖。</li><li>2026-09-11、09-22、10-26 连续三次披露拍卖过户，王安京合计持股由约 7.55% 降至 6.80%，比例仍在下降通道。</li><li>截至本报告日，公司未披露任何新的控股股东或战略投资者入股方案。</li></ul>
+
+</div></details>
+<details class="fold"><summary>高管团队</summary><div class="fold-body">
+
+<p>王安京：董事长兼总经理，公司创始人，2020 年案涉业务发生时兼任子公司大陆云盾董事长，本次被罚 200 万元；2026 年内仍任法定代表人。周旭红：财务总监兼董事会秘书，本次被罚 150 万元，仍在任。姜晓崑：时任大陆云盾总经理，本次被罚 120 万元。2026-09-11 一名非独立董事辞任，09-18 补选。其余高管简历公告未完整披露，不填充第三方内容。</p>
+
+</div></details>
+<h3 id="sec2">3、ST 风险分析</h3>
+<p><strong>本次戴帽是一次"干净的处罚型 ST"——2025 年财报标准无保留、内控仅强调事项段、不触及重大违法退市；但撤销条件把它锁死到 2028 年，市场对"假 ST 一年摘帽"的默认预期在这里不成立。</strong></p>
+<p>（1）时间轴</p>
+<table><thead><tr><th>日期</th><th>事件</th><th>性质</th></tr></thead><tbody><tr><td>2026-04-30</td><td>收到证监会《立案告知书》（证监立案字 0142026022 号），同日收到北京证监局行政监管措施决定书、深交所监管函</td><td>立案</td></tr><tr><td>2026-05-06</td><td>立案后首个交易日，股价 −19.97%</td><td>定价</td></tr><tr><td>2026-11-30 17:00</td><td>收到北京证监局《行政处罚事先告知书》（〔2026〕24 号）</td><td>认定</td></tr><tr><td>2026-12-01</td><td>股票与转债停牌一天、暂停转股</td><td>停牌</td></tr><tr><td>2026-12-02</td><td>复牌并实施其他风险警示，简称变更为"ST科蓝"，涨跌幅维持 20%</td><td>戴帽</td></tr></tbody></table>
+<p>公司此前从未被实施风险警示，本次为首次戴帽，无历史 ST 区间可画沿革（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225456.html" target="_blank" rel="noopener">关于公司股票被实施其他风险警示暨股票及可转债停复牌的提示性公告</a>）。</p>
+<p>（2）现有 ST 原因：2020 年年报、2022 年年报财务指标虚假记载，触及《创业板股票上市规则》第 9.4 条第（七）项。</p>
+<p>（3）逐项排除表</p>
+<table><thead><tr><th>风险项</th><th>是否存在</th><th>说明</th></tr></thead><tbody><tr><td>净资产为负</td><td>❌</td><td>2026Q3 末归母 2.95 亿元；但 2026 年报存实质风险，见 §1.4</td></tr><tr><td>违规占用</td><td>✅</td><td>2024 年控股股东经预付账款非经营性占用，2025-12 已归还并在年报披露</td></tr><tr><td>违规担保</td><td>❌</td><td>公告检索未见违规担保</td></tr><tr><td>最新审计内控非标</td><td>❌</td><td>2025 年内控为带强调事项段的无保留意见，不构成 9.4 条情形</td></tr><tr><td>最新审计意见非标</td><td>❌</td><td>2025 年财报为<strong>标准的无保留意见</strong>（中兴华审字〔2026〕第 00008419 号）</td></tr><tr><td>违规信披</td><td>✅</td><td>本案 2020/2022 年报虚假记载</td></tr><tr><td>立案调查</td><td>✅</td><td>2026-04-30 立案，已进入告知书阶段</td></tr><tr><td>重大违法</td><td>❌</td><td>公司明确不触及 10.5.2 条第一款，本报告复核一致</td></tr></tbody></table>
+<p>（4）解决路径：撤销是 AND 逻辑，两条同时满足才可申请（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225456.html" target="_blank" rel="noopener">ST 实施公告</a>、<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225454.html" target="_blank" rel="noopener">行政处罚事先告知书</a>）。</p>
+<table><thead><tr><th>关卡</th><th>规则要求</th><th>当前现状</th><th>预计达成</th></tr></thead><tbody><tr><td>① 追溯重述</td><td>就处罚所涉事项对相应年度财报追溯重述</td><td>尚未重述（刚收告知书）</td><td>2027 年内</td></tr><tr><td>② 十二个月计时</td><td>自<strong>《行政处罚决定书》</strong>之日起满 12 个月</td><td>仅有事先告知书，决定书未出</td><td>2028 年上半年</td></tr><tr><td>合成</td><td>两关皆过才可申请撤销</td><td>—</td><td><strong>最早 2028 年上半年</strong></td></tr></tbody></table>
+<p>计时起点是决定书、不是告知书、更不是重述完成日。告知书载明当事人享有陈述、申辩、听证权利，即便不申请听证，决定书通常也在数月后落地；据此推算，ST 状态将贯穿 2027 全年，<strong>比其他"假 ST"标的平均多戴一年</strong>。这个时间差是本报告与市场共识最大的分歧点。</p>
+<p>（5）会计差错检查</p>
+<table><thead><tr><th>标准</th><th>门槛</th><th>本股</th><th>结论</th></tr></thead><tbody><tr><td>单年虚增</td><td>虚增营收或利润≥2 亿元且占比≥30%</td><td>2020 虚增营收 1236.79 万元（1.19%）、虚增利润总额 1165.33 万元（20.08%）</td><td>不触及</td></tr><tr><td>连续两年合计</td><td>合计≥3 亿元且占比≥20%</td><td>2020 虚增＋2022 虚减，合计约 0.22 亿元</td><td>不触及</td></tr><tr><td>连续三年及以上</td><td>无金额门槛</td><td>仅认定 2020、2022 两个年度，2021 未认定</td><td>不触及</td></tr></tbody></table>
+<p>结论：不触及重大违法强制退市，与公司判断一致。需注意 2022 年是"虚减"利润 996.68 万元（占当期利润总额 73.67%），即为消化 2020 年虚增应收而反向冲减——两年方向相反、金额对冲，退市量化指标按单年绝对值考核，故不触发。</p>
+<p>（6）结论：<strong>退市风险不来自处罚本身，来自 2026 年报的净资产。</strong> 摘帽展望：2028 年上半年方可申请，2027 年内无摘帽可能。</p>
+<h3 id="sec3">4、运营情况</h3>
+<p><strong>营业收入三年腰斩、毛利率跌破 10%、净资产只剩 2.95 亿元，而账上还压着 5.31 亿元在建工程——这是全篇最危险的一组数。</strong></p>
+<p>（1）财务状况</p>
+<table><thead><tr><th>项目</th><th>2023A</th><th>2024A</th><th>2025A</th><th>2026Q3</th></tr></thead><tbody><tr><td>营业收入</td><td>11.69 亿元</td><td>8.43 亿元</td><td>5.91 亿元</td><td>2.66 亿元</td></tr><tr><td>营收同比</td><td>−0.6%</td><td>−27.9%</td><td>−29.9%</td><td>−36.6%</td></tr><tr><td>归母净利润</td><td>−1.23 亿元</td><td>−5.35 亿元</td><td>−3.95 亿元</td><td>−1.12 亿元</td></tr><tr><td>扣非净利润</td><td>−1.30 亿元</td><td>−5.39 亿元</td><td>−4.04 亿元</td><td>−1.13 亿元</td></tr><tr><td>综合毛利率</td><td>26.5%</td><td>9.3%</td><td>9.8%</td><td>16.6%</td></tr><tr><td>归母净资产</td><td>11.02 亿元</td><td>8.14 亿元</td><td>4.03 亿元</td><td>2.95 亿元</td></tr><tr><td>资产负债率</td><td>63.0%</td><td>65.3%</td><td>76.9%</td><td>82.2%</td></tr></tbody></table>
+<details class="fold"><summary>财务趋势：营收、归母净利、毛利率</summary><div class="fold-body">
+
+<p>三张图连起来读：营收从 2021 年 12.98 亿元连降五年至 2025 年 5.91 亿元，归母净利在 2024 年砸出 −5.35 亿元深坑、2025 年仍 −3.95 亿元，毛利率 2023 年还有 26.5%、2024 年直接塌到 9.3%。三条线同步向下，说明不是"收入换利润"或"利润换份额"的主动取舍，是量价齐跌。</p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="营业收入（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">营业收入（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">3.63</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">7.27</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">10.9</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">14.54</text><polyline points="70.0,57.6 210.9,76.0 351.8,77.1 493.1,126.4 634.0,164.6" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">12.98</text><circle cx="210.9" cy="76.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="210.9" y="66.0" font-size="10.5" fill="#334155" text-anchor="middle">11.76</text><circle cx="351.8" cy="77.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="351.8" y="67.1" font-size="10.5" fill="#334155" text-anchor="middle">11.69</text><circle cx="493.1" cy="126.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="493.1" y="116.4" font-size="10.5" fill="#334155" text-anchor="middle">8.43</text><circle cx="634.0" cy="164.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="154.6" font-size="10.5" fill="#334155" text-anchor="middle">5.91</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="210.9" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="351.8" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="493.1" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">2025 年年度报告</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="归母净利润（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">归母净利润（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">-6.04</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">-4.26</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">-2.49</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">-0.72</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">1.06</text><line x1="62" y1="66.8" x2="642" y2="66.8" stroke="#64748b" stroke-width="1.2"/><polyline points="70.0,55.3 210.9,59.9 351.8,104.9 493.1,232.7 634.0,189.3" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="55.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="45.3" font-size="10.5" fill="#334155" text-anchor="middle">0.37</text><circle cx="210.9" cy="59.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="210.9" y="49.9" font-size="10.5" fill="#334155" text-anchor="middle">0.22</text><circle cx="351.8" cy="104.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="351.8" y="94.9" font-size="10.5" fill="#334155" text-anchor="middle">-1.23</text><circle cx="493.1" cy="232.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="493.1" y="222.7" font-size="10.5" fill="#334155" text-anchor="middle">-5.35</text><circle cx="634.0" cy="189.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="179.3" font-size="10.5" fill="#334155" text-anchor="middle">-3.95</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="210.9" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="351.8" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="493.1" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">2025 年年度报告</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="综合毛利率（%）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">综合毛利率（%）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">7.43</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">14.86</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">22.29</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">29.72</text><polyline points="70.0,57.6 275.4,185.0 480.2,181.3 634.0,131.5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">26.54</text><circle cx="275.4" cy="185.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="275.4" y="175.0" font-size="10.5" fill="#334155" text-anchor="middle">9.32</text><circle cx="480.2" cy="181.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="480.2" y="171.3" font-size="10.5" fill="#334155" text-anchor="middle">9.82</text><circle cx="634.0" cy="131.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="121.5" font-size="10.5" fill="#334155" text-anchor="middle">16.55</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="275.4" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="480.2" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">2025 年年度报告、2026 年三季度报告（末点为前三季口径）</figcaption></figure></p>
+
+</div></details>
+<p>关键科目（2026Q3 末）：货币资金 1.33 亿元、应收账款 2.36 亿元、存货 3.05 亿元、在建工程 5.31 亿元、无形资产 1.56 亿元、开发支出 0.81 亿元；短期借款 1.07 亿元、一年内到期非流动负债 0.22 亿元、长期借款 5.80 亿元、应付债券 2.19 亿元，<strong>有息负债合计 9.28 亿元，净有息负债 7.95 亿元</strong>；应付职工薪酬 1.52 亿元（较年初 +47.3%）、应付账款 1.37 亿元、合同负债 0.68 亿元。</p>
+<p><strong>净资产变动的拆解比利润更重要</strong>：2026 年前三季归母净资产由 4.03 亿降至 2.95 亿元，减少 1.08 亿元，其中净亏损贡献 1.12 亿元，其他综合收益回补 0.05 亿元——没有权益性交易、没有债务豁免，减记全部来自经营亏损。这意味着净资产没有任何"非利润式"补水渠道。</p>
+<p>三项必须点明的事实：</p>
+<p><strong>其一，毛利率崩塌不是行业性的。</strong> 2025 年综合毛利率 9.8%，其中电子渠道及中台（占营收 56.3%）毛利率仅 1.33%，等于用成本价做项目；2026H1 回升至 15.75%，主因是砍掉了低毛利外包项目而非提价（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a>、<a href="https://data.eastmoney.com/notices/detail/300663/AN202608280006758360.html" target="_blank" rel="noopener">2026 年半年度报告</a>）。直接人工占营业成本 92.6%，人力刚性、单价下行，毛利率没有修复的技术路径，只有收缩。</p>
+<p><strong>其二，欠薪规模已经等于半年人力成本。</strong> 应付职工薪酬 1.52 亿元，对 2026 年化人力成本（上半年直接人工 1.40 亿元、年化 2.8 亿元）约为 6.5 个月；公司同期把 1.8 亿元闲置募集资金延期归还、继续补充流动资金（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958915.html" target="_blank" rel="noopener">延期归还闲置募集资金公告</a>），其他应付款新增"外部往来借款"。这是流动性紧张的标准姿势，不是季节性。</p>
+<p><strong>其三，5.31 亿元在建工程是悬在净资产上的减值刀。</strong> 在建工程全部为"苏州研发中心建设项目"，预算 6.00 亿元、累计投入 5.31 亿元（进度 85%、投入占预算 86.98%），资金来源为募集资金与金融机构贷款，累计利息资本化 0.53 亿元（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a>）。2026-11-24 公司披露《募集资金投资项目调整实施进度》，该项目已延期（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958919.html" target="_blank" rel="noopener">募投项目调整实施进度公告</a>）。</p>
+<p>把两组数放在一起看：净资产 2.95 亿元、在建工程 5.31 亿元。若 2026 年报对在建工程计提 30% 减值（1.59 亿元），净资产降至 1.36 亿元；计提 50% 降至 0.30 亿元；超过 56% 即转负，触发《创业板股票上市规则》财务类退市风险警示，与处罚 ST 叠加双帽。2024Q4、2025Q4 单季分别亏损 5.28 亿元、3.84 亿元，公司具备"年末一次性计提"的行为惯性，这条风险不是理论推演。</p>
+<details class="fold"><summary>2026 年报净资产三情景测算</summary><div class="fold-body">
+
+<table><thead><tr><th>情景</th><th>Q4 计提假设</th><th>Q4 归母亏损</th><th>年末归母净资产</th><th>是否触发 \*ST</th></tr></thead><tbody><tr><td>乐观</td><td>仅存货跌价与常规坏账</td><td>−0.8 亿元</td><td>2.2 亿元</td><td>否</td></tr><tr><td>中性</td><td>在建工程计提 30%</td><td>−2.1 亿元</td><td>0.9 亿元</td><td>否</td></tr><tr><td>悲观</td><td>在建工程计提 50%＋存货跌价加大</td><td>−3.2 亿元</td><td>−0.2 亿元</td><td><strong>是</strong></td></tr></tbody></table>
+<p>概率赋权：乐观 30%、中性 45%、悲观 25%，合成"2026 年报净资产转负"概率约 30%—40%。测算基数取自 2026Q3 资产负债表原值，Q4 亏损幅度参照 2025Q4（−3.84 亿元）打折，因商誉已于 2025 年全额减至零、应收账款已由 5.13 亿元降至 2.36 亿元，可计提池子小于上年。</p>
+
+</div></details>
+<p>（2）重要子公司及订单</p>
+<p>2025 年设立武汉市科蓝智算科技有限公司（纳入合并），2026-10-21 参股设立科蓝智柜（湖北）软件科技有限公司——后者为<strong>参股、非控股</strong>，公司已在异动公告中明确"截至目前未对公司经营及财务指标产生影响"（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225455.html" target="_blank" rel="noopener">股票交易异常波动公告</a>）。</p>
+<p>客户集中度低：2025 年前五名客户合计 1.48 亿元、占营收 25.06%，第一大客户 0.48 亿元（8.19%）。<strong>营收下滑不是丢大客户，是全线条项目萎缩</strong>——这一条决定了"抢回订单"不是单点可解的问题。</p>
+<p>履约义务（合同负债）仅 0.68 亿元，不足一个季度营收，在手订单薄。</p>
+<p>（3）ST 相关内容见 §1.3。</p>
+<h2 id="chap2">二、基本面分析</h2>
+<h3 id="sec4">1、路径认定</h3>
+<p>路径：<strong>处罚 ST（C）</strong>。戴帽原因单一、不涉财务类、不涉规范类、无重整程序、不触及重大违法退市；公司自身财报为标准无保留意见。按路径定义属"假 ST"，理论上到日期即可申请撤销。</p>
+<p>但这条路径的定价不取决于"是不是假 ST"，而取决于<strong>撤销要等多久</strong>与<strong>等的过程里净资产会不会先转负</strong>。前者把时间成本拉到 2028 年，后者把风险从"程序性"变成"生存性"。因此本报告把主要篇幅放在通用部分的行业与资产质量，而非摘帽博弈。</p>
+<h3 id="sec5">2、行业六问：上下游与竞争格局</h3>
+<p><strong>结论先行：银行 IT 行业 2026 年是"个位数下滑＋向头部收敛"的存量市场，科蓝不属于收敛的一方——它的营收跌幅是同业的 4 倍以上、毛利率接近行业末位、规模已是 7 家可比公司最小。这不是行业 β，是公司 α 的全面崩塌。</strong></p>
+<p>（1）需求侧：总量微增、结构剧变</p>
+<p>中国银行业 IT 解决方案市场 2026 年预计 1312.9 亿元、CAGR 约 19.3%（IDC 口径，宽口径含硬件与服务）；但更贴合软件厂商的窄口径"银行业务软件"2026 年为 568.66 亿元、同比仅 +2.67%（依据：<a href="https://www.sgpjbg.com/searchtag/27474266.html" target="_blank" rel="noopener">三个皮匠报告·宇信科技专题</a>、<a href="https://www.sgpjbg.com/searchtag/27232547.html" target="_blank" rel="noopener">银行技术及应用白皮书</a>）。<strong>宽窄口径差 20 个百分点以上，说明增量几乎全在算力与硬件，纯软件已进入存量博弈。</strong></p>
+<p>需求结构的三个位移，每一刀都砍在科蓝的主业上：</p>
+<ul><li><strong>从"渠道建设"转向"核心系统替换"</strong>：新建核心系统订单向少数厂商收敛，长亮科技 2025 年以来银行业核心系统新建项目份额约 75%；科蓝不做核心记账系统，不在这一轮的主战场。</li><li><strong>从"人月外包"转向"产品化交付"</strong>：银行集中采购压价、账期拉长，人月模式毛利率被双向挤压。科蓝直接人工占成本 92.6%，是纯度最高的人月模式，受伤最重。</li><li><strong>从"人力投入"转向"AI 投入"</strong>：AI 替代的正是渠道类前端开发与测试人力——<strong>对科蓝是替代，不是增量</strong>（与 §2.4 的估值判断直接相关）。</li></ul>
+<p>（2）上游：不是原材料，是人</p>
+<p>软件行业的"上游"实为人力与基础软硬件：</p>
+<ul><li><strong>人力（占成本 92.6%）</strong>：2025 年末员工 1840 人（技术人员 1128、研发 498、销售仅 48）。2026 年前三季营收 2.66 亿元、年化 3.55 亿元，<strong>人均创收降至 19.3 万元/年</strong>，已低于北京地区金融 IT 工程师的全成本线（按人均 25 万元以上估算）。人均创收低于人均成本，意味着"接单越多亏越多"，公司只能继续砍项目——这正是营收 −36.6% 的机制。</li><li><strong>国产算力与数据库</strong>：公司与华为（鸿蒙、昇腾、鲲鹏、高斯）、昆仑技术做适配，属生态从属方。适配带来的是"参与资格"，不是"议价权"；生态方的定价与分成规则由华为一侧制定。</li><li><strong>自有数据库 SUNDB</strong>：曾被视为替代 Oracle 的抓手，2025 年在中国境内确认收入 <strong>2.03 万元</strong>（2024 年为 469.16 万元，同比 −99.57%）。这条"上游自主化"的叙事在财务上已经归零。</li></ul>
+<p>（3）下游：银行，且只剩中小行</p>
+<p>境内收入占 98.2%、银行客户占 95.4%。从前五大客户名单看（第一名 0.48 亿元、前五合计 25.06%），客户已下沉至城商行、农商行、省农信层级——2025 年公告的重大项目集中在郑州银行、上海银行、江西农信、长江养老、国民养老等。<strong>大行订单已不在科蓝的可及范围内</strong>，原因不是价格，是资质与核心系统绑定关系（大行核心多由中电金信、宇信、神州、长亮承建，渠道类随之绑定）。</p>
+<p>下游议价权完全在银行一侧：集中采购、低价中标、验收后付、账期 12 个月以上。公司应收账款 2.36 亿元、已累计计提坏账 3.48 亿元（2025 年末应收账款余额 5.82 亿元、计提 3.48 亿元），坏账率近 60%——这是下游议价权的量化证据（依据：<a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a>）。</p>
+<p>（4）竞争格局：科蓝已掉出统计意义上的第一梯队</p>
+<p>IDC《中国银行业 IT 解决方案市场份额》前六依次为中电金信、宇信科技、神州信息、南天信息、天阳科技、长亮科技；2022 年份额口径下，前十里也没有科蓝（中电金信 4.4%、宇信 5.8%、神州 4.1%、南天 3.2%、天阳 2.7%、长亮 2.6%，其余 68.6% 归"其他"）。科蓝属于"其他"里的长尾厂商，仅在渠道/网络银行细分有历史积累（依据：<a href="https://www.sgpjbg.com/searchtag/27232547.html" target="_blank" rel="noopener">IDC 份额与格局</a>、<a href="https://pdf.dfcfw.com/pdf/H3_AP202308181595080368_1.pdf" target="_blank" rel="noopener">券商行业报告</a>）。</p>
+<p>七家可比公司 2026 年三季报横比（市值取 2026-11-30 收盘）：</p>
+<table><thead><tr><th>公司</th><th>市值</th><th>26Q3 营收</th><th>营收同比</th><th>26Q3 归母</th><th>26H1 毛利率</th><th>PB</th><th>PS(2025A)</th></tr></thead><tbody><tr><td><strong>ST科蓝</strong></td><td><strong>38.13 亿元</strong></td><td><strong>2.66 亿元</strong></td><td><strong>−36.6%</strong></td><td><strong>−1.12 亿元</strong></td><td><strong>16.0%</strong></td><td><strong>12.9</strong></td><td><strong>6.5</strong></td></tr><tr><td>宇信科技</td><td>100.40 亿元</td><td>19.42 亿元</td><td>−11.2%</td><td>3.79 亿元</td><td>34%</td><td>2.10</td><td>2.8</td></tr><tr><td>长亮科技</td><td>68.81 亿元</td><td>12.54 亿元</td><td>+15.1%</td><td>−0.64 亿元</td><td>24%</td><td>3.29</td><td>3.5</td></tr><tr><td>神州信息</td><td>90.16 亿元</td><td>65.79 亿元</td><td>−24.1%</td><td>−2.98 亿元</td><td>17%</td><td>1.65</td><td>0.7</td></tr><tr><td>天阳科技</td><td>54.04 亿元</td><td>14.31 亿元</td><td>−5.6%</td><td>0.69 亿元</td><td>25%</td><td>1.52</td><td>3.0</td></tr><tr><td>高伟达</td><td>43.18 亿元</td><td>6.27 亿元</td><td>−14.1%</td><td>0.08 亿元</td><td>21%</td><td>6.23</td><td>4.2</td></tr><tr><td>信雅达</td><td>41.18 亿元</td><td>14.39 亿元</td><td>+3.4%</td><td>−0.92 亿元</td><td>10%</td><td>3.66</td><td>2.0</td></tr></tbody></table>
+<p>这张表要读出三件事：</p>
+<ul><li><strong>规模</strong>：科蓝营收 2.66 亿元，是 7 家中最小，仅为倒数第二（高伟达 6.27 亿元）的 42%。</li><li><strong>降幅</strong>：同业中位数约 −11%，科蓝 −36.6%，是行业的 3.3 倍。行业没有腰斩，科蓝腰斩了。</li><li><strong>估值</strong>：科蓝 PB 12.9 是同业中位（2.70）的 4.8 倍、PS 6.5 是中位（2.9）的 2.2 倍；按 2026 年化营收算 PS 达 10.7 倍。<strong>基本面最差、估值最贵的组合。</strong></li></ul>
+<p>（5）公司的"竞争优势"还剩什么</p>
+<p>三条真实的、可验证的资产：</p>
+<ul><li><strong>鸿蒙生态先发</strong>：MADP 4.0 三端适配、鸿蒙移动金融平台 4.0、仓颉＋鸿蒙 TEE 身份认证组件通过安全评测；鸿蒙智能高柜机器人"小蓝"完成全栈信创适配，是行业内少数有硬件形态的产品。</li><li><strong>渠道类客户存量</strong>：手机银行/网络银行的存量系统维护，是收入里最稳的部分（互联网银行含核心 2025 年 1.95 亿元、毛利率 18.09%，是全公司毛利最高的板块）。</li><li><strong>苏州研发中心资产</strong>：5.31 亿元在建工程，位置在苏州，若完工或转让，是唯一体量接近市值的实物资产。</li></ul>
+<p>三条真实的、可验证的劣势：产品化程度低（毛利率 16% 说明还在卖人月）、核心系统缺席（进不了大行主战场）、研发投入被现金约束（研发人员 498 人对应 5.91 亿元营收，人均研发产出低于同业）。</p>
+<p>（6）结论</p>
+<p>行业给的是"存量微增、向头部收敛"，科蓝的位置是"长尾、向外滑"。判断科蓝的价值不能再用"银行 IT 赛道"这个 β 去托底，只能按"现有存量业务＋实物资产"清算式定价——这正是 §2.4 倍数法给出的 0.19 的来源。</p>
+<h3 id="sec6">3、商业模式</h3>
+<p><strong>商业模式没有坏，坏的是它只能赚人力的钱，而人力已经比收入贵。</strong></p>
+<p>三类业务、一个逻辑：给银行做渠道类系统的定制开发与运维，按人月或项目结算，收入＝人数×单价×工期。</p>
+<ul><li><strong>电子渠道及中台</strong>（2025 年 3.33 亿元，占 56.3%）：手机银行、网络银行、渠道中台。这是基本盘，但毛利率 1.33%，等于免费打工。</li><li><strong>互联网银行含互联网核心</strong>（1.95 亿元，占 33.1%）：毛利率 18.09%，是唯一还有毛利的板块，也是"小蓝"机器人、鸿蒙适配的落地场景。</li><li><strong>非银金融</strong>（0.40 亿元，占 6.8%）：证券、消金、保险，2025 年同比 −60.07%，收缩最快。</li></ul>
+<p>增长叙事（3A 战略：AI 数据库、AI 应用与 AI 机器人、AI 算力）在 2025 年报里被完整展开，但落到收入上：国产数据库 2.03 万元、韩国数据库 0.11 亿元、机器人未单列。<strong>叙事与收入之间的缺口，是这家公司当前最大的估值裂缝。</strong></p>
+<h3 id="sec7">4、估值分析与潜在增长倍数</h3>
+<p><strong>按同业可比法，公司合理价值 3.8—11.0 亿元，对应潜在增长倍数 0.19（0.10—0.29），远低于 1，不构成买入。</strong></p>
+<p>分子（合理价值）两条腿，都不含想象空间：</p>
+<ul><li><strong>PB 法</strong>：净资产 2.95 亿元；若按 §1.4 中性情景（在建工程计提 30%）调整至 1.36 亿元。取同业 PB 中位 2.70 倍 → <strong>3.7—8.0 亿元</strong>。</li><li><strong>PS 法</strong>：2026 年化营收 3.55 亿元。亏损公司不给中位 PS，按同业中位 3.0 倍打七折取 2.1 倍 → <strong>7.5 亿元</strong>；不打折则 10.7 亿元。</li></ul>
+<p>两条腿合并取 <strong>3.8—11.0 亿元，中值 7.4 亿元</strong>。</p>
+<p>不进分子的部分（按 <code>valuation-multiple.md</code> 纪律三，"强"维≤1 分的想象空间不进分子）：</p>
+<table><thead><tr><th>想象空间</th><th>为什么不进分子</th></tr></thead><tbody><tr><td>科蓝智柜（AI 柜员）</td><td>参股非控股，公司自认"未对经营和财务指标产生影响"，权益法下连并表都不进</td></tr><tr><td>鸿蒙机器人"小蓝"</td><td>未单列收入，2025 年报仅在"核心竞争力"叙述中出现，无收入、无订单披露</td></tr><tr><td>SUNDB 国产数据库</td><td>2025 年中国境内收入 2.03 万元，已用财务数据自我否定</td></tr><tr><td>AI 算力一体机</td><td>2026-06 与昆仑技术首发方案，无中标、无订单公告</td></tr></tbody></table>
+<p>分母：当前市值 38.13 亿元。</p>
+<p><strong>倍数＝7.4 ÷ 38.13 ≈ 0.19</strong>。区间下限 3.8÷38.13＝0.10，上限 11.0÷38.13＝0.29。</p>
+<p>反向校验（隐含概率法）：若市场按"摘帽后回归同业估值"定价，则 38.13 亿元隐含的"摘帽＋估值修复同时兑现"概率为 7.4÷38.13≈19% 的合理值对应 100%，即市场当前已把<strong>远超合理水平的乐观情形</strong>计入价格。换个说法：现价对应的是"现有业务按 10.7 倍 PS 卖"，而同业最好的宇信只有 2.8 倍。</p>
+<details class="fold"><summary>估值敏感性：不同在建工程减值假设下的倍数</summary><div class="fold-body">
+
+<table><thead><tr><th>在建工程减值</th><th>调整后净资产</th><th>PB 法价值</th><th>PS 法价值</th><th>分子中值</th><th>倍数</th></tr></thead><tbody><tr><td>0%</td><td>2.95 亿元</td><td>8.0 亿元</td><td>7.5—10.7 亿元</td><td>9.0 亿元</td><td>0.24</td></tr><tr><td>30%</td><td>1.36 亿元</td><td>3.7 亿元</td><td>7.5—10.7 亿元</td><td>6.9 亿元</td><td>0.18</td></tr><tr><td>50%</td><td>0.30 亿元</td><td>0.8 亿元</td><td>7.5—10.7 亿元</td><td>5.2 亿元</td><td>0.14</td></tr><tr><td>100%</td><td>−2.36 亿元</td><td>不适用（净资产为负）</td><td>7.5—10.7 亿元</td><td>7.5 亿元</td><td>0.20</td></tr></tbody></table>
+<p>注：在建工程全额减值时净资产为负，PB 法失效，此时估值只能按 PS 法看业务本身——但净资产为负会直接触发 \*ST，届时适用的是退市执行路径的定价，不是倍数法。</p>
+
+</div></details>
+<h2 id="chap3">三、情绪分析</h2>
+<h3 id="sec8">1、行业与概念的主板映射</h3>
+<p><strong>没有主板映射，只有概念映射：银行 IT 板块 11-28 集体微涨 1%—5%，不是主线；能带动科蓝的是"华为鸿蒙"与"AI 柜员"，而这两个符号都在科蓝自己身上，不在板块身上。</strong></p>
+<p>同业 2026-11-28 涨跌幅：宇信 +3.56%、长亮 +0.95%、神州信息 +5.00%、天阳 +3.94%、高伟达 +2.42%、信雅达 +1.85%——普涨但幅度平淡，银行 IT 不是当期主线。</p>
+<p>真正的主线是两条：<strong>AI 算力/国产算力</strong>（科蓝与华为昇腾、昆仑技术适配，属从属方）与<strong>鸿蒙生态</strong>（MADP、小蓝机器人）。这两条都不是科蓝独有，但科蓝是少数同时挂着两条标签、市值又只有 38 亿元的标的——<strong>小市值＋双标签，是它被资金选中的原因，与业绩无关</strong>。</p>
+<p>同类型可比：汇金科技（300561，市值 61.45 亿元、PB 10.72、26Q3 营收 0.71 亿元）与本股同属"小市值＋金融科技＋题材驱动"，说明市场当前愿意给这类标的的定价方式是"市值＋题材"，不是"营收＋利润"。</p>
+<h3 id="sec9">2、主题催化：新·大·强三维打分</h3>
+<p><strong>只有 3 分，属弱题材——"AI 柜员"够新但不够大、更不够强，撑不起独立行情；两个 20% 涨停是弱题材＋小市值＋转债联动的合成结果，不是题材升级。</strong></p>
+<table><thead><tr><th>维度</th><th>得分</th><th>依据</th></tr></thead><tbody><tr><td>新</td><td>2</td><td>科蓝智柜（湖北）2026-10-21 成立，AI 柜员是当年新符号；但"AI 银行"整体不新</td></tr><tr><td>大</td><td>1</td><td>银行网点智能化改造空间可观，但公司未给任何市场规模、渗透率或订单数据，无法量化</td></tr><tr><td>强</td><td>0</td><td>参股非控股；公司公告自认"未对经营及财务指标产生影响"；无订单、无收入、无独家授权</td></tr><tr><td>合计</td><td><strong>3 分</strong></td><td><strong>弱题材</strong></td></tr></tbody></table>
+<h3 id="sec10">3、历史类似行为</h3>
+<p><strong>这只票 23 次异动只有一种模式：贴标签打短线脉冲，从不靠业绩——本次"AI 柜员"是第 4 代符号，符号换了，行为没换。</strong></p>
+<details class="fold"><summary>23 条异动记录（时间倒序）与读法</summary><div class="fold-body">
+
+<table><thead><tr><th>题材时间</th><th>题材</th><th>当日涨幅</th><th>炒作关键词</th></tr></thead><tbody><tr><td>2026-07-28</td><td>脑机接口</td><td>+19.95%</td><td>脑机接口＋跨境支付＋数字货币</td></tr><tr><td>2025-05-09</td><td>华为鸿蒙</td><td>+13.98%</td><td>华为生态伙伴＋跨境支付＋数字货币</td></tr><tr><td>2024-10-14</td><td>华为</td><td>+19.99%（4 连板）</td><td>华为生态＋跨境支付＋数字货币</td></tr><tr><td>2024-10-08</td><td>信创/华为</td><td>+20.02%（2 连板）</td><td>华为支付＋鸿蒙＋数字人民币</td></tr><tr><td>2023-10-17</td><td>华为支付</td><td>+17.90%</td><td>华为支付＋华为钱包＋数字人民币</td></tr><tr><td>2022-07-19</td><td>华为</td><td>+14.80%</td><td>鸿蒙＋数字人民币＋华为钱包</td></tr><tr><td>2021-06-10 至 06-21</td><td>华为相关（5 次）</td><td>单日 12%—20%</td><td>华为鲲鹏＋区块链＋金融科技</td></tr></tbody></table>
+<p>23 条异动记录中，关键词频次最高的是"华为系"（鸿蒙/鲲鹏/钱包/支付，13 次以上）与"数字货币/数字人民币"（10 次），"脑机接口"1 次（2026-07-28，SUNDB LITE 数据库做脑机接口数据底座）。</p>
+<p>每次异动的持续期都不超过 5 个交易日（2024-10 的 4 连板是唯一例外，且随后两个月从 29.91 元跌回 17.36 元）。当前"AI 柜员"是第 4 代符号（前有数字货币、鸿蒙、脑机接口），符号轮换没有改变行为模式。</p>
+<p>龙虎榜印证：2026-11-30 净买入 8827 万元（连续三日涨幅偏离 30% 上榜）；2026-07-28 净买入 9065 万元；而 2026-05-06（立案后首个交易日）跌 19.97%、净卖出 702 万元。利空时无人接、题材时游资抢，是纯粹的资金驱动结构。</p>
+
+</div></details>
+<h2 id="chap4">四、技术分析</h2>
+<p><strong>两个 20% 涨停把股价从年内低点 5.38 元拉到 7.97 元（+48%），停牌前正好停在情绪最高点；复牌戴帽 20% 跌幅限制不变，第一目标位是 6.38 元。</strong></p>
+<p>（1）位置与分位</p>
+<p>前复权月线（2017-06 至 2026-11，114 根）现价 7.97 元处历史收盘分位 <strong>15.8%</strong>，绝对位置低；但历史最高收盘 25.58 元（2024-10）已回撤 68.8%，是"跌了很多之后还在跌"而非"跌到位"。</p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="前复权月收盘价（元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">前复权月收盘价（元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">7.16</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">14.32</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">21.49</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">28.65</text><polyline points="70.0,177.2 86.9,167.2 102.7,167.0 119.6,172.8 135.9,172.1 152.8,178.2 169.2,176.4 186.1,177.4 203.0,121.3 219.3,57.6 236.2,92.5 252.6,120.7 269.4,131.2 286.3,111.2 301.6,132.9 318.5,136.5 334.8,116.7 351.7,103.3 368.1,108.2 385.0,102.4 401.9,113.6 418.2,117.1 435.1,115.2 451.4,118.5 468.3,122.4 485.2,121.8 500.5,152.9 517.4,155.6 533.7,194.3 550.6,202.9 567.0,172.4 583.9,189.3 600.8,197.7 617.1,205.2 634.0,192.8" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="177.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="86.9" cy="167.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="102.7" cy="167.0" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="119.6" cy="172.8" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="135.9" cy="172.1" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="152.8" cy="178.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="169.2" cy="176.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="186.1" cy="177.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="203.0" cy="121.3" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="219.3" cy="57.6" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="219.3" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">25.58</text><circle cx="236.2" cy="92.5" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="252.6" cy="120.7" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="269.4" cy="131.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="286.3" cy="111.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="301.6" cy="132.9" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="318.5" cy="136.5" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="334.8" cy="116.7" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="351.7" cy="103.3" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="368.1" cy="108.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="385.0" cy="102.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="401.9" cy="113.6" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="418.2" cy="117.1" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="435.1" cy="115.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="451.4" cy="118.5" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="468.3" cy="122.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="485.2" cy="121.8" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="500.5" cy="152.9" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="517.4" cy="155.6" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="533.7" cy="194.3" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="550.6" cy="202.9" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="567.0" cy="172.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="583.9" cy="189.3" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="600.8" cy="197.7" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="617.1" cy="205.2" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="617.1" y="195.2" font-size="10.5" fill="#334155" text-anchor="middle">6.35</text><circle cx="634.0" cy="192.8" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="182.8" font-size="10.5" fill="#334155" text-anchor="middle">7.97</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">24/01</text><text x="152.8" y="272" font-size="11" fill="#334155" text-anchor="middle">24/06</text><text x="236.2" y="272" font-size="11" fill="#334155" text-anchor="middle">24/11</text><text x="318.5" y="272" font-size="11" fill="#334155" text-anchor="middle">25/04</text><text x="385.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/08</text><text x="468.3" y="272" font-size="11" fill="#334155" text-anchor="middle">26/01</text><text x="550.6" y="272" font-size="11" fill="#334155" text-anchor="middle">26/06</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/11</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">腾讯财经前复权月线</figcaption></figure></p>
+<p>读图：2024-10 的 25.58 元是数字货币＋华为概念双轮推出来的历史峰值，此后 25 个月单边下行，2026 年 7 月"脑机接口"一次反弹到 10.62 元后再度回落，11 月创年内新低 5.38 元才被两连板拉起。每一次反弹的高点都低于前一次，是标准的下降趋势结构。</p>
+<p>（2）关键价位</p>
+<table><thead><tr><th>位置</th><th>价格</th><th>含义</th></tr></thead><tbody><tr><td>ST 前收盘</td><td>7.97 元</td><td>2026-11-30 涨停价，情绪峰值</td></tr><tr><td>首日理论跌停</td><td>6.38 元</td><td>20% 跌幅限制下的第一个跌停位</td></tr><tr><td>起涨点</td><td>6.11 元</td><td>11-25 收盘，两连板起点；跌破即回吐全部涨幅</td></tr><tr><td>年内低点</td><td>5.38 元</td><td>2026-11-23 盘中低点，也是月线级别支撑</td></tr><tr><td>上方套牢区</td><td>11.18 元</td><td>2026-07 高点，两连板之前的结构性压力位</td></tr></tbody></table>
+<p>（3）缠论与筹码</p>
+<p>日线级别：2026-06 至 2026-11 构成一个下跌中枢（区间约 5.38—7.40 元），11-27、11-30 两根 20% 长阳直接冲出中枢上沿，属"突破中枢的上涨"。按缠论读法，突破中枢若由内幕资金先动，则突破后回抽中枢上沿（7.40 元附近）不破为第二类买点；但<strong>本股的突破发生在戴帽公告前两个交易日，突破的性质是"消息不对称下的抢跑"，不是趋势启动</strong>——公告 11-30 17:00 才收到，行情 11-26 已启动（异动公告确认 11-26、11-27、11-30 三日累计偏离 30.46%）。</p>
+<p>筹码结构：2026-09-30 股东户数 59421 户、较上期 +11.75%，户均持股 8052 股、户均市值 5.90 万元；两连板换手率分别达 11.1%（11-27）与 17.1%（11-30），筹码已在高位大规模换手。<strong>上涨中户数增加＝散户接盘，不是主力吸筹。</strong></p>
+<p>（4）复权与口径</p>
+<p>全部价格为前复权。本股曾经历 2023-07 每 10 股派 0.1 元的小额分红，复权影响可忽略；无重整除权、无大比例送转，不复权与前复权差异小于 1%，分位结论稳健。</p>
+<p>（5）结论</p>
+<p>短线超买叠加利空落地，技术面给出的信号是<strong>复牌即减仓</strong>：6.38 元是第一个跌停位，5.38 元是月线支撑，两者之间的空间约 19%。在 5.38 元被有效跌破之前，不具备"超跌反弹"的交易价值——因为跌破 5.38 元意味着连年内低点都失守，届时的定价逻辑是"净资产转负"，不是"超跌"。</p>
+<h2 id="chap5">五、投资结论</h2>
+<h3 id="sec11">1、结论要素</h3>
+<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td><strong>判断</strong></td><td><strong>卖出</strong></td></tr><tr><td>主要理由</td><td>① <strong>摘帽锁到 2028 年</strong>：撤销需"决定书起满 12 个月"，现仅有事先告知书（<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225456.html" target="_blank" rel="noopener">ST 实施公告</a>），2027 全年无摘帽可能，与"假 ST 一年摘帽"的市场默认预期存在一年以上的时间差。<br>② <strong>估值是 7 家同业最贵</strong>：PB 12.9 倍（中位 2.70）、PS 6.5 倍（中位 2.9），而营收降幅 −36.6% 是最大、净利率 −42% 是最差（<a href="https://data.eastmoney.com/notices/detail/300663/AN202610281831125047.html" target="_blank" rel="noopener">2026 年三季度报告</a>）。<br>③ <strong>净资产 2.95 亿元对上在建工程 5.31 亿元</strong>：苏州研发中心进度 85% 已延期，2026 年报一次 56% 以上减值即转负，触发财务类 \*ST 并与处罚 ST 叠加（<a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a>、<a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958919.html" target="_blank" rel="noopener">募投项目调整进度</a>）。<br>④ <strong>现金流绷到极限</strong>：应付职工薪酬 1.52 亿元≈6.5 个月人力成本、1.8 亿元募集资金延期补流、净有息负债 7.95 亿元、货币资金仅 1.33 亿元（<a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958915.html" target="_blank" rel="noopener">延期归还募集资金</a>）。<br>⑤ <strong>两连板是消息不对称下的抢跑</strong>：11-26 起涨、11-30 17:00 收告知书，20% 涨幅由"AI 柜员"传闻驱动且公司自认无财务影响（<a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225455.html" target="_blank" rel="noopener">异动公告</a>），复牌即利空兑现。</td></tr><tr><td>失效条件</td><td>① 苏州研发中心获政府收储或产业方整体受让，且价格不低于 5.31 亿元账面值；② 单季营收重回 1.5 亿元以上且毛利率回到 25%，证明主业止血；③ 转债 2.34 亿元大规模转股，净资产单次增厚 2 亿元以上；④ 出现持股 20% 以上的产业投资人或国资平台，给出资产注入承诺。任一成立即须重估。</td></tr><tr><td>参考买入区间</td><td>不适用（结论为卖出）。若必须给"重新具备价值"的价格：市值 7.4 亿元对应 <strong>1.55 元</strong>，明显低于面值与任何现实交易区间，说明现有价格与合理价值之间没有可交易的重叠带。</td></tr><tr><td>目标区间</td><td><strong>市值 12—20 亿元（2.5—4.2 元）</strong>。锚定方式：以中性情景合理价值 7.4 亿元为底，叠加"壳价值＋AI 题材"溢价的 60%—170%，仍低于现市值 47%—68%。</td></tr><tr><td>可买卖时间窗口</td><td>结论有效期至 2027-04-30（年报披露）。<strong>2026-12-02 复牌为减仓窗口</strong>；2027-01 业绩预告、2027-04 年报为第二、第三个验证点；<strong>摘帽申请窗口在 2028 年上半年，2027 年内不构成催化</strong>。</td></tr><tr><td>仓位建议</td><td><strong>0</strong>。已持仓者复牌当日减至零；不做"跌停板撬板"的博弈（创业板 ST 维持 20% 跌幅，单日损失是同板 ST 的 4 倍）。</td></tr><tr><td>最大风险</td><td><strong>在建工程不减值且转债顺利转股，净资产被动增厚至 5 亿元以上、PB 骤降至 7 倍以内，叠加上市公司被产业方举牌，则"低价卖壳"逻辑会先于"净资产转负"兑现，本结论的方向可能在 6—12 个月内被推翻。</strong></td></tr></tbody></table>
+<h3 id="sec12">2、反方观点与评判</h3>
+<p><strong>五条反方观点全部不成立，其中最危险的一条是把"假 ST"等同于"快摘帽"——这一个时点错误，构成本案全部的定价偏差。</strong></p>
+<details class="fold"><summary>反方观点逐条评判</summary><div class="fold-body">
+
+<table><thead><tr><th>反方观点</th><th>来源</th><th>评判</th></tr></thead><tbody><tr><td>"处罚型 ST 是假 ST，到日子就摘帽，历史上这类票摘帽前都有一波"</td><td>市场通行认知、雪球类讨论</td><td><strong>时间点算错</strong>。9.11 条第二款是"决定书之日起满 12 个月"，不是告知书。同型样本（ST 节能）已固化该判据。告知书 2026-11-30，决定书最快 2027Q1，满 12 个月即 2028Q1。市场把"假 ST"等同于"快摘帽"，是本案最大的定价错误。</td></tr><tr><td>"股价已从 29.91 跌到 7.97，跌了 73%，位置已经很低"</td><td>技术派</td><td><strong>分位低≠便宜</strong>。分位 15.8% 是相对自身历史，PB 12.9 倍是相对同业。跌 73% 之后 PB 仍是同业 4.8 倍，说明跌的是"曾经的泡沫"，不是"现在的折价"。</td></tr><tr><td>"AI 柜员＋鸿蒙机器人是第二增长曲线，380 亿银行网点改造市场"</td><td>公司 3A 战略叙述、自媒体</td><td><strong>无收入、无订单、参股非控股</strong>。三维打分 3 分（弱题材）；国产数据库 2025 年收入 2.03 万元是同一叙事的上一代版本，已用财务数据证伪。按估值纪律"强"维≤1 不进分子。</td></tr><tr><td>"第一大股东只有 3.42%，是干净的壳，随时可能被借壳"</td><td>游资逻辑</td><td><strong>壳逻辑成立，但不是现在</strong>。壳价值需要"净资产为正＋无重大诉讼＋控制权可交割"三个前提；本股 2026 年报净资产可能转负、实控人股份仍在被司法拍卖、处罚决定书未出。壳的价值要等这三件事落定才谈得上，落定前买入等于替司法拍卖的接盘方抬价。</td></tr><tr><td>"转债 160 元、正股两个涨停，资金明显看多"</td><td>盘面</td><td><strong>转债 160 元对转股价值 90.6 元，溢价 76.8%，是纯粹的债端炒作</strong>，与正股基本面无关；且转债溢价越高，越不会转股，净资产增厚的路径反而更远。债端越热，正股越是"被借用的题材壳"。</td></tr></tbody></table>
+
+</div></details>
+<details class="fold"><summary>压力测试：五问自检</summary><div class="fold-body">
+
+<ol><li><strong>市占率怎么来的？</strong> 科蓝未进 IDC 前六、2022 年份额未进前十，公司自称"渠道类领先"但无第三方份额数据支撑，按"其他 68.6%"处理。</li><li><strong>框架协议≠收入？</strong> 无框架协议披露，2025 年前五大客户 25.06%，客户分散，不适用。</li><li><strong>中标≠订单？</strong> 2025 年报列举的重大项目均为"技术服务/开发项目"，未披露金额，按已确认收入口径处理。</li><li><strong>引用时点是否过期？</strong> 财务取 2026Q3（最新应披露期），行情取 2026-11-30（停牌前最后交易日），行业数据取 2026 年口径，均未过期。</li><li><strong>数据什么级别？</strong> 处罚事实、ST 规则、撤销条件、在建工程明细、员工人数、前五大客户均为公告原文一级；行业规模为 IDC 转述（二级）；同业财务为东财接口（二级，已与三季报口径交叉核对）；11-27/11-30 涨停原因来自公司异动公告自述（一级）。</li></ol>
+
+</div></details>
+<details class="fold"><summary>附录 A · 待核实/需补充清单</summary><div class="fold-body">
+
+<ol><li>《行政处罚决定书》出具日期——决定摘帽计时起点，目前只有告知书，须持续跟踪。</li><li>2020/2022 年报追溯重述的具体方案与完成时点——撤销条件①，尚未披露。</li><li>苏州研发中心建设项目的后续处置（续建/停工/转让）与 2026 年报减值测试结论——净资产生死线，年报附注披露前无法核实。</li><li>翁天波的身份与举牌意图——持股 2.45% 且通过法拍持续增持，未达 5% 披露线，公告未披露其背景。</li><li>科蓝转债 2026 年第五次临时股东会（审议下修转股价）的表决结果——尚未召开。</li><li>科蓝智柜（湖北）的股权结构、经营范围与实缴出资——公司仅披露"参股"，未披露比例。</li><li>2026 年业绩预告——按规则应在 2027-01-31 前披露（如触及）。</li></ol>
+
+</div></details>
+<details class="fold"><summary>附录 B · 关键信源</summary><div class="fold-body">
+
+<ul><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225456.html" target="_blank" rel="noopener">关于公司股票被实施其他风险警示暨股票及可转债停复牌的提示性公告（2026-089）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225454.html" target="_blank" rel="noopener">关于公司及相关当事人收到《行政处罚事先告知书》的公告（2026-088）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611301832225455.html" target="_blank" rel="noopener">股票交易异常波动公告（2026-087）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591744.html" target="_blank" rel="noopener">2025 年年度报告</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202610281831125047.html" target="_blank" rel="noopener">2026 年三季度报告</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202608280006758360.html" target="_blank" rel="noopener">2026 年半年度报告</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958916.html" target="_blank" rel="noopener">关于董事会提议向下修正"科蓝转债"转股价格的公告（2026-085）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958915.html" target="_blank" rel="noopener">关于延期归还闲置募集资金并继续用于暂时补充流动资金的公告（2026-084）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202611231831958919.html" target="_blank" rel="noopener">关于募集资金投资项目调整实施进度的公告</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202610081830213613.html" target="_blank" rel="noopener">关于 2026 年第三季度科蓝转债转股情况的公告（2026-073）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821591647.html" target="_blank" rel="noopener">董事会关于带强调事项段无保留意见内控审计报告涉及事项的专项说明</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202604261821592471.html" target="_blank" rel="noopener">关于核销应收款项的公告（2026-028）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202609221829763940.html" target="_blank" rel="noopener">关于控股股东及一致行动人权益变动触及 1% 整数倍的公告（2026-071）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202610261830939058.html" target="_blank" rel="noopener">关于控股股东一致行动人部分公司股份被司法拍卖完成过户的公告（2026-075）</a></li><li><a href="https://data.eastmoney.com/notices/detail/300663/AN202604301821861182.html" target="_blank" rel="noopener">关于收到中国证监会立案告知书的公告</a></li></ul>
+
+</div></details>
+<h3 id="sec13">版本记录</h3>
+<table><thead><tr><th>版本</th><th>修订日</th><th>主要改动</th></tr></thead><tbody><tr><td>第 1 次修改</td><td>2026-12-01</td><td>首版。按五段框架建立：处罚型 ST 路径认定、摘帽双关卡（决定书＋12 个月）时点推算至 2028 年上半年、行业上下游与竞争格局七家横比、在建工程 5.31 亿元对净资产 2.95 亿元的减值敏感性、潜在增长倍数 0.19 判卖出。</td></tr></tbody></table>
+<hr>
+<p><strong>一句话结论：ST科蓝是一只"假 ST、真烂账"的票——处罚摘帽要等到 2028 年，净资产却可能在 2026 年报就先转负，而当前 38 亿元市值对应的 PB 是同业的 4.8 倍，两个 20% 涨停只是消息不对称下的抢跑，复牌即卖点。</strong></p>
+<p><strong>免责声明</strong>：本报告依据公开披露信息撰写，所引数据均标注来源，不构成任何投资建议。ST 类标的波动剧烈（创业板 ST 维持 20% 涨跌幅），投资者应自行判断并承担风险。</p>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
