@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST能特（002102.SZ）业务演变史</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>5 章 · 0 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">一、四个时代：业务主线怎么换的</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">二、逐年业务细节：主营构成怎么迁的</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">三、五条业务线各自怎么演变的</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">四、演变史对当前估值的三条硬约束</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">五、投资结论</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">ST能特（002102.SZ）业务演变史</h1>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>一句话结论</strong></td><td><strong>20 年换了四任主业：陶瓷家用品 → 跨界重组 → 贸易撑规模 → 化工藏利润；真正持续的利润引擎只有能特科技（医药中间体＋维 E），而两次戴帽同源——林氏家族违规占资担保。营收从 3.29 亿到 159 亿再回 72.72 亿，是"贸易冲规模、化工出利润"的结构性错配，不是成长曲线。</strong></td></tr><tr><td>演化主线</td><td>2006 陶瓷起家 → 2012 连亏戴 \*ST → 2014 收购能特（18 亿）→ 2015 剥离陶瓷 → 2017 收购塑米（16.8 亿）营收暴增 10 倍 → 2018 违规担保爆雷亏损 27.12 亿戴 ST → 2019 维 E 出表设益曼特 → 2023 摘帽 → 2025 缩贸易+商誉减值 → 2026 二次戴帽+立案</td></tr><tr><td>数据底盘</td><td>招股说明书 1 份＋年报 20 份（2006—2025）＋半年报 20 份（2007—2026），共 41 份全文抽取；源 PDF 与文本存 <code>Desktop\ST选股\.research\txt_底稿\002102.SZ ST能特\历年报告\</code></td></tr><tr><td>基准日</td><td>2026-12-02；财务数为各年报当年披露数（2025 年报对 2024 有追溯重述，两列并列）</td></tr></tbody></table>
+<details class="fold"><summary>数据来源与口径说明</summary><div class="fold-body">
+
+<ul><li>招股说明书：<a href="https://data.eastmoney.com/notices/detail/002102/AN201202260003896547.html" target="_blank" rel="noopener">《首次公开发行股票招股说明书》</a>（2006-12-15），发行 3000 万股、每股 5.96 元、募资净额约 1.63 亿元。</li><li>年报清单：2006—2025 各年度年度报告，来自东财公告库 PDF 直链，逐份本地抽取全文；关键节点在正文行内标注公告链接。</li><li>半年报：2007—2026 上半年各期，用于核对年内节奏（募投进度、产能投产时点、分产品结构），不单列年度财务数。</li><li>口径：2015 年营收 13.16 亿含家用品分销与贸易（当年剥离 16 家子公司）；2017 年起塑米信息并表，营收口径跃升；2019 年起维 E 出表为投资收益，营收不含维 E 销售。</li><li>2025 年报将 2024 营收由 122.80 亿追溯重述为 102.62 亿、归母由 -5.88 亿重述为 -6.00 亿；本稿逐年表同时列原始数与重述数，避免口径混淆。</li></ul>
+
+</div></details>
+<h2 id="chap0">一、四个时代：业务主线怎么换的</h2>
+<p><strong>结论：这家公司不是"一直做化工"，而是四次换引擎；每次换引擎都靠并购而非内生，因此留下高商誉、高应收款和治理后遗症——2026 年二次戴帽就是 2018 年那次治理爆雷的回声。</strong></p>
+<details class="fold"><summary>四时代逐段证据</summary><div class="fold-body">
+
+<p><strong>1、2006—2013 陶瓷家用品：上市即巅峰，靠贸易续命</strong></p>
+<ul><li>招股书自述主业为日用陶瓷开发生产销售＋经销玻璃等家用品，陶瓷主营利润贡献率 90% 以上，2006 年营收 3.29 亿、毛利率 31.91%，前五大客户占销售 59.04%（<a href="https://data.eastmoney.com/notices/detail/002102/AN201202260003896547.html" target="_blank" rel="noopener">招股说明书</a>、<a href="https://data.eastmoney.com/notices/detail/002102/AN201202270004175190.html" target="_blank" rel="noopener">2006 年报</a>）。</li><li>2007 年营收 4.09 亿、归母 0.24 亿；2008 年营收 6.50 亿但归母降至 0.06 亿；2009 年营收 8.02 亿、归母 0.07 亿——规模涨、利润不涨。</li><li>2010、2011 连续两年归母为负（-0.87 亿、-1.74 亿），2012-04-26 起戴 \*ST（<a href="https://data.eastmoney.com/notices/detail/002102/AN201205070005166111.html" target="_blank" rel="noopener">2012 年报</a>）。</li><li>2013 年靠新开大宗商品贸易冲出 13.1 亿贸易额，全年营收 18.67 亿（+168.29%）摘星，但扣非仍为 -1.03 亿——<strong>靠非经常性损益保壳</strong>。同年 1.90 亿收购燊乾矿业 100% 股权。</li></ul>
+<p><strong>2、2014—2016 跨界重组：陶瓷卖掉、化工买进、电商装进</strong></p>
+<ul><li>2014 年以 18 亿估值发行股份＋现金收购能特科技 100% 股权，配套募资不超 6 亿；2015 年完成并表（<a href="https://data.eastmoney.com/notices/detail/002102/AN201404140005430840.html" target="_blank" rel="noopener">2014 年报</a>、<a href="https://data.eastmoney.com/notices/detail/002102/AN201504260009370144.html" target="_blank" rel="noopener">2015 年报</a>）。</li><li>2015 年剥离 16 家陶瓷、竹木、玻璃家用品子公司，产生投资收益 1.35 亿；当年营收 13.16 亿（-29.76%）、归母 1.93 亿——<strong>利润靠卖资产，不靠经营</strong>。</li><li>2016 年营收 8.87 亿、归母 2.45 亿，医药化工占 48.45%、贸易占 42.63%；能特科技 120 吨他汀、100 吨五氟苯酚、80 吨 NT02-8 等产能陆续投产（<a href="https://data.eastmoney.com/notices/detail/002102/AN201704170510321582.html" target="_blank" rel="noopener">2016 年报</a>、<a href="https://data.eastmoney.com/notices/detail/002102/AN201608300017403783.html" target="_blank" rel="noopener">2016 半年报</a>）。</li><li>2016-12 证监会核准以 16.8 亿估值收购塑米信息，2017-01 完成股份上市（<a href="https://data.eastmoney.com/notices/detail/002102/AN201804161123781411.html" target="_blank" rel="noopener">2017 年报</a>）。</li></ul>
+<p><strong>3、2017—2019 贸易撑规模：营收十倍跳，利润没跟上</strong></p>
+<ul><li>塑米并表后 2017 年营收 97.36 亿（+997.36%），贸易占 89.82%；2018 年 142.93 亿、贸易占 91.65%；2019 年 159.36 亿、贸易占 92.67%（<a href="https://data.eastmoney.com/notices/detail/002102/AN201804161123781411.html" target="_blank" rel="noopener">2017 年报</a>、<a href="https://data.eastmoney.com/notices/detail/002102/AN202004271378799524.html" target="_blank" rel="noopener">2019 年报</a>）。</li><li>医药化工营收始终在 9—11 亿区间，占比从 48.45% 被稀释到 6.92%——<strong>公司实质变成一家塑料贸易商，化工利润被贸易流水淹没</strong>。</li><li>2018 年维 E 扩产至 3 万吨；但同年林氏家族违规开票、担保、借款爆雷，非经常性损益 -31.08 亿（其中或有事项 -10.50 亿、其他 -16.34 亿、投资性房地产减值 -4.59 亿），归母 <strong>-27.12 亿</strong>，2018-10-16 起戴 ST（<a href="https://data.eastmoney.com/notices/detail/002102/AN201904291324500816.html" target="_blank" rel="noopener">2018 年报</a>）。</li><li>2019 年将维 E 生产线资产出资设立益曼特，以石首能特 33% 股权注入，再以 10.77 亿将益曼特 75% 股权出售给 DSM，保留 25% 股权＋扣除 DSM 费用后 50% 利润分成——<strong>维 E 从此退出营收、只走投资收益</strong>（<a href="https://data.eastmoney.com/notices/detail/002102/AN202004271378799524.html" target="_blank" rel="noopener">2019 年报</a>）。</li></ul>
+<p><strong>4、2020—2026 收缩聚焦：贸易退潮，维 E 成利润核心，治理问题二次发作</strong></p>
+<ul><li>2020—2024 营收在 111—135 亿区间震荡，贸易占比稳定在 90% 以上；2025 年主动缩减塑贸，营收降至 72.72 亿（-29.14%），贸易占比 87.86%（<a href="https://data.eastmoney.com/notices/detail/002102/AN202605061821989107.html" target="_blank" rel="noopener">2025 年报</a>）。</li><li>2025 年维 E 贡献利润 <strong>6.45 亿</strong>，但医药中间体业绩不及预期，计提商誉减值 <strong>2.54 亿</strong>（能特资产组 2.31 亿），归母 2.48 亿、扣非 3.83 亿——<strong>利润全靠参股分红，商誉仍在减值</strong>。</li><li>2026-04-30 因 2025 年内控否定意见二次戴帽；2026-04-01 证监会立案，至今无进展。</li></ul>
+
+</div></details>
+<details class="fold"><summary>二十年营收与利润时间序列（逐年数，单位亿元）</summary><div class="fold-body">
+
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="20 年营业收入演变（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">20 年营业收入演变（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">44.62</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">89.24</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">133.86</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">178.48</text><rect x="62.5" y="249.9" width="15.1" height="4.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="70.0" y="243.9" font-size="10.5" fill="#334155" text-anchor="middle">3.29</text><rect x="92.1" y="249.0" width="15.1" height="5.0" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="99.7" y="243.0" font-size="10.5" fill="#334155" text-anchor="middle">4.09</text><rect x="121.9" y="246.0" width="15.1" height="8.0" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="129.4" y="240.0" font-size="10.5" fill="#334155" text-anchor="middle">6.5</text><rect x="151.5" y="244.1" width="15.1" height="9.9" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="159.1" y="238.1" font-size="10.5" fill="#334155" text-anchor="middle">8.02</text><rect x="181.2" y="245.7" width="15.1" height="8.3" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="188.7" y="239.7" font-size="10.5" fill="#334155" text-anchor="middle">6.77</text><rect x="210.9" y="245.9" width="15.1" height="8.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="218.4" y="239.9" font-size="10.5" fill="#334155" text-anchor="middle">6.55</text><rect x="240.6" y="245.4" width="15.1" height="8.6" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="248.1" y="239.4" font-size="10.5" fill="#334155" text-anchor="middle">6.96</text><rect x="270.3" y="231.0" width="15.1" height="23.0" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="277.8" y="225.0" font-size="10.5" fill="#334155" text-anchor="middle">18.67</text><rect x="299.9" y="230.9" width="15.1" height="23.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="307.5" y="224.9" font-size="10.5" fill="#334155" text-anchor="middle">18.74</text><rect x="329.6" y="237.8" width="15.1" height="16.2" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="337.1" y="231.8" font-size="10.5" fill="#334155" text-anchor="middle">13.16</text><rect x="359.3" y="243.1" width="15.1" height="10.9" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="366.9" y="237.1" font-size="10.5" fill="#334155" text-anchor="middle">8.87</text><rect x="389.0" y="134.0" width="15.1" height="120.0" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="396.5" y="128.0" font-size="10.5" fill="#334155" text-anchor="middle">97.36</text><rect x="418.7" y="77.8" width="15.1" height="176.2" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="426.2" y="71.8" font-size="10.5" fill="#334155" text-anchor="middle">142.93</text><rect x="448.3" y="57.6" width="15.1" height="196.4" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="455.9" y="51.6" font-size="10.5" fill="#334155" text-anchor="middle">159.36</text><rect x="478.1" y="95.7" width="15.1" height="158.3" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="485.6" y="89.7" font-size="10.5" fill="#334155" text-anchor="middle">128.42</text><rect x="507.7" y="87.2" width="15.1" height="166.8" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="515.3" y="81.2" font-size="10.5" fill="#334155" text-anchor="middle">135.33</text><rect x="537.4" y="102.9" width="15.1" height="151.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="544.9" y="96.9" font-size="10.5" fill="#334155" text-anchor="middle">122.6</text><rect x="567.1" y="116.8" width="15.1" height="137.2" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="574.6" y="110.8" font-size="10.5" fill="#334155" text-anchor="middle">111.29</text><rect x="596.8" y="102.6" width="15.1" height="151.4" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="604.3" y="96.6" font-size="10.5" fill="#334155" text-anchor="middle">122.8</text><rect x="626.5" y="164.4" width="15.1" height="89.6" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="634.0" y="158.4" font-size="10.5" fill="#334155" text-anchor="middle">72.72</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">06/12</text><text x="159.1" y="272" font-size="11" fill="#334155" text-anchor="middle">09/12</text><text x="218.4" y="272" font-size="11" fill="#334155" text-anchor="middle">11/12</text><text x="307.5" y="272" font-size="11" fill="#334155" text-anchor="middle">14/12</text><text x="396.5" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="485.6" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="544.9" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年度报告，2025 年报对2024 重述为102.62 亿</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="20 年归母净利润演变（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">20 年归母净利润演变（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">-31.2</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">-20.66</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">-10.12</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">0.43</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">10.97</text><line x1="62" y1="91.2" x2="642" y2="91.2" stroke="#64748b" stroke-width="1.2"/><polyline points="70.0,89.5 99.7,90.0 129.4,90.9 159.1,90.9 188.7,95.8 218.4,100.3 248.1,90.2 277.8,89.8 307.5,90.9 337.1,81.2 366.9,78.5 396.5,76.5 426.2,232.7 455.9,55.3 485.6,84.7 515.3,86.0 544.9,68.1 574.6,77.7 604.3,121.9 634.0,78.3" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="89.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="99.7" cy="90.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="129.4" cy="90.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="159.1" cy="90.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="188.7" cy="95.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="218.4" cy="100.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="248.1" cy="90.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="277.8" cy="89.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="307.5" cy="90.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="337.1" cy="81.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="366.9" cy="78.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="396.5" cy="76.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="426.2" cy="232.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="426.2" y="222.7" font-size="10.5" fill="#334155" text-anchor="middle">-27.12</text><circle cx="455.9" cy="55.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="455.9" y="45.3" font-size="10.5" fill="#334155" text-anchor="middle">6.89</text><circle cx="485.6" cy="84.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="515.3" cy="86.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="544.9" cy="68.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="574.6" cy="77.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="604.3" cy="121.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="78.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="68.3" font-size="10.5" fill="#334155" text-anchor="middle">2.48</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">06/12</text><text x="159.1" y="272" font-size="11" fill="#334155" text-anchor="middle">09/12</text><text x="218.4" y="272" font-size="11" fill="#334155" text-anchor="middle">11/12</text><text x="307.5" y="272" font-size="11" fill="#334155" text-anchor="middle">14/12</text><text x="396.5" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="485.6" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="544.9" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年度报告；2018 年含-31.08 亿非经常性损益</figcaption></figure></p>
+<p><strong>读数</strong>：两次亏损深渊（2011 年 -1.74 亿、2018 年 -27.12 亿、2024 年 -5.88 亿）都对应治理事件或资产减值，不是业务周期。2019 年 6.89 亿含益曼特出售收益，2025 年 2.48 亿含维 E 分红但扣非 3.83 亿高于归母——<strong>归母与扣非长期倒挂，说明非经常损益持续为负</strong>。</p>
+
+</div></details>
+<h2 id="chap1">二、逐年业务细节：主营构成怎么迁的</h2>
+<p><strong>结论：分行业营收比总营收更能说明问题——贸易从 2016 年 42.63% 一路涨到 2024 年 91.01%，医药化工从 48.45% 被压到 8.64%；2025 年贸易回落至 87.86%，但医药化工绝对额也缩了 19.57%，不是"主业回归"。</strong></p>
+<details class="fold"><summary>分行业营收结构（2015—2026H1，单位亿元）</summary><div class="fold-body">
+
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="医药化工营收（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">医药化工营收（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">3.16</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">6.32</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">9.48</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">12.63</text><polyline points="70.0,182.6 126.5,179.1 182.9,94.1 239.2,57.6 295.6,61.9 352.1,160.0 408.4,104.1 464.8,76.4 521.1,69.9 577.6,69.2 634.0,105.5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="182.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="172.6" font-size="10.5" fill="#334155" text-anchor="middle">4.1</text><circle cx="126.5" cy="179.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="182.9" cy="94.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="239.2" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="239.2" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">11.28</text><circle cx="295.6" cy="61.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="352.1" cy="160.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="408.4" cy="104.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="464.8" cy="76.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="521.1" cy="69.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="577.6" cy="69.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="105.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="95.5" font-size="10.5" fill="#334155" text-anchor="middle">8.53</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">15/12</text><text x="126.5" y="272" font-size="11" fill="#334155" text-anchor="middle">16/12</text><text x="239.2" y="272" font-size="11" fill="#334155" text-anchor="middle">18/12</text><text x="295.6" y="272" font-size="11" fill="#334155" text-anchor="middle">19/12</text><text x="408.4" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="464.8" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="577.6" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年度报告分行业表</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="贸易业务营收（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">贸易业务营收（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">41.35</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">82.7</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">124.05</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">165.4</text><polyline points="70.0,249.0 132.6,137.7 195.3,79.8 257.9,57.6 320.7,90.9 383.3,86.1 445.9,105.1 508.6,120.7 571.4,105.3 634.0,169.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="249.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="239.0" font-size="10.5" fill="#334155" text-anchor="middle">3.78</text><circle cx="132.6" cy="137.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="132.6" y="127.7" font-size="10.5" fill="#334155" text-anchor="middle">87.45</text><circle cx="195.3" cy="79.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="195.3" y="69.8" font-size="10.5" fill="#334155" text-anchor="middle">130.99</text><circle cx="257.9" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="257.9" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">147.68</text><circle cx="320.7" cy="90.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="320.7" y="80.9" font-size="10.5" fill="#334155" text-anchor="middle">122.6</text><circle cx="383.3" cy="86.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="383.3" y="76.1" font-size="10.5" fill="#334155" text-anchor="middle">126.2</text><circle cx="445.9" cy="105.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="445.9" y="95.1" font-size="10.5" fill="#334155" text-anchor="middle">111.95</text><circle cx="508.6" cy="120.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="508.6" y="110.7" font-size="10.5" fill="#334155" text-anchor="middle">100.23</text><circle cx="571.4" cy="105.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="571.4" y="95.3" font-size="10.5" fill="#334155" text-anchor="middle">111.77</text><circle cx="634.0" cy="169.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="159.0" font-size="10.5" fill="#334155" text-anchor="middle">63.9</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">16/12</text><text x="132.6" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="257.9" y="272" font-size="11" fill="#334155" text-anchor="middle">19/12</text><text x="320.7" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="383.3" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="445.9" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="571.4" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年度报告分行业表；2024 营收已按2025 年报重述</figcaption></figure></p>
+<table><thead><tr><th>年度</th><th>总营收（亿）</th><th>医药化工（亿/占比）</th><th>贸易（亿/占比）</th><th>其他</th><th>关键事件</th></tr></thead><tbody><tr><td>2026H1</td><td>26.92</td><td>5.60/20.80%</td><td>21.21/78.80%</td><td>园区</td><td>二次戴帽＋立案；维 E Q2 环比回升</td></tr><tr><td>2025</td><td>72.72</td><td>8.53/11.74%</td><td>63.90/87.86%</td><td>园区 0.23</td><td>缩贸易；商誉减值 2.54 亿；维 E 利润 6.45 亿</td></tr><tr><td>2024</td><td>102.62（重述）</td><td>10.61/10.34%</td><td>91.58/89.24%</td><td>园区 0.37</td><td>归母 -5.88 亿、扣非 -5.16 亿</td></tr><tr><td>2023</td><td>111.29</td><td>10.57/9.50%</td><td>100.23/90.05%</td><td>园区 0.37</td><td>2023-05-11 摘帽</td></tr><tr><td>2022</td><td>122.60</td><td>10.20/8.32%</td><td>111.95/91.31%</td><td>园区 0.29</td><td>归母 4.44 亿主要非经常</td></tr><tr><td>2021</td><td>135.33</td><td>8.61/6.36%</td><td>126.20/93.25%</td><td>园区 0.33</td><td>国资司法拍卖入主</td></tr><tr><td>2020</td><td>128.42</td><td>5.40/4.20%</td><td>122.60/95.47%</td><td>租赁 0.18</td><td>维 E 出表后首年</td></tr><tr><td>2019</td><td>159.36</td><td>11.03/6.92%</td><td>147.68/92.67%</td><td>租赁/保理</td><td>益曼特设立，维 E 出表</td></tr><tr><td>2018</td><td>142.93</td><td>11.28/7.89%</td><td>130.99/91.65%</td><td>园区 0.48</td><td>违规担保爆雷，归母 -27.12 亿</td></tr><tr><td>2017</td><td>97.36</td><td>9.18/9.43%</td><td>87.45/89.82%</td><td>园区 0.47</td><td>塑米并表，营收十倍跳</td></tr><tr><td>2016</td><td>8.87</td><td>4.30/48.45%</td><td>3.78/42.63%</td><td>园区 0.60</td><td>医药化工占比最高</td></tr><tr><td>2015</td><td>13.16</td><td>4.10/31.13%</td><td>4.55/34.57%</td><td>家用品 3.89</td><td>剥离 16 家陶瓷子公司</td></tr><tr><td>2014</td><td>18.74</td><td>0</td><td>13.24/70.68%</td><td>家用品 4.94</td><td>收购能特（12 月并表）</td></tr></tbody></table>
+
+</div></details>
+<h2 id="chap2">三、五条业务线各自怎么演变的</h2>
+<p><strong>结论：能特科技（医药中间体）是唯一穿越 20 年仍在的资产；维 E 从自营变成"25% 股权＋50% 利润分成"的期权；塑米是规模工具不是利润工具；金矿和园区已边缘化。</strong></p>
+<details class="fold"><summary>五条业务线逐条明细</summary><div class="fold-body">
+
+<p><strong>1、医药中间体（能特科技）</strong></p>
+<ul><li>产品：孟鲁司特钠中间体（MK5）、瑞舒伐他汀中间体、索非布韦中间体、2,3,5-三甲基氢醌、2,3,6-三甲基苯酚等。</li><li>2016 年产能建设：120 吨他汀投产、100 吨五氟苯酚和 80 吨 NT02-8 试生产、5 万吨 PPO 项目前期单体完成但调试时间不确定（<a href="https://data.eastmoney.com/notices/detail/002102/AN201608300017403783.html" target="_blank" rel="noopener">2016 半年报</a>）。</li><li>2024 年与招商局旗下天津药物研究院合资天科制药，米诺地尔原料药 2024-05 获批、2025 年进入生产销售——<strong>这是报告中"米诺地尔"题材的唯一实质来源，但从未披露销售额</strong>。</li><li>2025 年因价格竞争、销量不及预期，计提资产组商誉减值 2.31 亿。</li></ul>
+<p><strong>2、维生素 E（益曼特）</strong></p>
+<ul><li>2016-08 投资 5.76 亿建年产 2 万吨 VE 项目，2017-03 正式销售，2018 年扩至 3 万吨。</li><li>2019-04 出资设益曼特、石首能特 33% 股权注入；2019-08 以 10.77 亿出售益曼特 75% 给 DSM（其中石首能特 33% 股权作价 1.68 亿）。</li><li>现行结构：能特持有益曼特 25% 股权＋扣除 DSM 销售服务费后 50% 利润分成（<a href="https://data.eastmoney.com/notices/detail/002102/AN202605061821989107.html" target="_blank" rel="noopener">2025 年报</a>）。</li><li>利润路径：2025 年贡献 6.45 亿，2026 前三季投资收益 1.68 亿（占归母 84%）——<strong>VE 涨价是真的，但公司只拿到分成，且不在营收里体现</strong>。</li></ul>
+<p><strong>3、塑贸电商（塑米信息）</strong></p>
+<ul><li>2016-12 以 16.8 亿估值并购，发行股份 3.45 亿股＋现金 2.77 亿；2017-01 上市。</li><li>"塑米城"（sumibuy.com）B2B 平台，主营塑料原料直营；2017 年与京东云战略合作。</li><li>营收从 3.78 亿（2016）冲到 147.68 亿（2019），但毛利率长期约 0.1%，2025 年主动关停低效子公司、压缩规模至 63.90 亿。</li><li><strong>这是 2026 年会计差错的震中</strong>：塑贸电商收入确认依据不充分，追溯重述 2023/2024 营收分别调减 14.71 亿/20.19 亿，营收成本同调、未虚增利润。</li></ul>
+<p><strong>4、黄金采矿（燊乾矿业）</strong></p>
+<ul><li>2013 年 1.90 亿收购，黄金品位 1.78 克/吨，从未大规模开采，长期以勘探和寻找重组为主。</li><li>2025 年公开挂牌转让 100% 股权完成，减少利润 5053.11 万元——<strong>20 年跨界矿业到此结束</strong>。</li></ul>
+<p><strong>5、园区经营（上海五天·中国梦谷）</strong></p>
+<ul><li>招股书时期即为募投项目"家用品服务中心"，后转型文创产业园出租。</li><li>2026 年起由控股股东荆江实业旗下城发物业整体租赁——<strong>关联交易，租金定价公告未披露</strong>。</li></ul>
+
+</div></details>
+<details class="fold"><summary>ST 沿革与业务事件时间轴</summary><div class="fold-body">
+
+<p><figure style="margin:14px 0 6px"><svg viewBox="0 0 2220 187" width="100%" style="max-width:2220px;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><rect x="0" y="0" width="2220" height="187" fill="#ffffff"/><line x1="52" y1="64" x2="2168" y2="64" stroke="#d0d5dd" stroke-width="1.4"/><rect x="47.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="52.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="start">2006-12</text><text x="52.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="start">冠福家用</text><text x="52.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="start">深交所上市</text><text x="52.0" y="137" font-size="11.5" fill="#667085" text-anchor="start">募资1.63亿元</text><text x="52.0" y="154" font-size="11.5" fill="#667085" text-anchor="start">陶瓷主业</text><rect x="239.9" y="59.5" width="9" height="9" fill="#c62828"/><text x="244.4" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2012-04</text><text x="244.4" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">＊ST冠福</text><text x="244.4" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">连续两年亏损</text><text x="244.4" y="137" font-size="11.5" fill="#667085" text-anchor="middle">2010/2011归母-0.87/-1.74亿</text><rect x="432.2" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="436.7" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2013-05</text><text x="436.7" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">冠福家用</text><text x="436.7" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">撤销退市风险警示</text><text x="436.7" y="137" font-size="11.5" fill="#667085" text-anchor="middle">靠贸易冲营收18.67亿</text><rect x="624.6" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="629.1" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2014-12</text><text x="629.1" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">冠福股份</text><text x="629.1" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">18亿收购能特科技</text><text x="629.1" y="137" font-size="11.5" fill="#667085" text-anchor="middle">跨界医药中间体</text><rect x="817.0" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="821.5" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2015-12</text><text x="821.5" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">冠福股份</text><text x="821.5" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">剥离16家陶瓷子公司</text><text x="821.5" y="137" font-size="11.5" fill="#667085" text-anchor="middle">投资收益1.35亿</text><rect x="1009.3" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1013.8" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2017-01</text><text x="1013.8" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">冠福股份</text><text x="1013.8" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">16.8亿并购塑米信息</text><text x="1013.8" y="137" font-size="11.5" fill="#667085" text-anchor="middle">营收从8.87亿跳至97.36亿</text><rect x="1201.7" y="59.5" width="9" height="9" fill="#c62828"/><text x="1206.2" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2018-10</text><text x="1206.2" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST冠福</text><text x="1206.2" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">违规担保占资戴ST</text><text x="1206.2" y="137" font-size="11.5" fill="#667085" text-anchor="middle">归母-27.12亿</text><rect x="1394.0" y="59.5" width="9" height="9" fill="#c62828"/><text x="1398.5" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2019-08</text><text x="1398.5" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST冠福</text><text x="1398.5" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">维E出表设益曼特</text><text x="1398.5" y="137" font-size="11.5" fill="#667085" text-anchor="middle">10.77亿出售75%给DSM</text><rect x="1586.4" y="59.5" width="9" height="9" fill="#c62828"/><text x="1590.9" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2021-08</text><text x="1590.9" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST冠福</text><text x="1590.9" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">国资司法拍卖入主</text><text x="1590.9" y="137" font-size="11.5" fill="#667085" text-anchor="middle">荆江实业13.67%</text><rect x="1778.8" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1783.3" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2023-05</text><text x="1783.3" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">冠福股份</text><text x="1783.3" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">撤销其他风险警示</text><text x="1783.3" y="137" font-size="11.5" fill="#667085" text-anchor="middle">摘帽耗时4.6年</text><rect x="1971.1" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1975.6" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2025-12</text><text x="1975.6" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">能特科技</text><text x="1975.6" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">缩贸易+商誉减值</text><text x="1975.6" y="137" font-size="11.5" fill="#667085" text-anchor="middle">营收72.72亿、减值2.54亿</text><rect x="2163.5" y="59.5" width="9" height="9" fill="#c62828"/><text x="2168.0" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="end">2026-04</text><text x="2168.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="end">ST能特</text><text x="2168.0" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="end">二次戴帽+立案</text><text x="2168.0" y="137" font-size="11.5" fill="#667085" text-anchor="end">内控否定意见</text></svg><figcaption style="font-size:11px;color:#667085;margin-top:4px;line-height:1.5">节点＝关键事件，<strong>红色为 ST 期间节点</strong>，灰色为非 ST 节点或尚未发生的判定窗口；节点等距排列，<strong>横向位置不代表时间比例</strong>。数据来源：巨潮资讯公告与年度报告；历史异动取自韭研公社异动整理。</figcaption></figure></p>
+
+</div></details>
+<h2 id="chap3">四、演变史对当前估值的三条硬约束</h2>
+<p><strong>结论：看懂 20 年演变后，卖出判断更硬——不是因为"利润算不出来"，而是因为利润结构、治理惯性、商誉包袱三条都指向同一方向。</strong></p>
+<p>一、<strong>营收规模从来不等于利润质量</strong>。2019 年 159 亿营收只对应 3.60 亿扣非；2025 年 72.72 亿营收对应 3.83 亿扣非。贸易流水撑起的市值没有估值溢价， chem 业务被贸易占比压到不足 12%，市场长期按"塑料贸易商＋VE 期权"定价。</p>
+<p>二、<strong>治理问题是复发性的，不是一次性的</strong>。2012 年 \*ST 因连续亏损、2018 年 ST 因林氏家族违规占资担保、2026 年二次戴帽因内控否定——三帽同源：的控制权更迭没带来内控体系重建。上一轮摘帽耗时 4.6 年，靠清偿 15.47 亿和诉讼了结；本轮无同类外力。</p>
+<p>三、<strong>商誉与会计差错还没出清</strong>。2015 年 18 亿并购形成商誉，2025 年才计提 2.54 亿、账面仍剩 3.35 亿；塑贸电商收入确认差错刚追溯重述两年、证监会立案未结。<strong>在处罚结论出来前，任何"摘帽即买"的推演都缺少可锚定的上限。</strong></p>
+<h2 id="chap4">五、投资结论</h2>
+<table><thead><tr><th>要素</th><th>判断</th></tr></thead><tbody><tr><td>判断</td><td><strong>卖出（回避）</strong></td></tr><tr><td>主要理由</td><td>① 治理问题三度发作、二次戴帽＋立案未结；② 维 E 利润只以分成形式入账、不到 3 成股比，涨价难转化为归母；③ 医药中间体 2025 年商誉减值 2.31 亿、增长熄火；④ 塑贸会计差错刚追溯重述，2024 营收重述幅度 20.19 亿</td></tr><tr><td>失效条件</td><td>收处罚事先告知书明确未触及重大违法强制退市＋内控否定意见影响消除的审核报告出具＋扣非连续两季转正</td></tr><tr><td>参考买入区间</td><td>不建仓；未来转买须 ≤1.93 元（PB 1.5、近 5 年 10% 分位内）且三条件同时落地</td></tr><tr><td>目标区间</td><td>保守 1.93／中性 2.58／乐观 3.22 元</td></tr><tr><td>最大风险</td><td>立案认定造假达量化线导致重大违法强制退市</td></tr></tbody></table>
+<p><strong>一句话结论：20 年演变史证明这是一家靠并购换引擎、靠贸易冲规模、靠参股分利润的公司，治理欠账还没还完——维持卖出（回避）。</strong></p>
+<blockquote><p>免责声明：本报告基于公开年报、半年报与公告整理，不构成投资建议；数据以原文为准，投资者自行承担决策风险。</p></blockquote>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
