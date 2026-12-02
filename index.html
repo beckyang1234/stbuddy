@@ -1622,8 +1622,7 @@
 
 
 
-  <div style="margin:26px 0 2px;padding:13px 17px;background:#fff;border:1px solid #e3e7ee;border-left:4px solid #b3261e;border-radius:10px;font-size:14px;line-height:1.6"><strong style="color:#b3261e">专题章节</strong>　<a href="topics/002102-evolution.html" style="color:#0b6bcb;text-decoration:none;border-bottom:1px solid rgba(11,107,203,.35)">ST能特（002102）业务演变史 · 20 年招股书＋年报＋半年报全量梳理</a><span style="color:#6b7684;margin-left:10px">2026-12-02</span></div>
-<div class="grid" id="grid"></div>
+  <div class="grid" id="grid"></div>
 
 
 
@@ -2192,6 +2191,13 @@ function render(){
         (m.p ? '<span class="bd path' + (m.p==="退市执行" ? ' delist' : '') + '">' + m.p + '</span>' : '') +
       '</div>' +
       '<div class="meta"><span>' + s.date.slice(5) + '</span><span class="exch">' + s.exch + '</span></div>';
+    if(s.code==="002102"){
+      const tp=document.createElement("div");
+      tp.innerHTML='<span>专题·业务演变史</span>';
+      tp.style.cssText="margin-top:7px;font-size:11px;color:#0b6bcb;border:1px solid rgba(11,107,203,.4);border-radius:6px;padding:2px 8px;display:inline-block;cursor:pointer";
+      tp.onclick=function(e){e.stopPropagation();e.preventDefault();location.href="topics/002102-evolution.html";};
+      a.appendChild(tp);
+    }
     grid.appendChild(a);
   });
 }
