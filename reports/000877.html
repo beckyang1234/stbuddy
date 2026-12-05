@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST天山（000877.SZ）研究报告</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>10 章 · 12 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">封面 · 结论前置</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">一、基本信息</a><a class="sblv3" href="#sec0">1.1 企业基本信息</a><a class="sblv3" href="#sec1">1.2 股权结构</a><a class="sblv3" href="#sec2">1.3 ST 风险分析</a><a class="sblv3" href="#sec3">1.4 运营情况</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">二、基本面分析</a><a class="sblv3" href="#sec4">2.1 路径判定</a><a class="sblv3" href="#sec5">2.2 通用部分·商业与竞争</a><a class="sblv3" href="#sec6">2.3 通用部分·产能与订单</a><a class="sblv3" href="#sec7">2.4 通用部分·估值与潜在增长倍数</a><a class="sblv3" href="#sec8">2.5 募资情况及使用进展</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">三、情绪分析</a><a class="sblv3" href="#sec9">3.1 主板映射</a><a class="sblv3" href="#sec10">3.2 主题催化（新·大·强）</a><a class="sblv3" href="#sec11">3.3 历史类似行为</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">四、技术分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap5">五、投资结论</a></div><div class="sbgrp"><a class="sblv2" href="#chap6">附录 A · 待核实清单</a></div><div class="sbgrp"><a class="sblv2" href="#chap7">附录 B · 关键信源链接</a></div><div class="sbgrp"><a class="sblv2" href="#chap8">附录 C · 反方观点与逻辑漏洞</a></div><div class="sbgrp"><a class="sblv2" href="#chap9">版本记录</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">ST天山（000877.SZ）研究报告</h1>
+<h2 id="chap0">封面 · 结论前置</h2>
+<p><strong>操作结论：买入</strong></p>
+<p><strong>红线分类：</strong> <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704617.PDF" target="_blank" rel="noopener">2024年报虚增利润总额1.50亿</a></span> · <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704616.PDF" target="_blank" rel="noopener">处罚ST·未触及重大违法退市</a></span> · <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-10-24/1225618893.PDF" target="_blank" rel="noopener">商誉242.83亿占归母净资产34%</a></span> · <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-10-24/1225618893.PDF" target="_blank" rel="noopener">资产负债率69.2%</a></span> · <span class="sttag sttag-teal"><a href="http://static.cninfo.com.cn/finalpage/2026-03-31/1225064196.PDF" target="_blank" rel="noopener">已追溯重述2026-03-31</a></span> · <span class="sttag sttag-teal"><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704618.PDF" target="_blank" rel="noopener">控股股东一致行动人增持1.5至2亿</a></span></p>
+<p><strong>生死定级：可救·纯制度性（假 ST）。</strong> 四类退市红线一条不碰，帽子只由时间解除，不存在"救不救得回来"的问题。</p>
+<p><strong>自救空间：</strong> 无需自救。追溯重述 2026-03-31 已完成，唯一缺口是《行政处罚决定书》＋满 12 个月，最早 <strong>2028 年初</strong>摘帽。</p>
+<p><strong>主要看点：</strong> 全球最大熟料产能（2.67 亿吨、占全国 15.6%）市值只剩 174.21 亿元、0.25 倍 PB；2027 年去超产把行业熟料产能利用率从 50% 抬向 60%，公司是弹性最大的那一家。</p>
+<p><strong>潜在增长倍数：1.22—1.62 倍（中值 1.42）→ ＞1，满足买入前提。</strong></p>
+<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td>操作结论</td><td><strong>买入</strong> ｜ 基本面路径：<strong>处罚ST（路径 C）</strong></td></tr><tr><td>标的与基准日</td><td>ST天山（000877.SZ）· 深主板 · 研究基准日 <strong>2026-12-05</strong></td></tr><tr><td>现价／市值</td><td><strong>2.45 元</strong>（2026-12-04 收盘，<strong>−9.93%</strong> 跌停，ST 首日）／ <strong>174.21 亿元</strong>（总股本 71.10 亿股）</td></tr><tr><td>估值</td><td>PB <strong>0.25</strong>（BPS 9.93 元）· PE 不适用（扣非连亏）· 扣商誉后 PB 0.38</td></tr><tr><td>年内位置</td><td>52 周 <strong>2.45—5.81 元</strong>，创 2010 年以来新低；YTD <strong>−53.9%</strong>，同业中位 −18.1%</td></tr><tr><td>交易特征</td><td>12-04 成交 2.89 亿股／7.08 亿元，换手 0.41%；自由流通市值仅 32.9 亿元（18.86%）</td></tr></tbody></table>
+<details class="fold"><summary>封面附：全篇时间口径与数据来源</summary><div class="fold-body">
+
+<table><thead><tr><th>数据</th><th>期别／时点</th><th>说明</th></tr></thead><tbody><tr><td>财务：营收／归母／扣非</td><td><strong>2026Q3（9M）</strong></td><td>三季报 2026-10-24 披露；单季＝前三季−半年</td></tr><tr><td>归母净资产／每股净资产</td><td><strong>2026-09-30</strong></td><td>706.27 亿元／9.93 元，未经审计</td></tr><tr><td>股东户数／十大股东</td><td><strong>2026-09-30</strong></td><td>三季报；90,510 户</td></tr><tr><td>行情／市值／分位</td><td><strong>2026-12-04 收盘</strong></td><td>12-03 停牌一天，12-04 为 ST 首日</td></tr><tr><td>处罚与戴帽节点</td><td>截至 <strong>2026-12-03</strong></td><td>事先告知书 12-02，ST 12-04 生效</td></tr><tr><td>行业价格</td><td><strong>2026-12-04</strong></td><td>全国水泥价格指数 309.26</td></tr></tbody></table>
+<p><strong>数据来源与已知异常</strong>：巨潮公告原文（PDF 直链）、2021—2025 年报、2026 一季报／半年报／三季报、2021 重组报告书、2022 配套融资发行情况报告书、互动易问答 67 条、投资者关系活动记录表 3 份、腾讯行情、水泥网价格指数。已知异常：① 1998 年 IPO 招股说明书未电子化，<strong>募集金额未获取</strong>，已在募资章节注明；② 2025 年报子公司数据为<strong>单体口径</strong>，与合并数不可直接相加；③ 商誉按标的的分摊明细年报未单列，仅披露原值 377.14 亿元、减值 134.27 亿元。</p>
+
+</div></details>
+<hr>
+<h2 id="chap1">一、基本信息</h2>
+<h3 id="sec0">1.1 企业基本信息</h3>
+<p><strong>结论：一个被重组"喂大"的全球水泥龙头——2021 年一次性装入 981.42 亿元资产后营收见顶，此后四年量价齐跌，如今 0.25 倍 PB 卖的是同一条产业链。</strong></p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>成立／上市</td><td>1998-11-18 募集设立（新疆水泥厂为发起人）／1999 年深交所上市；2024-04 更名天山材料股份有限公司</td></tr><tr><td>注册／办公</td><td>新疆乌鲁木齐市达坂城区白杨沟村／上海市浦东新区世博馆路 70 号中国建材大厦</td></tr><tr><td>所属行业</td><td>建筑材料－水泥制造</td></tr><tr><td>主营（2025 营收占比）</td><td>水泥熟料 <strong>464.16 亿元（62.31%）</strong>、商品混凝土 209.29 亿元（28.09%）、骨料 42.95 亿元（5.77%）、其他 28.56 亿元</td></tr><tr><td>产能（2025 末）</td><td>熟料 <strong>2.67 亿吨</strong>（海外 279 万吨）、商混 3.6 亿方、骨料 2.3 亿吨</td></tr><tr><td>员工</td><td>51,423 人（2025 末）</td></tr></tbody></table>
+<h3 id="sec1">1.2 股权结构</h3>
+<p><strong>结论：中国建材股份 81.14% 一股独大、零质押、零冻结，自由流通盘仅 32.9 亿元——这是全篇最关键的一条：股价的边际定价权不在产业资本手里，而在 18.86% 的散户与游资手里。</strong></p>
+<table><thead><tr><th>层</th><th>主体</th><th>持股／关系</th></tr></thead><tbody><tr><td>控股股东</td><td>中国建材股份有限公司</td><td><strong>81.14%</strong>（57.69 亿股），无限售、无质押、无冻结</td></tr><tr><td>实际控制人</td><td>中国建材集团有限公司 → 国务院国资委</td><td>经中国建材股份间接控制</td></tr><tr><td>一致行动人</td><td>中材投资（中国建材全资）</td><td>2026-12-03 起 6 个月内增持 1.5—2 亿元</td></tr><tr><td>战投股东</td><td>海螺水泥 1.04%、万年青 0.68%、农银投资 0.66%、金隅鼎鑫 0.52%、尖峰集团 0.51%</td><td>均为 2021 年重组／配套融资入股，全部无限售</td></tr></tbody></table>
+<details class="fold"><summary>附：前十名股东（2026-09-30）与股权沿革</summary><div class="fold-body">
+
+<table><thead><tr><th>股东</th><th>持股（股）</th><th>比例</th><th>性质</th></tr></thead><tbody><tr><td>中国建材股份有限公司</td><td>5,769,352,856</td><td>81.14%</td><td>国有法人</td></tr><tr><td>安徽海螺水泥</td><td>74,074,074</td><td>1.04%</td><td>国有法人</td></tr><tr><td>江西万年青水泥</td><td>48,091,895</td><td>0.68%</td><td>国有法人</td></tr><tr><td>农银金融资产投资</td><td>46,685,382</td><td>0.66%</td><td>国有法人</td></tr><tr><td>河北金隅鼎鑫水泥</td><td>37,037,037</td><td>0.52%</td><td>境内非国有</td></tr><tr><td>浙江尖峰集团</td><td>36,068,921</td><td>0.51%</td><td>境内非国有</td></tr><tr><td>北京华辰世纪投资</td><td>30,057,434</td><td>0.42%</td><td>境内非国有</td></tr><tr><td>芜湖信达降杠杆投资</td><td>29,629,629</td><td>0.42%</td><td>境内非国有</td></tr><tr><td>香港中央结算</td><td>19,381,269</td><td>0.27%</td><td>境外法人</td></tr><tr><td>立马控股集团</td><td>11,936,277</td><td>0.17%</td><td>境内非国有</td></tr></tbody></table>
+<p><strong>股权沿革</strong>：1998 年新疆水泥厂 55.24% → 1999 划转新疆天山建材 → 2003 新疆屯河受让成为第一大股东 → 2005 中国非金属材料总公司入主 → 2007 中材股份 36.28% → 2017 中国建材换股吸并中材 → 2021-09 向中国建材等 26 名对象发行 73.00 亿股购买四大水泥资产（13.38 元／股，作价 981.42 亿元），中国建材持股 87.70% → 2022-01 配套融资 3.15 亿股，摊薄至 84.52% → 2024-07 以 1 元回购注销 15.53 亿股（减值补偿），总股本降至 71.10 亿股，持股回到 81.14%。</p>
+<p><strong>高管</strong>：法定代表人、董事长赵新军；总裁满高鹏。核心团队全部来自中国建材体系，<strong>无外部资本运作背景</strong>——这意味着"卖壳、换主业、装硬科技"这类故事在本标的上不存在，只能吃水泥周期。</p>
+
+</div></details>
+<h3 id="sec2">1.3 ST 风险分析</h3>
+<p><strong>结论：帽子只有一顶、来源只有一个——2024 年报虚增利润总额 1.50 亿元，触发 9.8.1（八）项，未触及 9.5.2。这不是经营风险，是日历风险：唯一变量是决定书何时下达。</strong></p>
+<p>现有 ST 原因：<strong>年报财务指标虚假记载</strong>（处罚 ST）。公司 2026-12-02 收到新疆证监局《行政处罚事先告知书》，12-04 起简称变更为"ST天山"，涨跌幅限制维持 10%。</p>
+<p><figure style="margin:14px 0 6px"><svg viewBox="0 0 1480 170" width="100%" style="max-width:1480px;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><rect x="0" y="0" width="1480" height="170" fill="#ffffff"/><line x1="52" y1="64" x2="1428" y2="64" stroke="#d0d5dd" stroke-width="1.4"/><rect x="47.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="52.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="start">2020-08</text><text x="52.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="start">天山股份</text><text x="52.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="start">中建材水泥资产重组启动</text><text x="52.0" y="137" font-size="11.5" fill="#667085" text-anchor="start">3天3板</text><rect x="244.1" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="248.6" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2021-09</text><text x="248.6" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">天山股份</text><text x="248.6" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">981.42亿重组过户</text><text x="248.6" y="137" font-size="11.5" fill="#667085" text-anchor="middle">熟料产能跃居全球第一</text><rect x="440.6" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="445.1" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2026-03-31</text><text x="445.1" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">天山股份</text><text x="445.1" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">前期会计差错更正</text><text x="445.1" y="137" font-size="11.5" fill="#667085" text-anchor="middle">调减2024归母1.20亿</text><rect x="637.2" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="641.7" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2026-11-05</text><text x="641.7" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">天山股份</text><text x="641.7" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">被证监会立案</text><text x="641.7" y="137" font-size="11.5" fill="#667085" text-anchor="middle">涉嫌信披违法违规</text><rect x="833.8" y="59.5" width="9" height="9" fill="#c62828"/><text x="838.3" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2026-12-02</text><text x="838.3" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST天山</text><text x="838.3" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">收到处罚事先告知书</text><text x="838.3" y="137" font-size="11.5" fill="#667085" text-anchor="middle">9.8.1(八)戴帽</text><rect x="1030.4" y="59.5" width="9" height="9" fill="#c62828"/><text x="1034.9" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2026-12-04</text><text x="1034.9" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST天山</text><text x="1034.9" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">实施其他风险警示</text><text x="1034.9" y="137" font-size="11.5" fill="#667085" text-anchor="middle">2.45元 跌停-9.93%</text><rect x="1226.9" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1231.4" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2027-03</text><text x="1231.4" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">判定窗口</text><text x="1231.4" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">2026年报商誉减值测试</text><text x="1231.4" y="137" font-size="11.5" fill="#667085" text-anchor="middle">是否再计提</text><rect x="1423.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1428.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="end">2028-01</text><text x="1428.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="end">判定窗口</text><text x="1428.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="end">决定书满12个月</text><text x="1428.0" y="137" font-size="11.5" fill="#667085" text-anchor="end">申请撤销ST</text></svg><figcaption style="font-size:11px;color:#667085;margin-top:4px;line-height:1.5">节点＝关键事件，<strong>红色为 ST 期间节点</strong>，灰色为非 ST 节点或尚未发生的判定窗口；节点等距排列，<strong>横向位置不代表时间比例</strong>。数据来源：巨潮资讯公告与年度报告；历史异动取自韭研公社异动整理。</figcaption></figure></p>
+<details class="fold"><summary>附：逐项排除表与摘帽关卡</summary><div class="fold-body">
+
+<table><thead><tr><th>排除项</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td>净资产为负</td><td>❌ 2026Q3 归母 706.27 亿元</td><td>三季报</td></tr><tr><td>违规占用</td><td>❌ 报告期不存在控股股东非经营性占用</td><td>2025 年报</td></tr><tr><td>违规担保</td><td>❌ 全部为对子公司担保；余额 201.24 亿元占净资产 26.73%，列为尾部风险</td><td>2025 年报</td></tr><tr><td>最新审计意见非标</td><td>❌ 标准无保留意见（大华）</td><td>2025 年报审计报告</td></tr><tr><td>最新内控非标</td><td>❌ 标准无保留</td><td>2025 年报</td></tr><tr><td>违规信披</td><td>✅ 2024 年报虚增利润总额 1.5017 亿元、占披露值 148.26%</td><td>事先告知书 2026-12-02</td></tr><tr><td>立案调查</td><td>✅ 2026-11-05 立案，27 天后转事先告知书</td><td>立案告知书</td></tr><tr><td>重大违法退市</td><td>❌ 未触及 9.5.2</td><td>ST 实施公告</td></tr><tr><td>财务类退市</td><td>❌ 营收 745 亿元、净资产 706 亿元、审计标准</td><td>2025 年报</td></tr><tr><td>分红不达标</td><td>❌ 亏损年度不适用分红类指标</td><td>规则口径</td></tr></tbody></table>
+<p><strong>摘帽两关（AND 逻辑）</strong>：① 已就处罚事项追溯重述 ✅（2026-03-31 完成，大华出具鉴证报告）；② 自《行政处罚决定书》作出之日起满 12 个月 ❌（决定书尚未下达，最快 2027 年一季度）。按 9.8.8 条，两关全过方可申请，<strong>合成概率接近 100%、时间点落在 2028 年初</strong>——这是"假 ST"里最确定、也最漫长的一类。</p>
+<p><strong>会计差错量化判定</strong>：</p>
+<table><thead><tr><th>标准</th><th>门槛</th><th>本股</th><th>结论</th></tr></thead><tbody><tr><td>单年虚假记载</td><td>≥2 亿元且占利润总额 ≥30%</td><td>虚增利润总额 <strong>1.5017 亿元</strong>，占 148.26%</td><td>金额未达 2 亿 → 不触及</td></tr><tr><td>连续两年合计</td><td>≥3 亿元且占比 ≥20%</td><td>仅 2024 年一年</td><td>不适用</td></tr><tr><td>连续三年及以上</td><td>无金额门槛</td><td>仅 2024 年一年</td><td>不适用</td></tr></tbody></table>
+<p><strong>潜在追溯风险</strong>：监管措施另指出两项——2023—2025 年商誉减值测试不审慎、2025 年应收账款坏账准备少计提 2109.15 万元（<a href="http://static.cninfo.com.cn/finalpage/2026-11-05/1225658458.PDF" target="_blank" rel="noopener">监管措施决定书</a>）。这两项若在 2026 年报审计中被要求补提，只影响净资产与当期损益，均不改变退市判定。</p>
+
+</div></details>
+<h3 id="sec3">1.4 运营情况</h3>
+<p><strong>结论：亏损不是"一次性洗澡"，是价格跌穿成本线的持续性失血——2026 年前三季毛利率比 2025 年再降近 7 个百分点，单季亏损已连续三个季度稳定在 15 亿元上方。</strong></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="归母净利润（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">归母净利润（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">-96.72</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">-35.22</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">26.29</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">87.79</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">149.29</text><line x1="62" y1="167.5" x2="642" y2="167.5" stroke="#64748b" stroke-width="1.2"/><polyline points="70.0,55.3 188.7,126.9 307.3,150.0 426.3,173.9 544.9,232.7 634.0,210.8" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="55.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="45.3" font-size="10.5" fill="#334155" text-anchor="middle">125.48</text><circle cx="188.7" cy="126.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="188.7" y="116.9" font-size="10.5" fill="#334155" text-anchor="middle">45.42</text><circle cx="307.3" cy="150.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="307.3" y="140.0" font-size="10.5" fill="#334155" text-anchor="middle">19.56</text><circle cx="426.3" cy="173.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="426.3" y="163.9" font-size="10.5" fill="#334155" text-anchor="middle">-7.17</text><circle cx="544.9" cy="232.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="544.9" y="222.7" font-size="10.5" fill="#334155" text-anchor="middle">-72.91</text><circle cx="634.0" cy="210.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="200.8" font-size="10.5" fill="#334155" text-anchor="middle">-48.44</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="188.7" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="307.3" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="426.3" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="544.9" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">年报／三季报</figcaption></figure></p>
+<details class="fold"><summary>附：五年财务全表与两图</summary><div class="fold-body">
+
+<table><thead><tr><th>报告期</th><th>营收（亿元）</th><th>归母（亿元）</th><th>扣非（亿元）</th><th>毛利率</th><th>经营现金流（亿元）</th><th>归母净资产（亿元）</th></tr></thead><tbody><tr><td>2021</td><td>1700.30</td><td>+125.48</td><td>+49.48</td><td>24.94%</td><td>284.25</td><td>761.40</td></tr><tr><td>2022</td><td>1325.81</td><td>+45.42</td><td>+27.05</td><td>17.55%</td><td>152.52</td><td>818.09</td></tr><tr><td>2023</td><td>1074.24</td><td>+19.56</td><td>+5.85</td><td>16.57%</td><td>169.57</td><td>841.66</td></tr><tr><td>2024</td><td>870.25</td><td>−7.17</td><td>−22.62</td><td>17.42%</td><td>124.79</td><td>826.25</td></tr><tr><td>2025</td><td>744.96</td><td>−72.91</td><td>−81.51</td><td>17.16%</td><td>122.64</td><td>752.87</td></tr><tr><td>2026Q3（9M）</td><td>471.10</td><td>−48.44</td><td>−51.22</td><td>10.50%</td><td>11.11</td><td>706.27</td></tr></tbody></table>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="营业收入（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">营业收入（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">476.08</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">952.17</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">1428.25</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">1904.34</text><rect x="47.0" y="57.6" width="46.0" height="196.4" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="70.0" y="51.6" font-size="10.5" fill="#334155" text-anchor="middle">1700.3</text><rect x="165.7" y="100.8" width="46.0" height="153.2" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="188.7" y="94.8" font-size="10.5" fill="#334155" text-anchor="middle">1325.81</text><rect x="284.3" y="129.9" width="46.0" height="124.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="307.3" y="123.9" font-size="10.5" fill="#334155" text-anchor="middle">1074.24</text><rect x="403.3" y="153.5" width="46.0" height="100.5" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="426.3" y="147.5" font-size="10.5" fill="#334155" text-anchor="middle">870.25</text><rect x="521.9" y="167.9" width="46.0" height="86.1" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="544.9" y="161.9" font-size="10.5" fill="#334155" text-anchor="middle">744.96</text><rect x="611.0" y="199.6" width="46.0" height="54.4" rx="2" fill="#3b82f6" fill-opacity="0.88"/><text x="634.0" y="193.6" font-size="10.5" fill="#334155" text-anchor="middle">471.1</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="188.7" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="307.3" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="426.3" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="544.9" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">年报／三季报</figcaption></figure></p>
+<p><strong>2026 分季</strong>：Q1 营收 123.34 亿元／归母 −14.95 亿元；Q2 营收 178.26 亿元／归母 −16.98 亿元；Q3 营收 169.50 亿元（−10.59%）／归母 −16.51 亿元。<strong>连续三季亏损 15—17 亿元、无改善迹象</strong>。</p>
+<p><strong>偿债与现金流（本报告最硬的一条负面证据）</strong>：</p>
+<table><thead><tr><th>项目</th><th>2026-09-30</th><th>读数</th></tr></thead><tbody><tr><td>有息负债</td><td>1297.28 亿元</td><td>短借 274.00＋一年内到期 189.34＋长借 701.47＋应付债券 92.94＋租赁 15.08＋长期应付款 24.45</td></tr><tr><td>货币资金</td><td>166.99 亿元</td><td>现金短债比 0.36</td></tr><tr><td>资产负债率</td><td>69.22%</td><td>较 2025 末 66.83% 上升 2.39 个百分点</td></tr><tr><td>9M 经营现金流</td><td>11.11 亿元</td><td>2025 同期 48.69 亿元</td></tr><tr><td>9M 财务费用</td><td>23.63 亿元</td><td>经营现金流不足以覆盖利息</td></tr><tr><td>应收账款</td><td>272.18 亿元</td><td>2026H1 计提坏账 7.03 亿元</td></tr></tbody></table>
+<p><strong>子公司（2025 单体口径万元）</strong>：中联水泥净资产 170.06 亿元／净利 −15.27 亿元；南方水泥 227.19 亿元／−8.61 亿元；湖南南方 60.55 亿元／−10.83 亿元；云南天山 13.78 亿元／−8.29 亿元；<strong>贵州天山 8.95 亿元／−15.30 亿元</strong>——西南三家净资产合计仅 83.28 亿元，已逼近资不抵债。</p>
+
+</div></details>
+<p><strong>财务状况归因</strong>：2025 年 Q4 一次性计提减值 64 亿元（坏账 10 亿、固定资产 25 亿、无形资产 1 亿、商誉 27 亿），是全年 −72.91 亿元的主因；剔除减值后 Q4 实际微盈。2026 年没有大额减值，亏损却扩大到 9M −48.44 亿元，<strong>说明问题是价格而非计提</strong>——水泥熟料毛利率从 2025 年的 16.37% 掉到 2026H1 的 8.56%，量价双杀。</p>
+<hr>
+<h2 id="chap2">二、基本面分析</h2>
+<h3 id="sec4">2.1 路径判定</h3>
+<p><strong>结论：走处罚 ST 逻辑（路径 C）——本质是"假 ST"，到日子即可申请撤销；但它同时是一家真亏钱的重资产周期股，两条线必须分开看，混在一起就会把"摘帽"误当成"反转"。</strong></p>
+<p>判定依据：ST 来源为 9.8.1（八）项财务指标虚假记载，非财务类、非规范类、非重大违法；公司经营正常、审计标准、净资产与营收远超红线；解决路径唯一且已被制度锁定（重述 ✅＋12 个月）。</p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="股价走势（元，前复权）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">股价走势（元，前复权）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">1.58</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">3.17</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">4.75</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">6.34</text><polyline points="70.0,57.6 169.6,79.8 325.0,128.0 480.3,123.5 583.3,157.5 634.0,169.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">5.66</text><circle cx="169.6" cy="79.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="169.6" y="69.8" font-size="10.5" fill="#334155" text-anchor="middle">5.02</text><circle cx="325.0" cy="128.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="325.0" y="118.0" font-size="10.5" fill="#334155" text-anchor="middle">3.63</text><circle cx="480.3" cy="123.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="480.3" y="113.5" font-size="10.5" fill="#334155" text-anchor="middle">3.76</text><circle cx="583.3" cy="157.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="583.3" y="147.5" font-size="10.5" fill="#334155" text-anchor="middle">2.78</text><circle cx="634.0" cy="169.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="159.0" font-size="10.5" fill="#334155" text-anchor="middle">2.45</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/01</text><text x="169.6" y="272" font-size="11" fill="#334155" text-anchor="middle">26/03</text><text x="325.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/06</text><text x="480.3" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text><text x="583.3" y="272" font-size="11" fill="#334155" text-anchor="middle">26/11</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">腾讯行情</figcaption></figure></p>
+<details class="fold"><summary>附：三条时间线的区分（易混点）</summary><div class="fold-body">
+
+<table><thead><tr><th>时间线</th><th>性质</th><th>关键日期</th><th>对股价的意义</th></tr></thead><tbody><tr><td>戴帽／摘帽</td><td>制度性</td><td>2026-12-04 戴帽；2028 年初申请摘帽</td><td>只影响流动性与投资者结构，不改基本面</td></tr><tr><td>处罚</td><td>制度性</td><td>2026-12-02 事先告知书；决定书待下</td><td>罚款金额对公司体量可忽略，但构成"新增立案"风险源已消除</td></tr><tr><td>盈利周期</td><td>基本面</td><td>2026 全年预亏 55—60 亿元；2027 华泰 −13 亿元／长江 +3 亿元</td><td>唯一决定估值的方向变量</td></tr></tbody></table>
+
+</div></details>
+<h3 id="sec5">2.2 通用部分·商业与竞争</h3>
+<p><strong>结论：公司是"全国最大、但不在最好的地方"——产能全国第一，利润却高度依赖新疆与华东；需求端每年少 8%，成本端煤价刚性，"全国龙头"这个身份在下行期反而是负担。</strong></p>
+<table><thead><tr><th>维度</th><th>读数</th><th>判据</th></tr></thead><tbody><tr><td>商业模式</td><td>水泥＋商混＋骨料一体化，直销 60.7%／经销 39.3%</td><td>区域垄断＋运输半径，价格由区域内供需决定</td></tr><tr><td>需求</td><td>2026 1-9 月全国水泥产量 11.31 亿吨，<strong>同比 −8.6%</strong>；2026H1 固投 −5.7%、地产投资 −18.0%</td><td>需求端连续五年下行，未见拐点</td></tr><tr><td>供给</td><td>熟料产能 17.12 亿吨（2025 末），产能利用率 50%；去超产后 2026 末有望回到 60%</td><td>政策是唯一能改变供需的力量</td></tr><tr><td>价格</td><td>2026-12-04 全国水泥价格指数 <strong>309.26</strong>，同比 −0.01%</td><td>跌了一年半后横住，尚未回升</td></tr><tr><td>格局</td><td>公司熟料产能占全国 15.6%，海螺约 11%，CR10 约 57%</td><td>集中度已高，但区域重叠度低，协同难度大</td></tr><tr><td>公司位置</td><td>熟料产量 1.58 亿吨全国第一；单吨毛利从 2025 年 43 元跌至 2026H1 约 12 元</td><td>规模第一不等于成本第一，海螺单吨成本更低</td></tr></tbody></table>
+<p><strong>毛利率与净利率背离的诊断</strong>：2025 年毛利率 17.16%、净利率 −9.8%。毛利不是没有，是被 32.73 亿元财务费用＋69.49 亿元管理费用＋55 亿元折旧吃光。<strong>这属于"杠杆与组织成本"问题，不属于"产品没有竞争力"问题</strong>——按判据，管理问题不给估值溢价，但也不构成资产质量否决。</p>
+<h3 id="sec6">2.3 通用部分·产能与订单</h3>
+<p><strong>结论：2.67 亿吨熟料产能是这家公司唯一不可复制的资产，2026 年却正在被主动"减掉"一部分。产能指标已成交 15,689.25 万元——这是供给侧改革的现金对价，不是成长故事。</strong></p>
+<table><thead><tr><th>项目</th><th>2025 产量</th><th>2025 销量</th><th>同比</th></tr></thead><tbody><tr><td>水泥</td><td>18,972 万吨</td><td>17,581 万吨</td><td>销量 −11.31%</td></tr><tr><td>熟料</td><td>15,832 万吨</td><td>2,150 万吨</td><td>销量 −19.51%</td></tr><tr><td>商品混凝土</td><td>7,322 万方</td><td>7,322 万方</td><td>−3.52%</td></tr><tr><td>骨料</td><td>17,640 万吨</td><td>12,660 万吨</td><td>−2.97%</td></tr></tbody></table>
+<p><strong>产能处置</strong>：2025-12 挂牌转让 7 条熟料线产能指标合计 535.5 万吨、挂牌价 2.98 亿元；截至 2026-09-01 已成交 5 条、金额 <strong>15,689.25 万元</strong>（单吨 59—61 元），受让方为祁连山水泥旗下四家公司（<a href="http://static.cninfo.com.cn/finalpage/2026-09-02/1225540303.PDF" target="_blank" rel="noopener">进展公告</a>）。处置损益已分别计入 2025 年报、2026 一季报与半年报。</p>
+<p><strong>海外</strong>：中材水泥平台在突尼斯、赞比亚、尼日利亚、蒙古、哈萨克斯坦合计水泥产能 480 万吨（哈萨克斯坦 130 万吨在建）、骨料 360 万吨。2026H1 海外收入 9.86 亿元（<strong>+70.21%</strong>）、毛利率 <strong>46.70%</strong>，是全公司唯一量价齐升的板块。</p>
+<p>但占比仅 3.27%，撑不起估值，只能算"第二个证明管理层还有经营能力的地方"。</p>
+<p><strong>履约义务</strong>：年报"已签订合同尚未履行完毕"未披露对应收入金额，写"未披露"。</p>
+<h3 id="sec7">2.4 通用部分·估值与潜在增长倍数</h3>
+<p><strong>结论：潜在增长倍数 1.22—1.62 倍（中值 1.42），大于 1——这是"买入"成立的算式基础；但要清楚，这个倍数来自"PB 从 0.25 修复到 0.30—0.40"，不是来自任何资产重估。</strong></p>
+<table><thead><tr><th>估值项</th><th>金额（亿元）</th><th>算法／纪律</th></tr></thead><tbody><tr><td>归母净资产（2026-09-30）</td><td>706.27</td><td>三季报，未经审计</td></tr><tr><td>2026 年末预计净资产</td><td>690—700</td><td>9M 亏 48.44 亿元＋Q4 淡季亏 8—12 亿元</td></tr><tr><td>可比 PB（2026-12-04）</td><td>0.29—0.48</td><td>金隅冀东 0.29／宁夏建材 0.65／海螺 0.48／华新 1.58</td></tr><tr><td>本股适用 PB</td><td>0.30—0.40</td><td>负债率 69.2%、商誉占净资产 34%，相对海螺折价、相对冀东小幅溢价</td></tr><tr><td>合理市值</td><td>212—282</td><td>706.27 × 0.30—0.40</td></tr><tr><td>海外与骨料增量</td><td>0</td><td>已含在净资产内，另计即双计；"强"维 2 分不足单列</td></tr><tr><td><strong>分子合计</strong></td><td><strong>212—282</strong></td><td>—</td></tr><tr><td>分母（当前市值）</td><td><strong>174.21</strong></td><td>2.45 元 × 71.10 亿股</td></tr><tr><td><strong>潜在增长倍数</strong></td><td><strong>1.22—1.62（中值 1.42）</strong></td><td><strong>＞1，满足买入前提</strong></td></tr></tbody></table>
+<details class="fold"><summary>附：三档情景、赔率与反推概率</summary><div class="fold-body">
+
+<p><strong>三档情景</strong>：乐观 30% × 4.16 元（2027 水泥均价 +8%、扭亏约 10 亿元、PB 修复至 0.42）＋ 中性 45% × 3.11 元（2027 仍亏 10 亿元、PB 0.32）＋ 悲观 25% × 2.01 元（2026 年报再提商誉 40 亿元、PB 0.22）＝ <strong>期望价 3.15 元</strong>，较现价 2.45 元高 28.6%。</p>
+<p><strong>赔率</strong>：上行 +70%（至 4.16 元）／下行 −18%（至 2.01 元）＝ <strong>3.9 : 1</strong>。</p>
+<p><strong>隐含概率反推</strong>：<code>2.45 ＝ 4.16p ＋ 2.01(1−p)</code> ⇒ <strong>p ≈ 20.5%</strong>。即市场只给"乐观情形"两成概率，低于本报告判断的 30%——<strong>存在约 10 个百分点的预期差，这是买入的赔率来源</strong>。</p>
+<p><strong>敏感性</strong>：① 若 2026 年报商誉再提 40 亿元、净资产降至 650 亿元，0.30 倍 PB 对应 195 亿元，倍数降至 1.12，仍大于 1；② 若水泥价格 2027 再跌 5%，中性档改为 2.60 元，倍数降至 1.07，逼近临界——<strong>这就是本报告仓位不能给高的原因</strong>。</p>
+<p><strong>EV 口径的反面检验（反方最强的一条）</strong>：EV＝174.21＋1297.28−166.99＝1304.50 亿元，对应 2.67 亿吨熟料产能 <strong>488 元／吨</strong>，高于新建重置成本 350—450 元／吨。<strong>结论是：股权便宜来自 7.4 倍杠杆，资产端并没有打折。买入买的是"周期反转的高弹性"，不是"资产被错杀"。</strong></p>
+
+</div></details>
+<h3 id="sec8">2.5 募资情况及使用进展</h3>
+<p><strong>结论：上市至今股权融资两笔合计 1023.72 亿元（含发行股份购买资产），但</strong>没有一分钱投进新产能项目<strong>——一笔买存量资产，一笔补流还债；债券累计发行 124 亿元全部用于偿还旧债。募资没有形成第二增长曲线，只改变了资产负债表。</strong></p>
+<table><thead><tr><th>融资类型</th><th>金额</th><th>投向</th><th>形成的产能或效益</th><th>判定</th></tr></thead><tbody><tr><td>IPO（1998 募集设立，1999 上市）</td><td><strong>未获取</strong></td><td>招股说明书未电子化</td><td>—</td><td>不影响结论</td></tr><tr><td>发行股份购买资产（2021-09）</td><td>作价 <strong>981.42 亿元</strong>（发行 73.00 亿股 ×13.38 元＝976.75 亿元＋现金 4.67 亿元）</td><td>收购中联水泥 100%、南方水泥 99.93%、西南水泥 95.72%、中材水泥 100%</td><td>熟料产能跃居全球第一（2.67 亿吨）</td><td>买的是存量，非新增</td></tr><tr><td>配套融资（2022-01）</td><td>发行 3.15 亿股 ×13.50 元，募资总额 <strong>42.47 亿元</strong>、净额 <strong>42.30 亿元</strong></td><td>补充流动资金、偿还债务、支付重组费用</td><td><strong>未形成任何新产能</strong></td><td>增厚净资产、不改善扣非</td></tr><tr><td>债券（公司债＋中票＋超短融）</td><td>累计发行面值 124 亿元；2025 末应付债券 <strong>105.43 亿元</strong></td><td>全部用于偿还银行有息负债或置换存量债券</td><td>不增厚净资产，降低融资成本</td><td>中性偏负（加财务费用）</td></tr></tbody></table>
+<p><strong>关键判读</strong>：① 42.30 亿元配套融资全部费用化用途，<strong>"募资到账"没有变成"扣非改善"</strong>，这条不能混写；② 2024 年减值补偿以 1 元回购注销中国建材 15.53 亿股，相当于把 981.42 亿元作价中的一部分"退"了回来，是净资产被动增厚而非经营改善；③ 债券利率已降至 1.98%—2.44%，但 1297.28 亿元有息负债的绝对额仍在扩大（2025 末 1102 亿元 → 2026Q3 1297 亿元），<strong>融资成本下降抵不过债务规模上升</strong>。</p>
+<hr>
+<h2 id="chap3">三、情绪分析</h2>
+<h3 id="sec9">3.1 主板映射</h3>
+<p><strong>结论：映射是"负向同板＋弱正向题材"的组合——同业全年跌 17%—35%，公司跌 54%，跌的是 ST 折价而非行业 β；水泥板块在 2026 年没有形成主线，只有 11 月局部"复价"的小脉冲。</strong></p>
+<table><thead><tr><th>同板标的</th><th>2026-12-04 收盘</th><th>YTD</th><th>PB</th></tr></thead><tbody><tr><td>ST天山 000877</td><td>2.45</td><td><strong>−53.9%</strong></td><td>0.25</td></tr><tr><td>海螺水泥 600585</td><td>17.30</td><td>−18.1%</td><td>0.48</td></tr><tr><td>金隅冀东 000401</td><td>2.79</td><td>−35.3%</td><td>0.29</td></tr><tr><td>华新建材 600801</td><td>25.30</td><td>+6.2%</td><td>1.58</td></tr><tr><td>宁夏建材 600449</td><td>10.10</td><td>−17.2%</td><td>0.65</td></tr></tbody></table>
+<p>同业中位 −18.1%，本股 −53.9%，<strong>超额下跌 35.8 个百分点全部来自 ST 事件本身</strong>——这是负面映射，不是补涨机会。真正可用的正向映射只有一条：2026 年 11 月起多地"复价"（江西 +3%、湖南怀化 +30 元／吨）。若 2027 年一季度旺季延续，水泥股会有一次估值修复，但那是板块 β，不是本股 α。</p>
+<h3 id="sec10">3.2 主题催化（新·大·强）</h3>
+<p><strong>结论：新 1／大 3／强 2 ＝ 6 分，属"强题材"下沿，且已在 2025 年 7—8 月炒过一轮——可以支撑反弹，不足以支撑独立行情。</strong></p>
+<ul><li><strong>新（1 分）</strong>：反内卷、去超产是 2025 年 7 月以来的政策，2026 年已进入执行期，边际新增信息有限；雅下水电、新藏铁路是更"新"的故事，但公司自述"项目暂处前期启动阶段"，<strong>尚无一笔中标落地</strong>，只能算预期。</li><li><strong>大（3 分）</strong>：水泥是万亿级市场，公司产能全国第一、覆盖 25 个省区，题材容量足够大。</li><li><strong>强（2 分）</strong>：政策强度真实——错峰任务写进省级文件（新疆全年停窑 211—255 天、重庆 92+X 天），去超产设"日产不超备案 110%、年产不超备案"红线；但 2026 年实证是价格指数同比 −0.01%，<strong>强政策未转化为强价格</strong>，故不给 3 分。</li></ul>
+<h3 id="sec11">3.3 历史类似行为</h3>
+<p><strong>结论：本股六年来每一次异动都挂在"重组／基建／涨价"三根绳上，唯一一次由基本面驱动的 2025-08 行情（2 天 2 板、7.24 元）也只维持了两周；这次戴帽后的异动大概率是"ST 博弈"，与上述三根绳都无关。</strong></p>
+<details class="fold"><summary>附：异动记录（倒序，韭研公社异动整理表）</summary><div class="fold-body">
+
+<ul><li><strong>2025-08-22 至 08-25</strong>：新疆基建＋中吉乌／新藏铁路调研纪要，"水泥＋新疆"，2 天 2 板，7.24 元（+10.03%），为近三年最强一次。</li><li><strong>2025-08-08</strong>：新藏铁路题材，+10.06%。</li><li><strong>2025-07-21／22</strong>：雅下水电站（水泥），+9.98% 后次日 −6.27%，一日游。</li><li><strong>2024-09-30</strong>：华东熟料提价 100 元／吨，+10.04%。</li><li><strong>2024-08-23</strong>：西部大开发，+9.98%。</li><li><strong>2022-02-07</strong>：年报预增（2021 净利 120—138 亿元），+10.00%。</li><li><strong>2021-03／08／09</strong>：重组方案落地＋碳中和，连续三轮涨停。</li><li><strong>2020-08-10 至 08-12</strong>：中建材水泥板块重组预案，3 天 3 板。</li></ul>
+<p><strong>炒作符号</strong>：<code>水泥+新疆</code>、<code>重组落地</code>、<code>国内最大水泥企业</code>。当前符号已切换为 <code>ST+央企+破净</code>，与历史三根绳均不重合。</p>
+
+</div></details>
+<hr>
+<h2 id="chap4">四、技术分析</h2>
+<p><strong>结论：一律前复权看，2.45 元已跌破 2010—2016 年的前复权区间低点 3.14 元，创 2010 年以来新低；这是"戴帽首日跌停＋无支撑区"的组合，技术上不存在撬板条件，只有超跌反弹条件。</strong></p>
+<ul><li><strong>关键位</strong>：上方 2.72 元（ST 前最后收盘）为第一压力，3.30 元（11 月平台）为第二压力；下方 2.45 元是当日跌停价，再下<strong>无历史成交密集区可依</strong>，只能以 2.00 元整数关作心理参考。</li><li><strong>新 ST 撬板</strong>：<strong>部分适用</strong>。戴帽仅 1 个交易日，处在"新 ST"窗口内，但 174 亿元市值、81% 筹码锁定，撬板资金需要真金白银，历史上大盘 ST 的撬板成功率显著低于小盘 ST。</li><li><strong>筹码</strong>：股东户数 2025-12-31 的 102,344 户 → 2026-09-30 的 90,510 户（<strong>−11.6%</strong>），同期股价 5.32→3.76 元（−29.3%）⇒ <strong>下跌中集中＝割肉式，不是吸筹</strong>。</li><li><strong>分位</strong>：前复权月线 276 个月，收盘价不高于 2.45 元的月份占 <strong>19.6%</strong>（集中在 2004—2006 年）；近 10 年分位 <strong>0.8%</strong>。</li><li><strong>成本锚</strong>：2021 年重组发行价 13.38 元、2022 年配套融资 13.50 元、2024 年减值补偿回购价 1 元。<strong>前两个锚对现价毫无约束力</strong>（0.18 倍），说明"股东成本"这条尺子在本标的上完全失效，只能用 PB。</li></ul>
+<hr>
+<h2 id="chap5">五、投资结论</h2>
+<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td><strong>判断</strong></td><td><strong>买入</strong>，与封面一致</td></tr><tr><td><strong>主要理由</strong></td><td>① <strong>潜在增长倍数 1.22—1.62＞1</strong>，且市场隐含乐观概率仅 20.5%、低于判断的 30%（见 §2.4）；② <strong>ST 是纯制度性假 ST</strong>，9.8.1（八）项、未触及 9.5.2，无任何退市路径（<a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704616.PDF" target="_blank" rel="noopener">ST 实施公告</a>）；③ <strong>PB 0.25 创 2010 年以来新低</strong>，YTD −53.9%、跑输同业 35.8 个百分点，事件性折价已充分释放（<a href="http://static.cninfo.com.cn/finalpage/2026-10-24/1225618893.PDF" target="_blank" rel="noopener">三季报</a>）；④ <strong>2027 供给收缩是硬的</strong>：去超产把产能利用率从 50% 推向 60%，新疆全年停窑 211—255 天，公司是最大受益主体；⑤ <strong>中国建材 81.14% 零质押＋一致行动人增持 1.5—2 亿元</strong>，退市与大股东减持两个尾部同时被封死（<a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704618.PDF" target="_blank" rel="noopener">增持公告</a>）</td></tr><tr><td><strong>失效条件</strong></td><td>① 2026 年报单年计提商誉＋非流动资产减值合计 <strong>＞40 亿元</strong>，或内控被出具否定／无法表示意见（叠加 \*ST）；② 2027 半年度水泥熟料毛利率仍 <strong>＜5%</strong>，价格未传导；③ 中国建材减持或第三次延期同业竞争承诺；④ 出现同一事项之外的新增立案</td></tr><tr><td><strong>参考买入区间</strong></td><td><strong>2.10—2.50 元</strong>（0.21—0.25 倍 PB）。建议 2.30 元以下建首仓，2.10 元附近加至目标仓位</td></tr><tr><td><strong>目标区间</strong></td><td><strong>3.10—4.20 元</strong>（0.31—0.42 倍 2027 年预计 BPS 约 9.6 元），对应市值 220—299 亿元</td></tr><tr><td><strong>时间窗口</strong></td><td><strong>12 个月</strong>（至 2027-12）。三个兑现节点：2027-03 年报减值出清、2027 年中水泥价格同比转正、2027 年四季度摘帽预期前置交易。<strong>决定书下达日与摘帽申请日不是买点</strong></td></tr><tr><td><strong>仓位建议</strong></td><td><strong>B 档 3—5%（上限 8%）</strong>：首仓 2%，2026 年报减值出清后加至 4%，2027 年中报确认毛利率回升后加至 5%</td></tr><tr><td><strong>最大风险</strong></td><td>2026 年报商誉再计提 30—40 亿元，使净资产跌破 650 亿元，PB 分母与市场信心同时下修，股价二次探底至 2.0 元下方</td></tr></tbody></table>
+<p><strong>反方观点评判</strong>：</p>
+<table><thead><tr><th>反方观点</th><th>评判</th></tr></thead><tbody><tr><td>假 ST 摘帽就是催化剂，2027 年能复制 ST 摘帽行情</td><td><strong>摘帽最早 2028 年初</strong>，须等决定书＋12 个月；且摘帽不改变基本面，只恢复公募／保险的可投性。ST 期间机构不能买，2027 年全年缺增量资金 ⇒ 摘帽预期只能提前 3—6 个月交易，不能作为 12 个月内主逻辑</td></tr><tr><td>PB 0.25 是深度折价，资产被错杀</td><td><strong>EV／吨 488 元高于重置成本 350—450 元</strong>，资产端没打折；PB 低是 7.4 倍杠杆的算术结果。同业冀东 PB 0.29，本股只折价 15%；扣商誉后 PB 0.38，已接近海螺 0.48 ⇒ "便宜"的程度被高估，只能给 1.2—1.6 倍而非 2 倍以上</td></tr><tr><td>反内卷会复制 2016—2018 供给侧行情</td><td>2016—2018 有棚改货币化带来的需求增量，本轮需求每年 −8%、2026 年产量 −8.6%；政策只能收缩供给、托住价格，不能创造需求。2026 年实证：错峰加码一整年，价格指数同比仍 −0.01% ⇒ 只能给"修复"不能给"反转"，已计入中性档</td></tr><tr><td>增持 2 亿元是强信号</td><td>金额占市值 1.1%、占自由流通市值 6%，信号意义大于资金意义；且实施主体是中材投资（一致行动人）而非中国建材自身 ⇒ 采信为"托底"而非"看多"</td></tr><tr><td>2025 年经营现金流 122.64 亿元，现金流很好</td><td>那是含折旧摊销的经营现金流，扣掉 32.73 亿元利息与资本开支后自由现金流为负；2026 年 9M 经营现金流已降至 11.11 亿元、低于同期利息支出 ⇒ 不采信</td></tr></tbody></table>
+<p><strong>一句话结论</strong>：这是 A 股最"假"的一顶 ST 帽子配最便宜的一批水泥资产——帽子只管到 2028 年初，价格却已经按"要出事"定价；<strong>在 2.10—2.50 元区间买入，赚的是 2027 年供给收缩带来的 PB 修复，亏的是 2026 年报商誉再减值的二次探底。</strong></p>
+<blockquote><p>本报告由 AI 深度研究团队基于公开信息生成，重要决策请经专业人员核验，所有引用来源请在关键场景下二次核实时效性与真实性。</p></blockquote>
+<hr>
+<h2 id="chap6">附录 A · 待核实清单</h2>
+<table><thead><tr><th>编号</th><th>待核实项</th></tr></thead><tbody><tr><td>1</td><td>1998 年 IPO 招股说明书与募集金额（未电子化，未获取）</td></tr><tr><td>2</td><td>《行政处罚决定书》下达日（决定摘帽最早时点，预计 2027 年一季度）</td></tr><tr><td>3</td><td>商誉 242.83 亿元按中联／南方／西南／中材四标的的分摊明细（年报未单列）</td></tr><tr><td>4</td><td>2026 年报是否就商誉减值不审慎、应收坏账少计提 2109.15 万元作追溯调整</td></tr><tr><td>5</td><td>北方水泥注入的第三次承诺安排（已于 2026-08 第二次延期至 2028-08）</td></tr><tr><td>6</td><td>2026 年全年水泥销量与单吨成本（三季报不披露销量，需年报补）</td></tr></tbody></table>
+<h2 id="chap7">附录 B · 关键信源链接</h2>
+<p><strong>结论：本报告关键数字均来自一手公告与定期报告，下列 12 条为正文引用主源，均为巨潮 PDF 直链。</strong></p>
+<table><thead><tr><th>文件</th><th>披露日</th><th>链接</th></tr></thead><tbody><tr><td>关于公司股票将被实施其他风险警示暨停复牌公告（2026-064）</td><td>2026-12-03</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704616.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于收到《行政处罚事先告知书》的公告（2026-063）</td><td>2026-12-03</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704617.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于控股股东一致行动人增持公司股份计划的公告</td><td>2026-12-03</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-12-03/1225704618.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于收到行政监管措施决定书的公告</td><td>2026-11-05</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-11-05/1225658458.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于收到中国证监会立案告知书的公告</td><td>2026-11-05</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-11-05/1225658457.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>2026 年第三季度报告</td><td>2026-10-24</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-10-24/1225618893.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于公开挂牌转让子公司产能指标的进展公告（2026-048）</td><td>2026-09-02</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-09-02/1225540303.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>2026 年半年度报告</td><td>2026-08-26</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-08-26/1225506739.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于控股股东及实际控制人延期履行避免同业竞争承诺的公告</td><td>2026-08-10</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-08-10/1225464878.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>2025 年年度报告</td><td>2026-03-31</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-03-31/1225064166.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>关于前期会计差错更正的公告（2026-018）</td><td>2026-03-31</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-03-31/1225064196.PDF" target="_blank" rel="noopener">打开原文</a></td></tr><tr><td>发行股份及支付现金购买资产并募集配套资金暨关联交易报告书</td><td>2021-09-10</td><td><a href="http://static.cninfo.com.cn/finalpage/2021-09-10/1211000229.PDF" target="_blank" rel="noopener">打开原文</a></td></tr></tbody></table>
+<h2 id="chap8">附录 C · 反方观点与逻辑漏洞</h2>
+<p>已在 §5 "反方观点评判"中逐条并入，此处仅补三条自查漏洞：① 单吨毛利 12 元系按 2026H1 水泥熟料收入／成本与 2025 年销量结构倒算，<strong>销量口径未披露，存在 ±5 元误差</strong>；② 目标区间锚定 2027 年 BPS 9.6 元，该值建立在"2026Q4 亏 8—12 亿元"的假设上，若 Q4 计提减值则 BPS 下修至约 9.1 元、目标区间下移 0.2 元；③ 情景概率 30/45/25 为主观判断，未做同型样本统计（ST 板块内 174 亿元市值以上样本仅 3 只，统计不显著）。</p>
+<h2 id="chap9">版本记录</h2>
+<table><thead><tr><th>版本</th><th>修订日</th><th>主要改动</th></tr></thead><tbody><tr><td><strong>初版</strong></td><td><strong>2026-12-05</strong></td><td>全库检索确认无同标的既有研报，按五段框架从零生成。结论<strong>买入</strong>；潜在增长倍数 1.22—1.62（中值 1.42）；覆盖 2021 重组报告书、2022 配套融资发行情况报告书、2021—2025 年报、2026 一／半／三季报、互动易 67 条问答、投资者关系记录 3 份、处罚与戴帽全套公告。</td></tr></tbody></table>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
