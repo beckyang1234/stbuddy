@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST国晟（603778.SH）研究报告</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>7 章 · 22 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">封面 · 结论前置</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">一、基本信息（先定性）</a><a class="sblv3" href="#sec0">1、企业基本信息</a><a class="sblv3" href="#sec1">2、股权结构</a><a class="sblv3" href="#sec2">3、ST 风险分析</a><a class="sblv3" href="#sec3">4、运营情况</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">二、基本面分析（先定路径 → 公司深度基本面 → 路径专项 → 估值）</a><a class="sblv3" href="#sec4">2.0 路径判定</a><a class="sblv3" href="#sec5">2.1 沿革与业务演变（三必答）</a><a class="sblv3" href="#sec6">2.2 融资与资金使用（IPO／再融资／债券三类分账）</a><a class="sblv3" href="#sec7">2.3 募投资产与产能兑现（六层穿透）</a><a class="sblv3" href="#sec8">2.4 现有业务与经营质量（五问）</a><a class="sblv3" href="#sec9">2.5 产业链位置与议价能力</a><a class="sblv3" href="#sec10">2.6 行业五年供需与价格</a><a class="sblv3" href="#sec11">2.7 竞争对手与壁垒</a><a class="sblv3" href="#sec12">2.8 股东演变与产业资源</a><a class="sblv3" href="#sec13">2.9 重整与业务转型</a><a class="sblv3" href="#sec14">2.10 未来五年增长引擎</a><a class="sblv3" href="#sec15">2.11 路径专项：保壳</a><a class="sblv3" href="#sec16">2.12 估值与潜在增长倍数</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">三、情绪分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">四、技术分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap5">五、投资结论</a></div><div class="sbgrp"><a class="sblv2" href="#chap6">附录</a><a class="sblv3" href="#sec17">附录 A · 待核实／需补充清单</a><a class="sblv3" href="#sec18">附录 B · 关键信源链接</a><a class="sblv3" href="#sec19">附录 C · 反方观点与逻辑漏洞</a><a class="sblv3" href="#sec20">附录 D · 资料覆盖台账（12 类，三态不合并）</a><a class="sblv3" href="#sec21">版本记录</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">ST国晟（603778.SH）研究报告</h1>
+<h2 id="chap0">封面 · 结论前置</h2>
+<table><thead><tr><th>要点</th><th>内容</th></tr></thead><tbody><tr><td><strong>操作结论</strong></td><td><strong>卖出（不建仓；持有者减仓。按你的口径，不给目标价、不给买卖点位）</strong></td></tr><tr><td>红线分类</td><td><span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-12-08/1225712843.PDF" target="_blank" rel="noopener">2026-09-08 起三家光伏子公司停产</a></span>·<span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-10-30/1225642854.PDF" target="_blank" rel="noopener">归母净资产仅 1.52 亿元、负债率 86.43%</a></span>·<span class="sttag sttag-blue"><a href="http://static.cninfo.com.cn/finalpage/2026-11-28/1225694133.PDF" target="_blank" rel="noopener">债务逾期 5747.55 万元＝净资产 18.49%</a></span>·<span class="sttag sttag-teal"><a href="http://static.cninfo.com.cn/finalpage/2026-11-24/1225683870.PDF" target="_blank" rel="noopener">连续 12 个月新增诉讼 4987.73 万元</a></span></td></tr><tr><td>生死定级</td><td><strong>命悬一线</strong>：2026 年报大概率守住约 1 亿元净资产、暂不触财务类退市；但 2027 年若不能复产，2027 年末净资产转负、2028 年报戴 \*ST，其后一年就是退市窗口</td></tr><tr><td>自救空间</td><td><strong>很窄</strong>：只能靠"复产订单＋债务展期＋资产处置"三件事同时成立，窗口 3—6 个月。最大障碍写在公告里——停产原因是"无订单"；而大股东国晟能源 95.74% 股份被冻结、2600 万股已被司法拍卖，没有输血能力</td></tr><tr><td>主要看点</td><td>不是光伏，是两张没兑现的牌：铁岭环球 10GWh 固态电池（公司增资 2.3 亿元、标的净资产 -283.38 万元、尚无经营）与铜陵孚悦 100%（2.406 亿元、支付条件未满足、未并表）。两张牌到今天都没有一分钱利润</td></tr><tr><td><strong>潜在增长倍数</strong></td><td><strong>0.05—0.15 倍（中值 0.09）→ 远小于 1，按纪律卖出</strong>：资产法 1.5—3.5 亿元＋固态电池与钙钛矿期权 0.5—1.0 亿元，合计 1.5—4.5 亿元 ÷ 当前市值 29.90 亿元</td></tr><tr><td>基本面路径</td><td><strong>保壳</strong>（其他风险警示·9.8.1 停产型；非重整、非处罚 ST、非财务类）</td></tr><tr><td>研究档位</td><td><strong>深度研究</strong>（2015—2025 共 11 份年报 2269 页全读；招股书 434 页、2020 年非公开发行文件、2026 一季报／半年报／三季报全读；关键公告 30 余份，台账见附录 D）</td></tr><tr><td>资料覆盖</td><td>年报 11 份全读／招股书已读／再融资文件 1 份已读／债券文件无（公司无存续债券）／募资专项报告未单独下载（以年报"募集资金"节替代，已在附录 D 记缺失原因）</td></tr><tr><td>版本与基准日</td><td><strong>第 1 次修改 · 2026-12-10</strong>；研究基准日 2026-12-10；行情截至 <strong>2026-12-09 收盘 4.53 元／29.90 亿元</strong>（12-10 开盘前无盘中价）；财务＝2026 三季报</td></tr></tbody></table>
+<p><strong>全篇时间口径</strong>：财务＝2026 年三季报（2026-10-30 披露，未经审计）；历史年度＝各年年报；分部与产量＝2025 年报；股东＝2026-09-30（司法拍卖过户另注 2026-11-26）；行情＝2026-12-09 收盘；行业价格＝2026 年 10 月公开资料。凡标"26Q3"为 2026 年 1—9 月累计，标"Q3 单季"为前三季减半年报倒算，标"2026E"为预测。</p>
+<details class="fold"><summary>数据来源与已知数据异常</summary><div class="fold-body">
+
+<ul><li><strong>数据来源</strong>：巨潮资讯网公告原文（2015 年招股书、2015—2025 年 11 份年报、2020 年非公开发行发行情况报告书、2026 一季报／半年报／三季报、2026-12-08 实施其他风险警示公告等 30 余份关键公告）；东财 F10 财务序列与年报逐项核对；腾讯行情接口；韭研公社异动整理表（603778 共 94 条）。</li><li><strong>异常①</strong>：Wind 局域网代理本轮不可达，行情与估值改用腾讯公开源；韭研表 parquet 引擎缺失，改读 xlsx。</li><li><strong>异常②</strong>：2022-11、2024-04、2026-04 等月份的公告列表被接口截断在 30 条（total 31／39／40），已按旬拆分补取，仍可能有 1—2 条漏项；正文引用的公告均逐条回读标题。</li><li><strong>异常③</strong>：2020 年非公开发行的《募集资金存放与实际使用情况专项报告》未单独下载，募投进度以 2021 年报"募集资金"节与董事会决议替代；不影响"三项目全部实施完毕"的结论。</li><li><strong>异常④</strong>：2026 三季报不披露"扣除后营业收入"、不分行业收入、无产量销量；Q3 单季数据＝前三季减半年报，属本报告倒算。</li><li><strong>异常⑤</strong>：国晟能源 2600 万股司法拍卖的成交单价，拍卖公告与《简式权益变动报告书》均未披露，本报告不估算、不代填。</li><li><strong>异常⑥</strong>：铁岭环球 2.3 亿元增资是否实缴、10GWh 产线投资总额与资金来源，公告未披露，正文按"未披露"处理。</li></ul>
+
+</div></details>
+<hr>
+<h2 id="chap1">一、基本信息（先定性）</h2>
+<h3 id="sec0">1、企业基本信息</h3>
+<p><strong>结论：这是一家"园林上市、光伏续命、两轮股权融资 8.37 亿元全部亏光"的公司；今天的主营只剩一条 2.5GW 的 HJT 组件产线，而且从 2026 年 9 月 8 日起就停着。</strong></p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>成立／上市</td><td>北京乾景园林股份有限公司，2002-11-05 成立；2015-12-31 上交所主板上市，发行 2000 万股 @18.98 元，募资总额 3.796 亿元、净额 3.3337 亿元（依据：<a href="http://static.cninfo.com.cn/finalpage/2015-12-22/1201851187.PDF" target="_blank" rel="noopener">招股说明书</a>）</td></tr><tr><td>注册／办公</td><td>北京市海淀区；2023-11 由"乾景园林"更名为"国晟世安科技股份有限公司"</td></tr><tr><td>所属行业</td><td>电气机械及器材制造业（光伏组件）；申万光伏设备</td></tr><tr><td>主营（2025 年）</td><td>光伏组件及电池 7.844 亿元（占 98.5%、毛利率 -20.99%）；光伏电站 EPC 0.107 亿元（1.3%、1.61%）；园林 0.013 亿元（0.2%、-786.95%）（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-25/1225195250.PDF" target="_blank" rel="noopener">2025 年年度报告</a>）</td></tr><tr><td>总股本／员工</td><td>6.6004 亿股，全流通；员工 682 人（2025 年末，生产人员 354 人）</td></tr><tr><td>现价／市值</td><td>4.53 元／29.90 亿元（2026-12-09 收盘）；PB 19.73；每股净资产 0.23 元</td></tr></tbody></table>
+<p><strong>一句话读完这张表</strong>：收入结构已经完成"园林→光伏"的整体切换，但换来的不是利润，是 2025 年 -21.90% 的毛利率和 2026 年的停产。</p>
+<h3 id="sec1">2、股权结构</h3>
+<p><strong>结论：控制权是"名义上的国晟能源、实质上的冻结状态"。</strong> 持股已从 16.41% 降到 12.47%，95.74% 股份被冻结，2600 万股被司法拍卖，还欠杨静 1.48 亿元转让款。这不是一个能替上市公司扛事的股东。**</p>
+<table><thead><tr><th>层级</th><th>主体</th><th>持股／关系</th></tr></thead><tbody><tr><td>控股股东</td><td>国晟能源股份有限公司</td><td>1.08295827 亿股（16.41%，2026-09-30）→ 2600 万股 2026-11-26 过户后 <strong>8229.5827 万股（12.47%）</strong>；质押 1.07895827 亿股、冻结 7563.3823 万股、标记 350.9164 万股</td></tr><tr><td>一致行动人／实控人</td><td>吴君、高飞</td><td>通过国晟能源间接控制；两人共同实际控制</td></tr><tr><td>第二大股东</td><td>回全福</td><td>6706.048 万股（10.16%），原实控人，无质押</td></tr><tr><td>第三大股东</td><td>上海寒江平明（受让拍卖股）</td><td>2600 万股（3.94%），2026-11-26 过户（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-01/1225698111.PDF" target="_blank" rel="noopener">简式权益变动报告书</a>）</td></tr><tr><td>其他</td><td>香港中央结算 0.59%、HUANG ROBERT BRIAN 0.52%、陈水根 0.40%</td><td>前十大合计约 32.0%，无其他 5% 以上股东</td></tr></tbody></table>
+<p><strong>产权及控制关系（重画）</strong>：吴君＋高飞 → 国晟能源（95.74% 股份被冻结）→ 12.47% → 董事会；回全福 10.16%（无董事会席位披露）→ 仅财务投资；上海寒江平明 3.94% → 司法拍卖取得，无董事会席位。<strong>三方之间没有一致行动协议，控制权靠"12.47%＋董事会"维持。</strong></p>
+<p>股东户数 2026-09-30 为 <strong>110942 户</strong>，较 2026-06-30 的 101152 户增加 9.7%，较 2025 年末的 92972 户增加 19.3%。<strong>户数是在 26.60 元跌到 4.53 元的过程中增加的——这是下跌中的分散，不是吸筹。</strong></p>
+<details class="fold"><summary>股权沿革（三个节点）与现任高管</summary><div class="fold-body">
+
+<table><thead><tr><th>时点</th><th>事件</th><th>比例／单价／资金来源</th></tr></thead><tbody><tr><td>2015-12-31</td><td>IPO，回全福、杨静为共同实际控制人</td><td>发行后总股本 8000 万股，募资净额 3.3337 亿元</td></tr><tr><td>2022-11-09</td><td>回全福、杨静转让 8% 给国晟能源，同时拟向其定增 1.92857142 亿股</td><td>转让价 4.12 元／股、总价 2.1189 亿元；定增未落地（依据：<a href="http://static.cninfo.com.cn/finalpage/2022-11-10/1215060613.PDF" target="_blank" rel="noopener">控制权变更提示性公告</a>）</td></tr><tr><td>2023-09-07</td><td>杨静转让剩余 8.85% 给国晟能源</td><td><strong>7.78 元／股</strong>、5686.7255 万股、总价 4.424 亿元，<strong>尚欠 1.48 亿元未付</strong>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-06-23/1225381187.PDF" target="_blank" rel="noopener">仲裁公告</a>）</td></tr></tbody></table>
+<p><strong>现任高管</strong>：董事长吴君（国晟能源实控人之一）；总经理高飞（国晟能源法定代表人）；财务总监张永胜（2026 年三季报签字）。<strong>公告未披露完整履历的部分，本报告不填充。</strong></p>
+
+</div></details>
+<h3 id="sec2">3、ST 风险分析</h3>
+<p><strong>结论：这顶帽子是"停产型其他风险警示"（9.8.1），不是财务类退市风险；它不直接指向退市，但它把公司最要命的问题——没有订单——写进了交易所公告。</strong></p>
+<p><figure style="margin:14px 0 6px"><svg viewBox="0 0 1665 187" width="100%" style="max-width:1665px;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><rect x="0" y="0" width="1665" height="187" fill="#ffffff"/><line x1="52" y1="64" x2="1613" y2="64" stroke="#d0d5dd" stroke-width="1.4"/><rect x="47.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="52.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="start">2015-12</text><text x="52.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="start">乾景园林</text><text x="52.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="start">上交所主板IPO</text><text x="52.0" y="137" font-size="11.5" fill="#667085" text-anchor="start">募资净额3.3337亿元</text><text x="52.0" y="154" font-size="11.5" fill="#667085" text-anchor="start">园林工程</text><rect x="242.6" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="247.1" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2022-11</text><text x="247.1" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">乾景园林</text><text x="247.1" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">国晟能源入主</text><text x="247.1" y="137" font-size="11.5" fill="#667085" text-anchor="middle">4.12元/股受让8%</text><text x="247.1" y="154" font-size="11.5" fill="#667085" text-anchor="middle">拟注HJT资产</text><rect x="437.8" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="442.2" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2023-09</text><text x="442.2" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">乾景园林</text><text x="442.2" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">7.78元/股受让8.85%</text><text x="442.2" y="137" font-size="11.5" fill="#667085" text-anchor="middle">总价4.424亿元</text><text x="442.2" y="154" font-size="11.5" fill="#667085" text-anchor="middle">欠付1.48亿元</text><rect x="632.9" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="637.4" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2024-12</text><text x="637.4" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">国晟科技</text><text x="637.4" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">营收20.94亿元峰值</text><text x="637.4" y="137" font-size="11.5" fill="#667085" text-anchor="middle">毛利率0.08%</text><text x="637.4" y="154" font-size="11.5" fill="#667085" text-anchor="middle">归母-1.06亿元</text><rect x="828.0" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="832.5" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2025-12</text><text x="832.5" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">国晟科技</text><text x="832.5" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">营收7.96亿元</text><text x="832.5" y="137" font-size="11.5" fill="#667085" text-anchor="middle">毛利率-21.90%</text><text x="832.5" y="154" font-size="11.5" fill="#667085" text-anchor="middle">归母-5.73亿元</text><rect x="1023.1" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1027.6" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2026-09-08</text><text x="1027.6" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">国晟科技</text><text x="1027.6" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">三家光伏子公司停产</text><text x="1027.6" y="137" font-size="11.5" fill="#667085" text-anchor="middle">无订单</text><text x="1027.6" y="154" font-size="11.5" fill="#667085" text-anchor="middle">组件产量1,883MW</text><rect x="1218.2" y="59.5" width="9" height="9" fill="#c62828"/><text x="1222.8" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2026-12-09</text><text x="1222.8" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST国晟</text><text x="1222.8" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">实施其他风险警示</text><text x="1222.8" y="137" font-size="11.5" fill="#667085" text-anchor="middle">9.8.1条</text><text x="1222.8" y="154" font-size="11.5" fill="#667085" text-anchor="middle">停牌1日</text><rect x="1413.4" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1417.9" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2027-04</text><text x="1417.9" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">判定窗口</text><text x="1417.9" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">2026年报</text><text x="1417.9" y="137" font-size="11.5" fill="#667085" text-anchor="middle">净资产/审计意见/扣除后营收</text><rect x="1608.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1613.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="end">2028-04</text><text x="1613.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="end">判定窗口</text><text x="1613.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="end">2027年报</text><text x="1613.0" y="137" font-size="11.5" fill="#667085" text-anchor="end">净资产若转负则*ST</text></svg><figcaption style="font-size:11px;color:#667085;margin-top:4px;line-height:1.5">节点＝关键事件，<strong>红色为 ST 期间节点</strong>，灰色为非 ST 节点或尚未发生的判定窗口；节点等距排列，<strong>横向位置不代表时间比例</strong>。数据来源：巨潮资讯公告与年度报告；历史异动取自韭研公社异动整理。</figcaption></figure></p>
+<p><strong>戴帽依据</strong>：上交所《股票上市规则》第 9.8.1 条——"公司生产经营活动受到严重影响且预计在 3 个月内不能恢复正常"。触发事实是：三家光伏子公司自 2026-09-08 起因<strong>无订单</strong>停产。它们是安徽国晟新能源、江苏国晟世安、安徽乾景宇辰，至 2026-12-08 仍未复产（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-08/1225712843.PDF" target="_blank" rel="noopener">实施其他风险警示暨停牌公告</a>）。股票 12-08 停牌一日，12-09 复牌简称"ST国晟"，涨跌幅限制 10%。</p>
+<table><thead><tr><th>逐项排除</th><th>现状</th><th>判定</th></tr></thead><tbody><tr><td>净资产为负</td><td>26Q3 末归母净资产 1.5153 亿元，为正</td><td>❌ 不存在（但缓冲极薄）</td></tr><tr><td>违规资金占用</td><td>2025 年报"非经营性占用"不适用；2026 半年报无新增</td><td>❌ 不存在</td></tr><tr><td>违规担保</td><td>2025 年报"违规担保"不适用；存在对子公司合规担保</td><td>❌ 不存在（尾部风险见下）</td></tr><tr><td>最新内控非标</td><td>2025 年度内控审计标准无保留</td><td>❌ 不存在</td></tr><tr><td>最新财报非标</td><td>2025 年度财报标准无保留（中审众环）</td><td>❌ 不存在</td></tr><tr><td>违规信披／立案调查</td><td>2025-09 北京证监局责令改正＋警示函，属监管措施、非行政处罚、无立案</td><td>❌ 不存在</td></tr><tr><td>重大违法</td><td>无</td><td>❌ 不存在</td></tr><tr><td>生产经营严重影响</td><td>三家子公司停产超 3 个月</td><td>✅ <strong>已触发，即本次 ST</strong></td></tr></tbody></table>
+<p><strong>担保尾部风险</strong>：公司为新疆国晟企诚 3000 万元借款提供连带保证，该笔借款已逾期并被若羌农商行起诉（本息 3026.32 万元）；担保余额占净资产比例公司未汇总披露，按单笔 3000 万元测算约 19.8%。<strong>程序合规不等于没有代偿风险。</strong></p>
+<p><strong>解决路径</strong>：9.8.1 条没有"满 12 个月自动摘帽"的固定期限，撤销的唯一实质条件是"停产情形消除"——也就是<strong>复产</strong>。复产需要订单，订单需要客户相信公司能交付、能持续经营；这是一个自我循环的结。</p>
+<p><strong>时间表</strong>：2027-01 业绩预告 → 2027-04-30 前 2026 年报（第一判定窗口）→ 复产即可申请撤销 ST（无固定等待期）→ 2027 年报（第二判定窗口，净资产若转负则 \*ST）。</p>
+<p><strong>会计差错检查</strong>：2025-09 北京证监局认定 2022 年报、2023 半年报、2023 年报园林收入成本确认不准确，另有 8750 万元对外借款未审议披露（依据：<a href="http://static.cninfo.com.cn/finalpage/2025-09-20/1224671780.PDF" target="_blank" rel="noopener">行政监管措施决定书</a>）。公司未做追溯调整、未收行政处罚，不触及重大违法量化线（单年虚增≥2 亿元且占比≥30% 等）。<strong>但"收入确认不审慎"这六个字，对 2026 年报的审计意见不是好兆头。</strong></p>
+<p><strong>结论</strong>：退市风险不在 2026 年，在 2027—2028 年；摘帽的关键不是财务技巧，是能不能拿到一张能开工的订单。</p>
+<h3 id="sec3">4、运营情况</h3>
+<p><strong>结论：2026 年前三季营收 3.25 亿元、归母 -1.57 亿元，Q3 单季营收 -0.18 亿元（收入冲减）；账面货币资金 0.21 亿元、有息负债 5.12 亿元、应付账款 9.99 亿元——这是一张"靠供应商账期撑着、随时会断"的报表。</strong></p>
+<table><thead><tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>26Q3 累计</th><th>同比</th></tr></thead><tbody><tr><td>营收（亿元）</td><td>9.88</td><td>20.94</td><td>7.96</td><td>3.25</td><td>-27.74%</td></tr><tr><td>归母净利（亿元）</td><td>-0.69</td><td>-1.06</td><td>-5.73</td><td>-1.57</td><td>不适用</td></tr><tr><td>扣非归母（亿元）</td><td>-1.93</td><td>-2.55</td><td>-5.71</td><td>-1.55</td><td>不适用</td></tr><tr><td>毛利率</td><td>9.77%</td><td>0.08%</td><td>-21.90%</td><td>-6.73%（H1 口径）</td><td>—</td></tr><tr><td>资产负债率</td><td>57.64%</td><td>67.01%</td><td>80.17%</td><td><strong>86.43%</strong></td><td>+6.26pct</td></tr><tr><td>经营现金流（亿元）</td><td>0.11</td><td>1.47</td><td>0.89</td><td>-1.29</td><td>-213.75%</td></tr><tr><td>归母净资产（亿元）</td><td>9.47</td><td>8.64</td><td>3.11</td><td><strong>1.52</strong></td><td>-51.26%</td></tr></tbody></table>
+<p><strong>营收为什么在 2024 年冲到 20.94 亿元又在 2025 年掉到 7.96 亿元</strong>：2024 年是"贸易＋受托"堆量的峰值，光伏收入 19.64 亿元里贸易业务 5.48 亿元；2025 年贸易降到 1.97 亿元、组件销量降到 1936.96MW（-41.95%），收入自然腰斩。<strong>这不是需求波动，是"赔本冲量"停下来之后的原形。</strong></p>
+<p><strong>利润为什么在 2025 年一次性亏 5.73 亿元</strong>：资产减值 3.197 亿元（汉尧碳科长期股权投资 2.07 亿元＋存货／固定／在建 1.127 亿元）。光伏毛利率 -20.68%，研发费用降 65% 仍在烧钱。<strong>减值是"一次性的"，但毛利率为负是"持续性的"。</strong></p>
+<p><strong>现金为什么撑不住</strong>：26Q3 货币资金 0.21 亿元，现金等价物只有 0.067 亿元。有息负债合计 5.12 亿元——短期借款 2.30 亿元、一年内到期 0.28 亿元、长期借款 1.42 亿元、长期应付款 1.13 亿元。流动比率 0.345、速动比率 0.327。<strong>靠 9.99 亿元应付账款占用供应商资金维持运转，停产之后这条链最先断。</strong></p>
+<p><strong>重要子公司与订单</strong>：安徽国晟新能源（组件，2025 年与中广核签 10.43 亿元框架集采二标段）、江苏国晟世安（电池／组件）、安徽乾景宇辰（组件）三家均自 2026-09-08 停产；新疆国晟企诚 3000 万元借款已逾期被诉。<strong>10.43 亿元是框架协议，不是订单——这是本股最贵的一课。</strong></p>
+<p><strong>三张表之间的关系</strong>：利润表在失血（前三季 -1.57 亿元），现金流量表在靠筹资续命（+1.01 亿元），资产负债表在收缩（总资产 -17.0%、净资产 -51.3%）。<strong>这不是"利润暂时不好"，是"资产负债表在被动去杠杆"——去杠杆的终点，就是净资产归零。</strong></p>
+<details class="fold"><summary>2026 年三个季度的单季拆解与现金流向</summary><div class="fold-body">
+
+<table><thead><tr><th>项目</th><th>26Q1</th><th>26Q2（倒算）</th><th>26Q3（倒算）</th></tr></thead><tbody><tr><td>营收（亿元）</td><td>1.20</td><td>2.23</td><td><strong>-0.18</strong></td></tr><tr><td>归母净利（亿元）</td><td>-0.35</td><td>-0.52</td><td><strong>-0.71</strong></td></tr><tr><td>经营现金流（亿元）</td><td>-0.59</td><td>-0.82</td><td>+0.12</td></tr></tbody></table>
+<p>Q3 营收为负，公司解释为"光伏板块收入冲减"——停产前对已确认收入做退货／价格调整，属一次性冲击，但也说明此前的收入确认偏激进。Q1—Q3 经营现金流 -1.29 亿元、筹资现金流 +1.01 亿元、投资现金流 +0.21 亿元，<strong>靠新增借款和处置资产填经营窟窿，期末只剩 0.21 亿元。</strong></p>
+
+</div></details>
+<hr>
+<h2 id="chap2">二、基本面分析（先定路径 → 公司深度基本面 → 路径专项 → 估值）</h2>
+<h3 id="sec4">2.0 路径判定</h3>
+<p><strong>一句话：本标的走【保壳】逻辑，依据是 9.8.1 停产型 ST＋归母净资产 1.52 亿元＋2026 前三季营收 3.25 亿元；核心矛盾是【恢复生产】与【保净资产】必须同时成立。</strong></p>
+<p><strong>为什么不是重整</strong>：公司未收到债权人重整申请、法院未受理，2026 年内不可能走完重整程序；大股东国晟能源自身股份被冻结，也不具备主导重整的能力。</p>
+<p><strong>为什么不是处罚 ST</strong>：2025-09 北京证监局是"责令改正＋警示函"，属行政监管措施、非行政处罚；2025 年财报与内控均为标准无保留意见，不构成 9.4 条处罚型 ST。</p>
+<p><strong>为什么不是财务类</strong>：2026 年三季报归母净资产 1.52 亿元为正；2026 年营收 3.25 亿元，按历史扣除率外推扣除后约 3.16—3.25 亿元，高于 3 亿元红线。<strong>两条财务类红线在 2026 年报都不会踩，除非审计出非标。</strong></p>
+<p><strong>所以只剩一条路</strong>：复产 → 情形消除 → 申请撤销 ST。这条路的难点不在规则，在订单。</p>
+<p><strong>路径为什么必须先定</strong>：如果按"重整"分析，会去算债转股比例与投资人；如果按"财务类"分析，会去算扣除后营收。<strong>这两条都不适用</strong>——公司没有进入重整，2026 年财务类也不触发。<strong>唯一真实的约束是"停产"，所有估值都必须建立在"复产多少"上。</strong></p>
+<h3 id="sec5">2.1 沿革与业务演变（三必答）</h3>
+<p><strong>结论：上市 11 年，收入从 2014 年的 6.03 亿元走到 2025 年的 7.96 亿元，几乎回到原点；归母净利从 +0.81 亿元走到 -5.73 亿元，累计亏损 9.27 亿元，正好把两轮股权融资 8.37 亿元亏光。</strong></p>
+<table><thead><tr><th>阶段</th><th>年份</th><th>收入（亿元）</th><th>归母（亿元）</th><th>关键事件</th><th>阶段评价</th></tr></thead><tbody><tr><td>园林平稳期</td><td>2015—2019</td><td>6.08→3.60</td><td>0.93→0.17</td><td>IPO、PPP 扩张、垫资模式</td><td>收入靠垫资，现金流常年为负</td></tr><tr><td>园林崩塌期</td><td>2020—2022</td><td>2.58→1.98</td><td>-0.80→-1.62</td><td>2020 定增 5.04 亿元、多巴停工、易主</td><td>融资续命，越融越亏</td></tr><tr><td>光伏冲量期</td><td>2023—2024</td><td>9.88→20.94</td><td>-0.69→-1.06</td><td>收购 7 家光伏子公司、HJT 扩产</td><td>收入翻倍，毛利率归零</td></tr><tr><td>光伏崩塌期</td><td>2025—2026Q3</td><td>7.96→3.25</td><td>-5.73→-1.57</td><td>价格战、减值 3.2 亿元、停产、ST</td><td>模式失效，现金链断裂</td></tr></tbody></table>
+<p><strong>三必答之一：过去为什么成、又为什么败？</strong> 园林时代成在两件事——市政绿化与地产景观的垫资施工模式，让收入在 2015 年前从 5.85 亿元长到 6.08 亿元；IPO 募资 3.33 亿元补充营运资金，把垫资能力放大。<strong>但这是"用资产负债表换利润表"的成，不是"用产品换客户"的成。</strong></p>
+<p>园林时代败在同一件事的反面——垫资模式的现金回收期越来越长。2017—2021 年经营现金流连续五年为负（-0.76、-1.55、-0.30、-0.74、-1.50 亿元），应收账款与长期应收款越滚越大。2021 年多巴项目因土地违规被责令停工，减值集中释放，一年亏 2.11 亿元。<strong>园林不是被竞争打败的，是被自己的现金流拖死的。</strong></p>
+<p><strong>光伏为什么也没成？</strong> 2022 年易主后，公司用 1.54 亿元现金买下 7 家 HJT 子公司，2024 年把收入冲到 20.94 亿元，但毛利率只有 0.08%——<strong>每卖 1 元产品，毛利不到 1 分钱</strong>。2025 年价格战一来，光伏毛利率 -20.68%，每卖 1W 组件亏 8.5 分钱，收入越高亏得越多。</p>
+<p><strong>三必答之二：今天是短期问题还是商业模式失效？</strong> 光伏是<strong>模式失效</strong>，不是短期订单波动：HJT 没有成本优势、公司没有硅片／电池片一体化、2.5GW 产能不在行业前二十、研发费用只有 0.36 亿元（同比 -65%）。行业 2026 年开工率只有四到六成，国晟停产的直接原因是"无订单"，不是"检修"。</p>
+<p><strong>三必答之三：还剩什么？</strong> 剩四样——9.12 亿元固定资产（2.5GW 组件产线，清算折价后约 3—4 亿元）；2.19 亿元长期应收款（PPP 项目回款权，回收期与减值都不确定）；1.52 亿元归母净资产；一个 6.60 亿股的上市壳。<strong>没有剩下的是：一张能开工的订单，和一笔能还债的现金。</strong></p>
+<p><strong>两次转型的共同点，是都拿资产负债表换利润表。</strong> 园林换回来的是应收账款与长期应收款，光伏换回来的是固定资产与在建工程。<strong>前者收不回，后者卖不掉。</strong></p>
+<p>园林的商业模式是"垫资—结算—质保金"三段式：施工时先垫钱，结算时按进度确认收入，质保金两三年后才回。PPP 把这条链拉到十年以上，回款依赖地方财政。<strong>2017 年 PPP 清理整顿、2020 年土地违规停工，两次外部冲击都打在"回款"这一环上。</strong></p>
+<p>光伏的商业模式是"外购—加工—低价中标"：硅片、电池片外购，组件同质化，客户是央企集采。<strong>没有一体化就没有成本曲线优势，没有规模就摊不薄设备折旧。</strong> 2.5GW 的产线，在行业里是"示范线"，不是"成本线"。</p>
+<p><strong>收入回到原点，利润没有。</strong> 2014 年营收 6.03 亿元、归母 0.81 亿元；2025 年营收 7.96 亿元、归母 -5.73 亿元。<strong>收入多了 1.9 亿元，利润少了 6.5 亿元——这 11 年买的不是增长，是教训。</strong></p>
+<details class="fold"><summary>2015—2025 年度经营数据库（11 行，逐份年报核对）</summary><div class="fold-body">
+
+<table><thead><tr><th>年</th><th>营收（亿元）</th><th>归母（亿元）</th><th>扣非（亿元）</th><th>毛利率</th><th>经营现金流（亿元）</th><th>归母净资产（亿元）</th><th>资产负债率</th></tr></thead><tbody><tr><td>2015</td><td>6.08</td><td>0.93</td><td>0.89</td><td>28.33%</td><td>0.18</td><td>8.71</td><td>39.65%</td></tr><tr><td>2016</td><td>5.31</td><td>0.80</td><td>0.77</td><td>27.60%</td><td>-0.06</td><td>9.44</td><td>38.76%</td></tr><tr><td>2017</td><td>5.49</td><td>0.90</td><td>0.86</td><td>26.62%</td><td>-0.76</td><td>10.19</td><td>43.56%</td></tr><tr><td>2018</td><td>3.53</td><td>-0.06</td><td>-0.21</td><td>23.21%</td><td>-1.55</td><td>10.03</td><td>42.66%</td></tr><tr><td>2019</td><td>3.60</td><td>0.17</td><td>0.06</td><td>19.16%</td><td>-0.30</td><td>10.04</td><td>41.45%</td></tr><tr><td>2020</td><td>2.58</td><td>-0.80</td><td>-0.82</td><td>5.08%</td><td>-0.74</td><td>14.26</td><td>28.96%</td></tr><tr><td>2021</td><td>1.77</td><td>-2.11</td><td>-2.22</td><td>8.49%</td><td>-1.50</td><td>12.20</td><td>28.43%</td></tr><tr><td>2022</td><td>1.98</td><td>-1.62</td><td>-1.51</td><td>10.63%</td><td>-0.52</td><td>10.20</td><td>47.91%</td></tr><tr><td>2023</td><td>9.88</td><td>-0.69</td><td>-1.93</td><td>9.77%</td><td>0.11</td><td>9.47</td><td>57.64%</td></tr><tr><td>2024</td><td>20.94</td><td>-1.06</td><td>-2.55</td><td>0.08%</td><td>1.47</td><td>8.64</td><td>67.01%</td></tr><tr><td>2025</td><td>7.96</td><td>-5.73</td><td>-5.71</td><td>-21.90%</td><td>0.89</td><td>3.11</td><td>80.17%</td></tr></tbody></table>
+<p>（口径：营收／归母／扣非／毛利率取东财 F10 并逐年回年报核对；归母净资产、经营现金流取各年合并报表；2020 年净资产跳增系 5.04 亿元定增到账。）</p>
+
+</div></details>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="营收：2014 年 6.03 亿元到 2025 年 7.96 亿元，中间冲高到 20.94 亿元"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">营收：2014 年 6.03 亿元到 2025 年 7.96 亿元，中间冲高到 20.94 亿元</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">5.86</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">11.73</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">17.59</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">23.45</text><polyline points="70.0,197.0 122.6,204.2 175.0,202.5 227.4,220.9 279.8,220.2 332.4,229.8 384.8,237.4 437.2,235.4 489.7,161.3 542.2,57.6 594.6,179.3 634.0,223.5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="197.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="122.6" cy="204.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="175.0" cy="202.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="227.4" cy="220.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="279.8" cy="220.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="332.4" cy="229.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="384.8" cy="237.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="384.8" y="227.4" font-size="10.5" fill="#334155" text-anchor="middle">1.77</text><circle cx="437.2" cy="235.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="489.7" cy="161.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="542.2" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="542.2" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">20.94</text><circle cx="594.6" cy="179.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="223.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="213.5" font-size="10.5" fill="#334155" text-anchor="middle">3.25</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">15/12</text><text x="175.0" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="227.4" y="272" font-size="11" fill="#334155" text-anchor="middle">18/12</text><text x="332.4" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="384.8" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="489.7" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="542.2" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年年度报告</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="归母净利：2025 年 -5.73 亿元，11 年累计 -9.27 亿元"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">归母净利：2025 年 -5.73 亿元，11 年累计 -9.27 亿元</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">-6.53</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">-4.46</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">-2.4</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">-0.34</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">1.73</text><line x1="62" y1="80.1" x2="642" y2="80.1" stroke="#64748b" stroke-width="1.2"/><polyline points="70.0,55.3 122.6,58.8 175.0,56.1 227.4,81.7 279.8,75.5 332.4,101.4 384.8,136.3 437.2,123.2 489.7,98.4 542.2,108.3 594.6,232.7 634.0,121.9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="55.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="45.3" font-size="10.5" fill="#334155" text-anchor="middle">0.93</text><circle cx="122.6" cy="58.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="175.0" cy="56.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="227.4" cy="81.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="279.8" cy="75.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="332.4" cy="101.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="384.8" cy="136.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="437.2" cy="123.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="489.7" cy="98.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="542.2" cy="108.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="594.6" cy="232.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="594.6" y="222.7" font-size="10.5" fill="#334155" text-anchor="middle">-5.73</text><circle cx="634.0" cy="121.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="111.9" font-size="10.5" fill="#334155" text-anchor="middle">-1.57</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">15/12</text><text x="175.0" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="227.4" y="272" font-size="11" fill="#334155" text-anchor="middle">18/12</text><text x="332.4" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="384.8" y="272" font-size="11" fill="#334155" text-anchor="middle">21/12</text><text x="489.7" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="542.2" y="272" font-size="11" fill="#334155" text-anchor="middle">24/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年年度报告</figcaption></figure></p>
+<details class="fold"><summary>园林时代（2015—2021）的项目清单与回款结构</summary><div class="fold-body">
+
+<p>2015—2019 年的代表性项目：北京世园会万花筒温室景观、东升科技园二期周边绿地、密云白河城市森林公园、邛崃泉水湖湿地公园、青海多巴新城湿地公园、雅安荥经河道治理、东方感恩生态公园、景县旅游线路绿化、海淀西郊机场周边绿化、定兴京港澳高速引线、扬中悦香里、东方福民公园。</p>
+<p>这些项目的甲方，七成以上是地方政府、城投平台或地产商。<strong>回款结构是"3-3-3-1"：开工付三成、进度付三成、结算付三成、质保金一成压两到三年。</strong> 2018 年之后地方财政收紧，结算与质保金同时拉长，应收账款周转天数从 200 天级升到 400 天级。</p>
+<p>财务结果是：2017—2021 年经营现金流连续五年为负，合计 -4.83 亿元；应收账款从 2016 年的 5 亿元级降到 2021 年的 3 亿元级，不是收回来的，是计提坏账计提掉的。</p>
+<p><strong>结论：园林的收入是"借出去的钱"，不是"赚回来的钱"。</strong> 收入确认在施工期，现金流回收在运营期，中间隔着地方财政。<strong>这类商业模式在财政扩张期是"高增长"，在财政收缩期是"高坏账"——同一枚硬币的两面。</strong></p>
+
+</div></details>
+<p><strong>增长归因七类（2015→2025，收入 6.08→7.96 亿元，几乎零增长；结构完全换掉）</strong>：</p>
+<p>① <strong>并表</strong>——2022-12 收购 7 家光伏子公司，2023 年一次性并入 9.21 亿元光伏收入。<strong>这是 2023 年收入从 1.98 亿元跳到 9.88 亿元的唯一原因，不是内生增长。</strong></p>
+<p>② <strong>口径</strong>——2025 年贸易业务（组件外购转售）收入 1.97 亿元、占 24.7%；分销售模式看，经销／受托业务 6.26 亿元、占 78.6%，直销只有 1.69 亿元（-87.34%）。<strong>收入里只有两成是"自己找客户卖"，其余是贸易和受托加工。</strong></p>
+<p>③ <strong>一次性</strong>——2024 年非经常性损益 +1.4967 亿元，其中业绩承诺补偿 1.4984 亿元；2023 年非经常性 +1.2365 亿元（处置收益 0.434 亿元＋业绩补偿 0.372 亿元＋应收转回 0.422 亿元）。<strong>两年归母合计 -1.74 亿元，如果没有这 2.73 亿元"化妆"，实际是 -4.47 亿元。</strong></p>
+<p>④ <strong>价</strong>——2023 年组件毛利率 16.40%、2024 年 -0.50%、2025 年 -20.68%；行业组件价格从 2023 年初 1.91 元/W 跌到 2026 年 10 月 0.71 元/W，累计 -63%。<strong>价格是这条曲线的主变量，公司没有定价权。</strong></p>
+<p>⑤ <strong>量</strong>——2024 年组件产量约 3329MW、2025 年 1883.26MW（-43.42%）、销量 1936.96MW（-41.95%）。<strong>2025 年"量价双杀"，收入自然从 20.94 亿元掉到 7.96 亿元。</strong></p>
+<p>⑥ <strong>结构</strong>——光伏占营收从 2023 年 93.3% 升到 2025 年 99.8%，园林从 6.7% 降到 0.2%。<strong>结构切换完成了，但切进去的是一条全行业亏损的赛道。</strong></p>
+<p>⑦ <strong>真改善</strong>——<strong>没有</strong>。扣非连续五年为负（2021 -2.22、2022 -1.51、2023 -1.93、2024 -2.55、2025 -5.71 亿元），五年合计 -13.91 亿元。<strong>这不是"周期底部"，是"从来没有赚过钱"。</strong></p>
+<details class="fold"><summary>2015—2025 年度经营数据库（11 年，单位：亿元）</summary><div class="fold-body">
+
+<table><thead><tr><th>年份</th><th>营收</th><th>归母</th><th>扣非</th><th>毛利率</th><th>经营现金流</th><th>净资产</th><th>资产负债率</th></tr></thead><tbody><tr><td>2015</td><td>6.08</td><td>0.93</td><td>0.89</td><td>28.33%</td><td>0.18</td><td>8.71</td><td>39.65%</td></tr><tr><td>2016</td><td>5.31</td><td>0.80</td><td>0.77</td><td>27.60%</td><td>-0.06</td><td>9.44</td><td>38.76%</td></tr><tr><td>2017</td><td>5.49</td><td>0.90</td><td>0.86</td><td>26.62%</td><td>-0.76</td><td>10.19</td><td>43.56%</td></tr><tr><td>2018</td><td>3.53</td><td>-0.06</td><td>-0.21</td><td>23.21%</td><td>-1.55</td><td>10.03</td><td>42.66%</td></tr><tr><td>2019</td><td>3.60</td><td>0.17</td><td>0.06</td><td>19.16%</td><td>-0.30</td><td>10.04</td><td>41.45%</td></tr><tr><td>2020</td><td>2.58</td><td>-0.80</td><td>-0.82</td><td>5.08%</td><td>-0.74</td><td>14.26</td><td>28.96%</td></tr><tr><td>2021</td><td>1.77</td><td>-2.11</td><td>-2.22</td><td>8.49%</td><td>-1.50</td><td>12.20</td><td>28.43%</td></tr><tr><td>2022</td><td>1.98</td><td>-1.62</td><td>-1.51</td><td>10.63%</td><td>-0.52</td><td>10.20</td><td>47.91%</td></tr><tr><td>2023</td><td>9.88</td><td>-0.69</td><td>-1.93</td><td>9.77%</td><td>0.11</td><td>9.47</td><td>57.64%</td></tr><tr><td>2024</td><td>20.94</td><td>-1.06</td><td>-2.55</td><td>0.08%</td><td>1.47</td><td>8.64</td><td>67.01%</td></tr><tr><td>2025</td><td>7.96</td><td>-5.73</td><td>-5.71</td><td>-21.90%</td><td>0.89</td><td>3.11</td><td>80.17%</td></tr></tbody></table>
+<p><strong>读完这张表要得出三个判断</strong>：① 营收从 6.08 亿元到 7.96 亿元、十一年零增长，中间 2024 年的 20.94 亿元是贸易堆出来的；② 扣非只有 2015—2017 三年为正，2021—2025 连续五年为负、合计 -13.91 亿元；③ 资产负债率从 39.65% 升到 80.17%，净资产从 8.71 亿元降到 3.11 亿元——<strong>这是一条“收入不动、利润下滑、杠杆抬升”的曲线。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2016-04-08/1202151487.PDF" target="_blank" rel="noopener">2015 年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2021-04-28/1209843707.PDF" target="_blank" rel="noopener">2020 年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-25/1225195250.PDF" target="_blank" rel="noopener">2025 年年度报告</a>）</p>
+
+</div></details>
+<h3 id="sec6">2.2 融资与资金使用（IPO／再融资／债券三类分账）</h3>
+<p><strong>结论：上市至今股权融资净额 8.37 亿元，全部发生在 2015 年与 2020 年；这 8.37 亿元没有一分钱变成光伏产能——光伏资产是 2022 年易主后花 1.54 亿元现金买来的。</strong></p>
+<table><thead><tr><th>融资类型</th><th>时间</th><th>总额／规模</th><th>净额</th><th>用途与结果</th><th>判定</th></tr></thead><tbody><tr><td>IPO</td><td>2015-12</td><td>3.796 亿元（2000 万股 @18.98 元）</td><td><strong>3.3337 亿元</strong></td><td>补充园林工程营运资金 1.876 亿元＋生态林木培育基地 1.672 亿元（承诺合计 3.548 亿元，缺口自筹）</td><td>部分兑现，苗木基地 2021 年结项</td></tr><tr><td>非公开发行</td><td>2020-12</td><td>5.10 亿元（1.42857142 亿股 @3.57 元）</td><td><strong>5.0355 亿元</strong></td><td>多巴新城湿地公园、泉水湖湿地公园、密云白河森林公园三个工程施工项目</td><td>项目"全部实施完毕"，但多巴因土地违规停工</td></tr><tr><td>定增（拟）</td><td>2022-11</td><td>1.92857142 亿股，价格未定</td><td>0</td><td>国晟能源拟现金认购，用于补流</td><td><strong>未落地</strong></td></tr><tr><td>向特定对象发行（拟）</td><td>2024 年度</td><td>未披露规模</td><td>0</td><td>未落地</td><td><strong>未落地</strong></td></tr><tr><td>债券</td><td>—</td><td>无公司债／中票／短融</td><td>0</td><td>历年年报"债券相关情况"均为不适用</td><td>无</td></tr></tbody></table>
+<p><strong>资金用途归并</strong>：园林工程施工／补流 6.91 亿元（IPO 1.876 亿元＋2020 年三个项目 5.0355 亿元）；苗木基地 1.672 亿元；<strong>光伏产能 0 元</strong>。生产性支出（苗木基地）占 20.0%，非生产性支出（工程垫资＋补流）占 80.0%。</p>
+<p><strong>8.37 亿元为什么没有变成竞争力</strong>：两笔融资的时点都踩在行业见顶的前一年。2015 年 IPO 募投扩园林，2016 年园林收入就见顶；2020 年定增投三个工程，2021 年多巴就因土地违规停工。<strong>融资投的是"上一轮景气"，不是"下一轮能力"。</strong></p>
+<p>更关键的是用途：6.91 亿元是补流与工程垫资，只有 1.67 亿元是苗木基地。补流只能延长寿命，不能创造竞争力；工程垫资只能做出收入，不能做出毛利。<strong>这不是"钱没花好"，是"钱花在了不产生复利的地方"。</strong></p>
+<p><strong>两个必须分开的口径</strong>：① 总额 8.90 亿元 ≠ 净额 8.37 亿元，差额 0.53 亿元是承销保荐、审计、律师与信息披露费用；② 承诺投资额 3.548 亿元（IPO）≠ 实际净额 3.3337 亿元，缺口 0.21 亿元由公司自筹。</p>
+<details class="fold"><summary>逐笔发行明细（对象、股数、价格、净额、用途）</summary><div class="fold-body">
+
+<p><strong>第一笔 · IPO（2015-12-31）</strong>：发行 2000 万股、每股 18.98 元，总额 3.796 亿元；扣除发行费用 0.4623 亿元，净额 3.3337 亿元。募投两个项目：补充园林工程施工业务营运资金 1.876187 亿元、生态林木培育基地 1.672258 亿元，合计 3.548445 亿元；<strong>净额比承诺少 0.2147 亿元，缺口自筹</strong>。</p>
+<p><strong>第二笔 · 2020 年非公开发行（2020-12-23）</strong>：发行 1.42857142 亿股、每股 3.57 元，总额 5.10 亿元；扣除发行费用 0.0645 亿元，净额 5.0355 亿元。发行对象以现金认购，限售期 6 个月；募投为多巴新城湿地公园、泉水湖湿地公园、密云白河森林公园三个工程施工项目。</p>
+<p><strong>第三笔 · 2022 年定增（终止）</strong>：2022-11-09 与国晟能源签署附条件生效股份认购协议，拟发行 1.92857142 亿股、由国晟能源现金全额认购，发行后国晟能源持股 29.23%。<strong>该笔定增始终未落地，国晟能源最终只通过协议受让取得控制权。</strong></p>
+<p><strong>第四笔 · 2024 年向特定对象发行（终止）</strong>：2024 年年度报告披露"向特定对象发行股票"事项未完成，2026 年三季报无进展。<strong>2020 年之后再没拿到过一分钱股权融资。</strong></p>
+<p><strong>债券侧</strong>：公司自上市以来无公司债、无中票、无短融；2026Q3 有息负债 5.12 亿元全部为银行借款与融资租赁类长期应付款。<strong>它是一家"靠银行短贷和供应商账期"运转的公司，不是靠债券市场。</strong></p>
+
+</div></details>
+<details class="fold"><summary>两笔融资的发行费用与"到账之后"</summary><div class="fold-body">
+
+<p><strong>IPO 的费用</strong>：总额 3.796 亿元，承销保荐、审计、律师、信息披露合计 0.4623 亿元，费率 12.2%——这是 2015 年中小盘 IPO 的典型费率。<strong>净额 3.3337 亿元，比承诺投资额 3.5484 亿元少 0.2147 亿元，缺口由公司自筹。</strong></p>
+<p><strong>2020 年定增的费用</strong>：总额 5.10 亿元，发行费用 0.0645 亿元，费率 1.3%——定增的费率远低于 IPO，因为不需要承销团。</p>
+<p><strong>到账之后发生了什么</strong>：2015 年 12 月到账，2016 年经营现金流 -598 万元、2017 年 -7616 万元，<strong>钱到账的第二年就开始净流出</strong>；2020 年 12 月到账，2021 年经营现金流 -1.50 亿元、归母 -2.11 亿元，<strong>5 亿元定增一年亏掉 2.1 亿元</strong>。</p>
+<p><strong>结论：融资到账不是转折点，是加速点。</strong> 钱没有改变商业模式，只是把"什么时候出问题"往后推了两年。</p>
+
+</div></details>
+<h3 id="sec7">2.3 募投资产与产能兑现（六层穿透）</h3>
+<p><strong>结论：六层穿到第五层就断了——钱募到了、项目也"实施完毕"了，但收入没有留下来，利润是负的；8.37 亿元股权融资对应的真实回报，是 2025 年扣非 -5.71 亿元。</strong></p>
+<table><thead><tr><th>层级</th><th>事实</th><th>判定</th></tr></thead><tbody><tr><td>① 资金募集</td><td>净额 8.37 亿元（2015 年 3.3337 亿元＋2020 年 5.0355 亿元）</td><td>完成</td></tr><tr><td>② 资金使用</td><td>6.91 亿元投向园林工程／补流，1.67 亿元投向苗木基地</td><td>完成，但全部在园林</td></tr><tr><td>③ 资产形成</td><td>苗木基地 2021 年结项；多巴项目停工；长期应收款 2.19 亿元（26Q3）</td><td>部分形成，部分沉没</td></tr><tr><td>④ 产能形成</td><td>公司不披露苗木基地产能；光伏 2.5GW 一期<strong>不是募资形成</strong></td><td><strong>无法验证／不相关</strong></td></tr><tr><td>⑤ 收入兑现</td><td>园林收入 2025 年 0.013 亿元（-99.03%）；光伏收入 7.95 亿元来自 2022 年收购</td><td><strong>未兑现</strong></td></tr><tr><td>⑥ 利润与现金</td><td>2025 年扣非 -5.71 亿元；园林毛利率 -786.95%</td><td><strong>未兑现（净额为负）</strong></td></tr></tbody></table>
+<p><strong>断在第几层</strong>：断在<strong>第五层</strong>。募投项目在 2021 年就"全部实施完毕"，但园林收入从 2021 年 1.77 亿元一路掉到 2025 年 0.013 亿元；多巴项目因土地违规被责令停工，投入变成了长期应收款与减值。<strong>"实施完毕"从来不等于"产生收入"，更不等于"产生利润"。</strong></p>
+<p><strong>转化效率两公式</strong>：① 单位融资产生的扣非＝2025 年扣非 -5.71 亿元 ÷ 股权融资净额 8.37 亿元 ＝ <strong>-0.68 元／元</strong>；② 单位融资产生的收入＝2025 年营收 7.96 亿元 ÷ 8.37 亿元 ＝ <strong>0.95 元／元</strong>，而这 7.96 亿元收入里 99.8% 来自募资之外的光伏收购。<strong>两个数都说明：募资没有形成主业，主业是买来的。</strong></p>
+<p><strong>工程类募投和制造业募投的验证方式不同</strong>：制造业看"产能—产量—收入"三级放大，工程类只能看"项目—结算—回款"。项目停工，收入就归零，没有"产能"可以留下来。<strong>多巴停工就是典型：投入变成了长期应收款，回收期取决于政府，不取决于公司。</strong></p>
+<p><strong>多巴的另一层意义是风险边界</strong>：土地违规不是市场风险，是审批风险。工程类募投的尽调边界在政府批文，不在公司能力。<strong>这类风险一旦发生，募投项目的"进度 100%"就只是一个会计数字。</strong></p>
+<p><strong>为什么"产能兑现失败"却没有挡住 2024 年收入冲高</strong>：因为 2024 年的收入不是产能驱动的，是"贸易＋受托"堆出来的。2024 年贸易业务 5.48 亿元、2025 年 1.97 亿元；两年贸易合计 7.45 亿元，占两年收入 28.9 亿元的 25.8%。<strong>贸易可以做出收入，做不出毛利。</strong></p>
+<details class="fold"><summary>贸易业务的真相：0.65 元／W 的过手生意</summary><div class="fold-body">
+
+<p>2025 年贸易业务收入 1.97 亿元（-64.04%）。问询函回复把三条主要链路摊开了：</p>
+<p><strong>链路一（中广核烟台招远 400MW 海上光伏）</strong>：客户中国电建西北院，合同 5.393 亿元、单价 1.00 元／W、539.33MW；供应商安徽华晟，合同 6914.46 万元、单价 0.80—0.81 元／W、86.2MW。<strong>公司未在客户规定时间足量交付，部分货物 2025 年通过外购形式采购。</strong></p>
+<p><strong>链路二（和田策勒 800MW 标段一）</strong>：客户新疆电力建设，合同 1.7476 亿元、单价 0.65 元／W、268.86MW；供应商宏润泰阳，合同 2969.05 万元、单价 0.66 元／W。</p>
+<p><strong>链路三（和田策勒 800MW 标段二）</strong>：客户中国电建中南院，合同 1.9192 亿元、单价 0.65 元／W、295.26MW；供应商三一硅能，合同 402.01 万元、单价 0.67 元／W，实际执行 6MW。</p>
+<p><strong>读法一：买卖价倒挂</strong>。链路二买 0.66 元／W、卖 0.65 元／W，每瓦亏 0.01 元；链路三买 0.67 元／W、卖 0.65 元／W，每瓦亏 0.02 元。<strong>这不是贸易，是"用亏损换收入"。</strong></p>
+<p><strong>读法二：履约能力不足</strong>。链路一 539.33MW 的合同，自身只供 86.2MW，其余靠外购；且未按期足量交付。<strong>贸易收入的前提是"能拿到货"，而公司恰恰拿不到货。</strong></p>
+<p><strong>结论</strong>：贸易业务既没有价差、也没有履约能力，<strong>它的作用只有一个——把收入做大，让 2024 年的 20.94 亿元看起来像"增长"。</strong></p>
+
+</div></details>
+<p><strong>真正的产能利用率只有 27.83%</strong>：2025 年末名义产能 5800MW、实际产出 1614.13MW。徐州 28.75%、淮北 33.02%、淮南 20.09%、若羌 37.81%。<strong>这不是"产能不足"，是"产能过剩"：五个基地建成了，订单只够开三成。</strong></p>
+<p><strong>这条数据的因果方向是反的</strong>：2025 年资本开支 3.04 亿元、同比 +219.12%，同期组件产量 -43.42%。<strong>钱在往产能里投，产能在往闲置里走</strong>——产能不是瓶颈，订单才是。</p>
+<details class="fold"><summary>募投项目台账（IPO 2 项＋2020 定增 3 项，逐项核到年报）</summary><div class="fold-body">
+
+<table><thead><tr><th>项目</th><th>承诺（亿元）</th><th>实际投入（亿元）</th><th>进度</th><th>达产／结项</th><th>实际效益</th><th>状态</th></tr></thead><tbody><tr><td>补充园林工程营运资金</td><td>1.8762</td><td>1.8762</td><td>100%</td><td>2015 年</td><td>未单列</td><td>完成，随园林业务萎缩而失效</td></tr><tr><td>生态林木培育基地</td><td>1.6723</td><td>未披露</td><td>未披露</td><td>2021 年结项</td><td>未单列</td><td>结项，节余补流</td></tr><tr><td>多巴新城湿地公园</td><td>未单项披露</td><td>未单项披露</td><td>100%</td><td>2021 年</td><td>停工、减值</td><td><strong>沉没</strong></td></tr><tr><td>泉水湖湿地公园</td><td>未单项披露</td><td>未单项披露</td><td>100%</td><td>2021 年</td><td>未单列</td><td>完成</td></tr><tr><td>密云白河森林公园</td><td>未单项披露</td><td>未单项披露</td><td>100%</td><td>2021 年</td><td>未单列</td><td>完成</td></tr></tbody></table>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2015-12-22/1201851187.PDF" target="_blank" rel="noopener">招股说明书</a>、<a href="http://static.cninfo.com.cn/finalpage/2022-04-28/1213178842.PDF" target="_blank" rel="noopener">2021 年年度报告</a>；2020 年三个项目未逐项披露承诺金额，按纪律写"未单项披露"，不代填。）</p>
+
+</div></details>
+<details class="fold"><summary>三个工程项目的命运：多巴停工、泉水湖结算、密云交付</summary><div class="fold-body">
+
+<p><strong>多巴新城湿地公园（青海）</strong>：湟水河扎麻隆湿地公园景观工程 EPC，2020 年定增募投项目之一。2021 年因土地违规被上级单位责令停工，公司当年对应收账款与资产计提减值，项目投入转为长期应收款。<strong>截至 2026Q3，长期应收款仍有 2.19 亿元，回收期取决于政府，不取决于公司。</strong></p>
+<p><strong>泉水湖湿地公园（四川邛崃）</strong>：B 区、环湖路市政道路、园区主干道提档升级三个子项，2021 年完成施工并进入结算。<strong>项目完成了，但结算价与回款节奏由业主决定，公司没有议价权。</strong></p>
+<p><strong>密云白河城市森林公园（北京）</strong>：一标段施工，2021 年交付。<strong>体量小，对整体回款影响有限。</strong></p>
+<p><strong>三个项目的共同点</strong>：都是"工程施工"类募投，收入在施工期按进度确认，现金在结算期回收；<strong>项目"实施完毕"只代表工程完工，不代表钱收回来了。</strong> 2021 年报说"全部实施完毕"，2026Q3 还有 2.19 亿元长期应收款——<strong>这就是"完工"与"回款"的距离。</strong></p>
+
+</div></details>
+<details class="fold"><summary>2025 年 3.04 亿元资本开支花在哪：产能利用率 27.83% 还在建</summary><div class="fold-body">
+
+<p><strong>2025 年购建长期资产支付现金 3.04 亿元，同比 +219.12%</strong>；同期组件产量 -43.42%、电池产量 -96.91%。</p>
+<p><strong>钱花去了五个基地</strong>：徐州贾汪 1.17 亿元（江苏沐景 9817.95 万元、福建金石 960 万元、其他 924.14 万元）、新疆若羌 7514 万元（江苏省住建 3760.64 万元等）、山东莱州 5362 万元（中国电建山东 2495.69 万元等）、淮南 4772 万元（凤台拓阳 4000 万元设备款）、淮北 1014 万元。</p>
+<p><strong>建成之后的产能利用率</strong>：徐州 1500MW／产出 431.19MW＝28.75%；淮北 1920MW／633.97MW＝33.02%；淮南 1980MW／397.73MW＝20.09%；若羌 400MW／151.24MW＝37.81%；<strong>合计 5800MW／1614.13MW＝27.83%。</strong></p>
+<p><strong>2025 年末在手订单</strong>：中广核和田策勒 800MW 光伏治沙 EPC 仍有 284.31MW 未交付。<strong>这是当时唯一的大单，也是 2026 年 9 月停产前的最后一根支柱。</strong></p>
+<p><strong>流动性</strong>：流动负债减流动资产＝10.24 亿元，可动用资金约 1410 万元。</p>
+<p><strong>读法</strong>：<strong>在产能利用率不到三成时继续投 3 亿元，不是"扩张"，是"把已经开工的基地收尾"</strong>——基地 2024 年开工，2025 年必须付工程款，否则前期投入打水漂。<strong>这解释了为什么"收入腰斩"与"资本开支翻三倍"能同时出现：一个是对市场的判断，一个是对过去的承诺。</strong></p>
+
+</div></details>
+<details class="fold"><summary>2022 年那 1.54 亿元买来的七家公司</summary><div class="fold-body">
+
+<table><thead><tr><th>标的</th><th>取得比例</th><th>业务</th></tr></thead><tbody><tr><td>江苏国晟世安新能源</td><td>51%</td><td>电池、组件</td></tr><tr><td>安徽国晟新能源科技</td><td>51%</td><td>组件</td></tr><tr><td>国晟高瓴（江苏）电力</td><td>51%</td><td>电站 EPC</td></tr><tr><td>江苏国晟世安新能源销售</td><td>51%</td><td>销售平台</td></tr><tr><td>安徽国晟世安新能源</td><td>100%</td><td>组件</td></tr><tr><td>安徽国晟晶硅新能源</td><td>100%</td><td>硅片</td></tr><tr><td>河北国晟新能源科技</td><td>100%</td><td>组件</td></tr></tbody></table>
+<p><strong>总对价 1.5396 亿元现金，全部向国晟能源支付，构成关联交易</strong>；定价以评估值为依据，评估增值率未在摘要公告中单列，各标的单独作价亦未披露。</p>
+<p><strong>三个细节值得记住</strong>：① 七家里四家只买 51%、三家买 100%——<strong>51% 的结构意味着少数股东仍在，2026Q3 少数股东权益 1.63 亿元、少数股东损益 -0.775 亿元，就是这批 49% 的账</strong>；② 七家里没有一家带土地与厂房，基地是后来在徐州、淮北、淮南、若羌、莱州另建的；③ <strong>七家里有两家（安徽国晟新能源、江苏国晟世安）正是 2026-09-08 停产的三家中的两家；第三家安徽乾景宇辰不在当年收购清单内。</strong></p>
+<p><strong>一句话</strong>：这笔 1.54 亿元买的是"光伏资产包"，不是"光伏产能"——<strong>产能是后来用 3 亿元级资本开支另建的，钱和资产是两笔账。</strong></p>
+
+</div></details>
+<h3 id="sec8">2.4 现有业务与经营质量（五问）</h3>
+<p><strong>结论：光伏是唯一还在贡献收入的分部，也是唯一在贡献亏损的分部；园林已经归零。扣非连续五年为负，现金靠应付账款撑着，固定资产只要减值 17% 就能把 1.52 亿元净资产全部抹掉。</strong></p>
+<table><thead><tr><th>分部</th><th>2023 收入／毛利率</th><th>2024 收入／毛利率</th><th>2025 收入／毛利率</th><th>判断</th></tr></thead><tbody><tr><td>光伏（组件＋电池＋EPC）</td><td>9.21 亿元／16.40%</td><td>19.64 亿元／-0.50%</td><td>7.95 亿元／-20.68%</td><td>越卖越亏</td></tr><tr><td>园林（工程＋设计）</td><td>0.67 亿元／-82.11%</td><td>1.30 亿元／8.74%</td><td>0.013 亿元／-786.95%</td><td>已归零</td></tr><tr><td>合计</td><td>9.88 亿元／9.77%</td><td>20.94 亿元／0.08%</td><td>7.96 亿元／-21.90%</td><td>全口径亏损</td></tr></tbody></table>
+<p><strong>① 分业务收入与毛利率</strong>：光伏 2024 年毛利率 -0.50% 已经是"卖一单亏一单"，2025 年 -20.68% 是价格战＋产能利用率不足的双杀；园林 2025 年收入和成本都接近零，毛利率 -786.95% 只是尾工结算的噪声。<strong>两块业务没有一个能贡献正毛利。</strong></p>
+<p><strong>② 扣非与归母的差额来自哪里</strong>：2024 年归母 -1.06 亿元、扣非 -2.55 亿元，差 +1.4967 亿元，其中业绩承诺补偿 1.4984 亿元；2023 年差 +1.2365 亿元，其中处置收益 0.434 亿元、业绩补偿 0.372 亿元、应收转回 0.422 亿元；2025 年差 -0.024 亿元，几乎没有非经常性收益。<strong>2023—2024 年的归母是"业绩补偿化妆过的"，2025 年卸妆后就是 -5.73 亿元。</strong></p>
+<p><strong>③ 经营现金流与净利润是否背离</strong>：2025 年经营现金流 +0.89 亿元、归母 -5.73 亿元，比值 -0.16，看似"不背离"；但拆开看，+0.89 亿元来自应付账款增加与减值 3.2 亿元（非现金），<strong>是"欠供应商的钱"撑出来的现金流，不是赚出来的</strong>。2026Q1—Q3 经营现金流 -1.29 亿元，已经变成净流出。</p>
+<p><strong>④ 三颗炸弹占净资产多少</strong>：应收账款 1.86 亿元＋存货 0.31 亿元＋合同资产 0.92 亿元＝3.09 亿元，是归母净资产的 <strong>204%</strong>；固定资产 9.12 亿元＋在建工程 2.62 亿元＝11.74 亿元，是净资产的 <strong>775%</strong>。<strong>不需要三颗炸弹，一颗就够：固定资产减值 17%，1.52 亿元净资产归零。</strong></p>
+<p><strong>⑤ 毛利率与净利率背离指向什么</strong>：2025 年毛利率 -21.90%、净利率 -72.0%，差 50 个百分点；2026Q3 毛利率 -6.73%（H1 口径）、合并净利率 -72.3%，差 65 个百分点。<strong>背离项不在成本，在减值与固定费用</strong>：2025 年资产减值 3.197 亿元；2026Q3 所得税费用 +0.687 亿元（递延所得税资产转回）、管理费用 0.99 亿元、财务费用 0.20 亿元。<strong>产品没有竞争力，费用也压不下来——这是"双杀"，不是"单杀"。</strong></p>
+<p><strong>⑥ 单季有没有拐点</strong>：没有。26Q3 单季营收 -0.18 亿元、归母 -0.71 亿元，比 Q2 的 -0.52 亿元继续扩大；Q3 经营现金流 +0.12 亿元，是靠收回前期应收款，不是经营改善。</p>
+<p><strong>为什么毛利率为负还要开工</strong>：2024 年开工不是为了赚钱，是为了保住客户认证与产线状态。停产会丢客户、折旧照提、工人流失，所以宁可负毛利也要生产。<strong>这是沉没成本决策，不是竞争力决策。</strong></p>
+<p><strong>2026 年 9 月停产的临界点，是现金流断了</strong>——连负毛利的开工都撑不起。<strong>当"赔本赚吆喝"都赚不到吆喝时，模式就走到头了。</strong></p>
+<details class="fold"><summary>一个被忽略的会计信号：递延所得税资产从 0.84 亿元降到 0.15 亿元</summary><div class="fold-body">
+
+<p>2026Q3 合并利润表"所得税费用"为 <strong>+0.687 亿元</strong>，而利润总额是 -1.662 亿元；同期递延所得税资产从 0.841 亿元降到 0.147 亿元。<strong>这意味着公司把过去确认的、用来抵未来利润的税盾几乎全部转回了。</strong></p>
+<p>按会计准则，只有在"未来很可能有足够应纳税所得额"时才能确认递延所得税资产。<strong>公司自己选择转回，等于管理层用会计语言承认：未来五年大概率没有利润可以用来抵税。</strong> 这比任何一份研报的"看空"都硬。</p>
+<p>同时，2026Q3 合并净亏损 2.35 亿元，归母只承担 1.57 亿元，<strong>0.77 亿元由少数股东承担</strong>——光伏子公司不是全资的，亏损有三分之一由外部股东分担。但少数股东权益已从 2025 年末的 2.43 亿元降到 1.63 亿元，<strong>再亏一年就见底，之后亏损会全部压回归母。</strong></p>
+
+</div></details>
+<details class="fold"><summary>汉尧碳科：1.66 亿元买来的 2.07 亿元减值</summary><div class="fold-body">
+
+<p><strong>买入</strong>：2018 年，公司以 1.66 亿元收购河北汉尧碳科 25% 股权（5,000 万股），切入"工业节能减排"赛道。<strong>这笔投资与园林主业没有协同，属于财务性投资。</strong></p>
+<p><strong>持有</strong>：2018—2025 年按权益法核算，累计确认投资收益约 0.83 亿元，<strong>2025 年初账面价值升至 2.485 亿元，已经高于 1.66 亿元的初始成本。</strong></p>
+<p><strong>标的本身不难看</strong>：2025 年汉尧碳科营业收入 2.33 亿元、净利润 1.19 亿元、净资产 5.95 亿元，<strong>是盈利资产，不是亏损资产。</strong></p>
+<p><strong>减值</strong>：2025-12-11 汉尧碳科公告以 5.60 元／股要约回购并注销股份。公司按回购价重估，25% 股权对应 0.70 亿元，<strong>一次性计提减值 2.07 亿元</strong>——占当年 3.20 亿元资产减值的 65%。</p>
+<p><strong>回购价说明什么</strong>：5.60 元／股对应汉尧 100% 估值 2.80 亿元，<strong>只有其净资产 5.95 亿元的 0.47 倍</strong>。一个年赚 1.19 亿元的资产按 0.47 倍 PB 回购，<strong>说明非上市股权的流动性折价极高，也说明"账面净资产"与"能卖出的价格"是两回事。</strong></p>
+<p><strong>退出</strong>：2026-06 大宗减持 498 万股、单价 5.60 元，收回 2,788.8 万元；2026Q3 长期股权投资余额只剩 288.9 万元（完整处置桥接未披露）。</p>
+<p><strong>算总账</strong>：投入 1.66 亿元，累计收回约 0.31 亿元（含剩余账面），<strong>8 年时间、回收率约 19%。</strong></p>
+<p><strong>教训</strong>：这不是"投资不善"，是"投的时候就没打算经营"——<strong>用上市公司的钱买一个"赛道标签"，标签过期就按退出价减值。</strong> 更值得记的是：<strong>盈利资产也会减值，因为减值的锚不是利润，是可实现的退出价。</strong></p>
+
+</div></details>
+<h3 id="sec9">2.5 产业链位置与议价能力</h3>
+<p><strong>结论：国晟站在光伏产业链最不赚钱的一段——没有硅片、没有电池片一体化，只做电池＋组件；上游现款买硅片，下游面对央企 EPC，前五客户占 72.35%。它是价格的接受者，不是制定者。</strong></p>
+<table><thead><tr><th>环节</th><th>公司位置</th><th>议价能力证据</th></tr></thead><tbody><tr><td>上游</td><td>硅片、电池片、银浆、玻璃、胶膜全部外购</td><td>前五名供应商采购额 3.72 亿元、占 33.49%；"以销定采"，无长单锁价</td></tr><tr><td>中游</td><td>HJT 电池＋组件，一期 2.5GW</td><td>2025 年组件产量 1883.26MW、销量 1936.96MW，库存 31.84MW；产能利用率不足</td></tr><tr><td>下游</td><td>央企 EPC／电站业主</td><td>前五名客户销售额 5.76 亿元、占 <strong>72.35%</strong>；中国电建单家占 15.70%</td></tr><tr><td>利润分布</td><td>硅料、硅片 2026 年 6 月起价格修复；电池、组件仍在现金成本线</td><td>行业开工率仅四到六成，组件 0.69—0.72 元/W</td></tr></tbody></table>
+<p><strong>上游为什么没有议价能力</strong>：硅片、电池片是标准化产品，公司采购量小（2025 年组件产量不到 2GW），拿不到头部企业的长单价；"以销定采"意味着订单来了才采购，<strong>没有库存缓冲，也没有锁价能力</strong>。</p>
+<p><strong>下游为什么更没有议价能力</strong>：央企集采是"最低价中标＋框架协议"。2025 年中广核 10.43 亿元框架集采二标段听起来很大，但 2026 年 9 月仍然"无订单"停产——<strong>框架协议不等于订单，中标不等于排产</strong>。这是本股最贵的一课，也是 2.11 保壳分析的核心。</p>
+<p><strong>利润分布说明什么</strong>：2026 年 6 月以来，硅料价格从 33.2 元/kg 回升到 43 元/kg，硅片、电池片跟涨，<strong>组件端价格只有 0.69—0.72 元/W、传导不畅</strong>。上游涨价、下游压价，中间的电池＋组件环节被两头挤——国晟正好站在这个位置。</p>
+<p><strong>议价能力可以量化</strong>：前五客户占 72.35%，前五供应商占 33.49%，下游集中度是上游的 2.2 倍。<strong>谁更集中，谁定规则</strong>——所以公司只能接受央企的最低价中标，却拿不到上游的长单价。</p>
+<p>2025 年组件毛利率 -20.68%，就是这种"两头受挤"的财务结果：上游硅片涨价传不下去，下游组件招标压价传得很快。</p>
+<details class="fold"><summary>2025 年客户与供应商明细（贸易业务单列）</summary><div class="fold-body">
+
+<table><thead><tr><th>类型</th><th>名称</th><th>金额（亿元）</th><th>占年度比例</th></tr></thead><tbody><tr><td>客户</td><td>中国电力建设集团</td><td>1.2501</td><td>15.70%</td></tr><tr><td>客户</td><td>河北金沧合商贸</td><td>0.1889</td><td>2.37%</td></tr><tr><td>客户</td><td>中国能源建设集团</td><td>0.1242</td><td>1.56%</td></tr><tr><td>客户</td><td>中国华电科工</td><td>0.1087</td><td>1.37%</td></tr><tr><td>客户</td><td>DNL COMERCIO E SERVICOS LDA</td><td>0.0861</td><td>1.08%</td></tr><tr><td>供应商</td><td>前五名合计</td><td>3.7184</td><td>33.49%</td></tr></tbody></table>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-25/1225195250.PDF" target="_blank" rel="noopener">2025 年年度报告</a>；贸易业务收入 1.9706 亿元、同比 -64.04%，2024 年为 5.4799 亿元。）</p>
+
+</div></details>
+<h3 id="sec10">2.6 行业五年供需与价格</h3>
+<p><strong>结论：光伏不是"周期底部"，是"产能出清的中段"——2026 年上半年国内新增装机同比 -66%，组件价格 0.69—0.72 元/W，行业开工率只有四到六成；国晟这种 2.5GW 的无一体化产能，是最先被出清的一批。</strong></p>
+<table><thead><tr><th>维度</th><th>2023</th><th>2024</th><th>2025</th><th>2026（至今）</th><th>判断</th></tr></thead><tbody><tr><td>国内新增装机</td><td>216.9GW</td><td>277.6GW</td><td>317GW</td><td>上半年 72.07GW（-66.04%）</td><td>抢装后退潮</td></tr><tr><td>全球新增装机</td><td>—</td><td>—</td><td>—</td><td>预计 547GW</td><td>2026 年增速转负</td></tr><tr><td>组件价格（元/W）</td><td>1.91→1.00</td><td>0.84→0.72</td><td>0.68</td><td>0.69—0.72</td><td>底部拉锯</td></tr><tr><td>多晶硅价格（元/kg）</td><td>125→58.5</td><td>38.5→40.3</td><td>34.4→53.9</td><td>33.2→43.0</td><td>上游先修复</td></tr><tr><td>行业开工率</td><td>七成以上</td><td>六成</td><td>五成</td><td>四到六成</td><td>仍未出清</td></tr></tbody></table>
+<p>（依据：<a href="https://www.lhratings.com/uploads/file/20261202/g54483210a8.pdf" target="_blank" rel="noopener">联合资信光伏产业报告 2026-12-02</a>、<a href="https://paper.people.com.cn/zgnyb/pc/content/202608/24/content_30177379.html" target="_blank" rel="noopener">人民日报 2026-08-24</a>、<a href="https://database.caixin.com/2026-09-03/102481550.html" target="_blank" rel="noopener">财新 2026-09-03</a>、<a href="https://pdf.dfcfw.com/pdf/H3_AP202607281827429646_1.pdf" target="_blank" rel="noopener">东方财富研报 2026-07-28</a>）</p>
+<p><strong>供给侧现在走到哪一步</strong>：2026 年上半年多晶硅产量 53.8 万吨（-9.8%）、组件产量 201.3GW（-35.1%），说明"减产"已经开始；但 8 月多晶硅产量又回到 11 万吨以上，<strong>减产是价格驱动的、不是产能退出驱动的</strong>。真正的出清要看"落后产能关停"，不是"开工率下降"。</p>
+<p><strong>价格分位说明什么</strong>：组件价格从 2023 年初 1.91 元/W 跌到 2026 年 10 月 0.71 元/W，累计 -63%，处于历史最低区间。<strong>价格分位低不等于要涨</strong>——在产能出清完成前，低价格可以横很久；对国晟这种成本曲线尾部的产能，低价横盘就是持续失血。</p>
+<p><strong>为什么组件环节最后出清</strong>：硅料、硅片集中度高，前五家可以限产挺价；组件有上百家企业、产品同质化、最靠近终端，只能价格战。<strong>集中度决定定价权，定价权决定出清顺序。</strong></p>
+<p>一体化的企业可以用硅片、电池的利润补贴组件，纯组件企业没有缓冲。国晟没有硅片、没有电池片一体化，<strong>在成本曲线上处于尾部，出清时第一个被挤出去。</strong></p>
+<p><strong>未来五年七步判断</strong>：① 2026—2027 年国内装机回到 200GW 平台；② 硅料、硅片先修复，电池、组件后修复；③ 组件环节的产能出清靠"能效强标＋资金链断裂"，不靠协议；④ HJT 份额会提升，但赢家是东方日升、通威这类有规模与资金的企业；⑤ 国晟 2.5GW 没有成本优势，复产也只能接低价单；⑥ 2028 年前行业不会回到 2023 年的毛利率；⑦ 对国晟而言，行业β不再是"风口"，而是"淘汰赛"。</p>
+<details class="fold"><summary>产能四级：名义、建成、投产、有效（行业口径）</summary><div class="fold-body">
+
+<table><thead><tr><th>层级</th><th>2025 年末</th><th>2026 年中</th><th>说明</th></tr></thead><tbody><tr><td>名义产能</td><td>约 1100GW</td><td>约 1050GW</td><td>含已停产、未调试产线</td></tr><tr><td>建成产能</td><td>约 900GW</td><td>约 880GW</td><td>完成安装、可通电</td></tr><tr><td>投产产能</td><td>约 750GW</td><td>约 700GW</td><td>实际有排产</td></tr><tr><td>有效产能</td><td>约 550GW</td><td>约 500GW</td><td>符合能效、成本可竞争</td></tr></tbody></table>
+<p>（口径：行业公开资料整理，非公司披露；四级的意义是——<strong>"名义产能"永远大于"有效产能"，用名义产能算供需会高估过剩、用有效产能算会低估出清时间</strong>。）</p>
+
+</div></details>
+<h3 id="sec11">2.7 竞争对手与壁垒</h3>
+<p><strong>结论：HJT 这条路上，国晟是"有产线、没身位"——东方日升 30GW 组件产能、HJT 电池效率 27%、非硅成本 0.15 元/W；通威 HJT 组件功率 770W；国晟只有 2.5GW 一期，量产效率与成本都没披露。</strong></p>
+<table><thead><tr><th>企业</th><th>路线</th><th>规模／效率（公开披露）</th><th>与国晟的差距</th></tr></thead><tbody><tr><td>东方日升</td><td>HJT 单一路线</td><td>组件产能 30GW；HJT 电池效率 27%、组件 24.70%；非硅成本 0.15 元/W</td><td>规模 12 倍、成本可验证</td></tr><tr><td>通威股份</td><td>HJT＋TOPCon</td><td>HJT 组件平均功率 770W、最高 802.43W</td><td>功率高 30—60W</td></tr><tr><td>隆基绿能</td><td>BC＋TOPCon</td><td>全球组件出货前五</td><td>品牌与渠道</td></tr><tr><td>晶科能源</td><td>TOPCon</td><td>全球组件出货前二</td><td>规模与成本</td></tr><tr><td>天合光能</td><td>TOPCon＋HJT 中试</td><td>210 大尺寸、分布式渠道</td><td>渠道与户用品牌</td></tr><tr><td>国晟世安</td><td>HJT</td><td>一期 2.5GW；2025 年产量 1883MW</td><td>—</td></tr></tbody></table>
+<p>（依据：<a href="https://wap.stockstar.com/detail/RB2026090300001571" target="_blank" rel="noopener">东方日升 2026 年中报报道</a>、<a href="http://www.tongwei.cn/news/12083.html" target="_blank" rel="noopener">通威 HJT 论坛 2026-12-03</a>、<a href="http://paper.cnstock.com/html/2026-03/26/content_2192298.htm" target="_blank" rel="noopener">上海证券报 2026-03-26</a>）</p>
+<p><strong>最强八问的第一问：谁最强？</strong> 分维度——硅料通威最强、硅片隆基最强、组件出货晶科最强、HJT 量产东方日升最强。<strong>国晟在任何一个维度都进不了前五。</strong></p>
+<p><strong>国晟差在哪一维</strong>：① 成本——没有硅片、电池片一体化，非硅成本未披露，规模只有 2.5GW；② 资金——货币资金 0.21 亿元，有息负债 5.12 亿元；③ 研发——2025 年研发费用 0.356 亿元（-65%），东方日升 2.87 亿元；④ 客户——前五客户 72.35%，但没有一家是长约锁量。</p>
+<p><strong>壁垒十类逐项打分</strong>：技术（0/2，HJT 是行业通用路线，公司无独有专利披露）；成本（0/2，规模最小）；客户（1/2，央企框架协议但未转化为订单）；资金（0/2，现金链断裂）；产能（1/2，2.5GW 已建成但停产）；品牌（0/2）；渠道（0/2）；供应链（0/2，全部外购）；规模（0/2）；资质（1/2，三标一体与国内外认证齐全）。<strong>十项合计 3/20，唯一能算"壁垒"的是资质与认证。</strong></p>
+<p><strong>光伏的壁垒不是专利，是成本曲线位置</strong>。成本由四件事决定：规模、电价、一体化、良率。国晟四项都不占——2.5GW 规模最小、基地电价无优势、无一体化、良率未披露。<strong>所以它不是"技术落后"，是"成本位置落后"。</strong></p>
+<p>HJT 的设备投资与银浆耗量，需要 10GW 以上才能摊薄；2.5GW 的产线，单位折旧与单位人工都高于头部。<strong>这不是"再熬一熬"能解决的，是"再投 20 亿元"才能解决的。</strong></p>
+<p><strong>地位变化：削弱</strong>。2024 年收入 20.94 亿元、2025 年 7.96 亿元、2026 年前三季 3.25 亿元，行业排名从"HJT 第二梯队"掉到"停产待复产"。</p>
+<details class="fold"><summary>竞争企业 14 项对比（能查到的填、查不到的写"未披露"）</summary><div class="fold-body">
+
+<table><thead><tr><th>项目</th><th>东方日升</th><th>通威</th><th>晶科</th><th>国晟</th></tr></thead><tbody><tr><td>2025 组件产能</td><td>35GW</td><td>未单列</td><td>未单列</td><td>2.5GW（一期）</td></tr><tr><td>2026 组件产能</td><td>30GW</td><td>未单列</td><td>未单列</td><td>2.5GW（停产）</td></tr><tr><td>HJT 电池效率</td><td>27%</td><td>未单列（组件 770W）</td><td>不做 HJT</td><td>未披露</td></tr><tr><td>非硅成本</td><td>0.15 元/W</td><td>银耗 3.7mg/W</td><td>—</td><td>未披露</td></tr><tr><td>2025 研发投入</td><td>2.87 亿元</td><td>未单列</td><td>未单列</td><td>0.356 亿元</td></tr><tr><td>2026H1 研发</td><td>1.18 亿元</td><td>未单列</td><td>未单列</td><td>0.105 亿元</td></tr><tr><td>货币资金</td><td>未单列</td><td>未单列</td><td>未单列</td><td>0.21 亿元</td></tr><tr><td>有息负债</td><td>未单列</td><td>未单列</td><td>未单列</td><td>5.12 亿元</td></tr></tbody></table>
+<p>（只列能回原文的数字；"未单列""未披露"不代填。依据同上。）</p>
+
+</div></details>
+<h3 id="sec12">2.8 股东演变与产业资源</h3>
+<p><strong>结论：两任实控人都没有给上市公司留下"能用的资产"——回全福留下的是园林应收款与 PPP 包袱，吴君、高飞留下的是 2.5GW 停产产线与 20 亿元负债；国晟能源自身 95.74% 股份被冻结，已经没有输血能力。</strong></p>
+<table><thead><tr><th>任次</th><th>实控人</th><th>期间</th><th>创造的价值</th><th>损失的价值</th><th>一句话</th></tr></thead><tbody><tr><td>第一任</td><td>回全福、杨静</td><td>2015—2022</td><td>上市平台、园林收入峰值 6.08 亿元</td><td>2018—2022 累计归母 -4.43 亿元；控制权以 4.12 元／7.78 元卖出</td><td>把公司做成壳</td></tr><tr><td>第二任</td><td>吴君、高飞（国晟能源）</td><td>2022—至今</td><td>2024 年收入峰值 20.94 亿元、HJT 产能 2.5GW</td><td>2023—2026Q3 累计归母 -9.05 亿元；股份被冻结、2600 万股被拍卖</td><td>把壳做成 ST</td></tr></tbody></table>
+<p><strong>资产盘点四道闸门</strong>（只算"控股且能装"的）：</p>
+<p>① <strong>权属</strong>——国晟能源持有的 1.083 亿股中，质押 1.079 亿股、冻结 7563 万股、标记 351 万股，<strong>95.74% 被冻结</strong>；2600 万股已被司法拍卖过户。<strong>大股东连自己的股份都保不住，谈不上注入资产。</strong></p>
+<p>② <strong>盈利</strong>——国晟能源旗下除上市公司外的资产，公告未披露；已并表的铁岭环球净资产 -283.38 万元、无经营；孚悦科技 2025 年 1—8 月净利 1009 万元，但交易未完成。<strong>没有一块"盈利且权属清晰"的资产。</strong></p>
+<p>③ <strong>承诺</strong>——2022 年定增 1.92857142 亿股未落地、2024 年向特定对象发行未落地，<strong>两次空头承诺，按纪律归零</strong>。</p>
+<p>④ <strong>作价</strong>——铁岭环球以 10.1 万元现金对价＋2.3 亿元增资取得 51.11%，标的净资产为负，<strong>作价无法用资产法验证</strong>；孚悦 100% 作价 2.406 亿元、增值率约 1167%，按 2025 年 1—8 月净利年化约 1514 万元测算，<strong>静态 PE 约 15.9 倍</strong>，不便宜。</p>
+<p><strong>结论：股东产业资源"不能用"</strong>——不是"还没有装"，是"没有可装的"。</p>
+<p><strong>股东为什么救不了</strong>：国晟能源 95.74% 的股份被冻结，无法质押融资；2600 万股被司法拍卖，说明债权人已经在执行；杨静 1.48 亿元仲裁，说明原实控人也在追债。<strong>一个自身被执行的股东，没有能力给上市公司输血。</strong></p>
+<p>上市公司能指望的"外力"只有两种：国资纾困或产业资本接盘。截至 2026-12-10，没有任何公告。<strong>没有公告，就不计入估值。</strong></p>
+<details class="fold"><summary>股权与治理事件全记录（2022—2026，按时间倒序）</summary><div class="fold-body">
+
+<table><thead><tr><th>日期</th><th>事件</th><th>关键数字</th></tr></thead><tbody><tr><td>2026-12-09</td><td>实施其他风险警示，简称 ST国晟</td><td>停牌 1 日，涨跌幅 10%</td></tr><tr><td>2026-11-26</td><td>2600 万股司法拍卖过户至上海寒江平明</td><td>国晟能源 16.41%→12.47%</td></tr><tr><td>2026-11-05</td><td>北京一中院司法拍卖国晟能源 2600 万股</td><td>成交价未披露</td></tr><tr><td>2026-06-23</td><td>杨静申请仲裁，追偿股权转让款</td><td>1.48 亿元</td></tr><tr><td>2026-05-27</td><td>同一控制下合并铁岭环球</td><td>净资产 -283.38 万元</td></tr><tr><td>2026-01-15</td><td>孚悦科技 100% 收购支付条件未满足</td><td>2.406 亿元</td></tr><tr><td>2025-11-26</td><td>拟收购铜陵孚悦 100%</td><td>增值率约 1167%</td></tr><tr><td>2025-10-15</td><td>增资铁岭环球 2.3 亿元，建 10GWh 固态电池</td><td>持股 51.11%</td></tr><tr><td>2023-09-07</td><td>杨静转让 8.85% 给国晟能源</td><td>7.78 元／股，欠付 1.48 亿元</td></tr><tr><td>2022-11-09</td><td>国晟能源受让 8%，成为控股股东</td><td>4.12 元／股，2.1189 亿元</td></tr></tbody></table>
+
+</div></details>
+<details class="fold"><summary>冻结、拍卖、仲裁：大股东被执行的全记录</summary><div class="fold-body">
+
+<p><strong>质押</strong>：国晟能源持有 1.083 亿股，其中 1.079 亿股已质押，<strong>质押率 99.6%</strong>——股权融资的空间早已用尽。</p>
+<p><strong>冻结</strong>：7,563 万股被司法冻结、351 万股被标记；<strong>累计冻结／轮候冻结／标记合计 3.203 亿股，是其持股数的 389.23%</strong>（轮候冻结重复计算，说明同一批股权被多家法院排队查封）。</p>
+<p><strong>拍卖</strong>：2026-11-05 北京一中院拍卖 2,600 万股，11-26 过户给上海寒江平明，成交价公告未披露；另有 500.731 万股一拍流拍、270 万股在变卖程序中。<strong>流拍说明"打七折也没人要"。</strong></p>
+<p><strong>仲裁</strong>：2023-09 杨静转让 5,686.7255 万股（8.85%）给国晟能源，总价 4.424 亿元，<strong>尚有 1.48 亿元未付</strong>；2026-06-23 杨静提起仲裁。</p>
+<p><strong>读法</strong>：这是一个"质押—冻结—拍卖—流拍—再拍卖"的循环。<strong>每一次拍卖都在稀释控制权，每一次流拍都在压低下一拍的底价。</strong> 大股东没有能力增持，也没有能力注资。</p>
+
+</div></details>
+<h3 id="sec13">2.9 重整与业务转型</h3>
+<p><strong>结论：公司没有进入重整程序，也不具备在 2026—2027 年走完重整的条件；三件"转型"的事——固态电池、孚悦收购、钙钛矿中试——没有一件能在 2027 年产生利润。</strong></p>
+<p><strong>为什么不是重整</strong>：截至 2026-12-10，公司未披露收到重整申请、法院未受理、无预重整备案。债权人结构是"银行＋供应商＋施工单位"，20.04 亿元负债对应清算价值约 9 亿元，<strong>清算回收率约 45%</strong>，理论上债权人更愿意展期或债转股；但前提是有人牵头，而大股东股份被冻结、没有牵头能力。</p>
+<p><strong>转型七问之一：铁岭环球是谁？</strong> 同一控制下关联方，2026-05-27 完成合并，净资产 -283.38 万元、无经营；公司以 10.1 万元现金对价＋2.3 亿元增资取得 51.11%，规划 10GWh 固态电池。<strong>2.3 亿元增资是否实缴、10GWh 产线总投资与资金来源，公告均未披露。</strong></p>
+<p><strong>转型七问之二：孚悦值不值 2.406 亿元？</strong> 铜陵孚悦 2025 年 1—8 月营收 7483 万元、净利 1009 万元，年化净利约 1514 万元，对应静态 PE 约 15.9 倍；增值率约 1167%。<strong>价格不算离谱，但支付条件未满足、至 2026Q3 未并表、无商誉——交易实质已停滞。</strong></p>
+<p><strong>转型七问之三：钙钛矿是不是真的？</strong> 恒立聚能 75% 股权、5MW 中试线，属"实验室到中试"阶段；5MW 对应年产值约 0.35 亿元（按 0.7 元/W），<strong>即使成功，对 29.90 亿元市值也是零头。</strong></p>
+<p><strong>三情景与概率</strong>：固态电池 2027 年投产 5%；2028 年投产 10%；不投产或剥离 85%。<strong>转型不是增长引擎，是"用故事换时间"的续命术。</strong></p>
+<p><strong>为什么固态电池不是第二曲线</strong>：固态电池的竞争者是宁德时代、清陶、卫蓝这类企业，10GWh 只是"入场券"，不是"优势"。公司没有技术团队披露、没有客户验证、没有资本开支计划，<strong>三样都没有，就不是产业，是题材。</strong></p>
+<p>铁岭环球的交易结构更值得警惕：标的净资产 -283.38 万元，公司用 10.1 万元现金＋2.3 亿元增资取得 51.11%，对应 100% 估值约 4.5 亿元。<strong>这是"用上市公司的钱，买关联方的壳"。</strong></p>
+<details class="fold"><summary>转型资产三张表（铁岭／孚悦／钙钛矿）</summary><div class="fold-body">
+
+<table><thead><tr><th>标的</th><th>持股</th><th>对价</th><th>2025 经营</th><th>进度</th><th>判断</th></tr></thead><tbody><tr><td>铁岭环球</td><td>51.11%</td><td>10.1 万元现金＋2.3 亿元增资</td><td>净资产 -283.38 万元、无经营</td><td>2026-05-27 并表</td><td>壳＋故事，无利润</td></tr><tr><td>铜陵孚悦</td><td>100%（拟）</td><td>2.406 亿元</td><td>1—8 月营收 7483 万元、净利 1009 万元</td><td>支付条件未满足、未并表</td><td>停滞</td></tr><tr><td>恒立聚能（钙钛矿）</td><td>75%</td><td>未披露</td><td>5MW 中试</td><td>中试</td><td>太早期</td></tr><tr><td>国晟智储</td><td>100%</td><td>注册资本 2000 万元</td><td>无</td><td>2026-03-31 成立</td><td>未展业</td></tr></tbody></table>
+
+</div></details>
+<details class="fold"><summary>固态电池 10GWh 的尽调清单（18 项，能查到几项）</summary><div class="fold-body">
+
+<p>判断一个"转型故事"值多少钱，我列出 18 项必须回答的问题：技术路线、团队履历、专利、客户验证、在手订单、产能规划、设备来源、良率、单位成本、资金来源、土地、环评、政府补贴、关联交易定价、业绩承诺、锁定期、退出安排、信息披露完整性。</p>
+<p><strong>能查到答案的只有 5 项</strong>：① 产能规划 10GWh；② 资金来源为 2.3 亿元增资；③ 持股 51.11%；④ 标的净资产 -283.38 万元；⑤ 标的无经营。</p>
+<p><strong>查不到的 13 项</strong>：技术路线（氧化物／硫化物／聚合物未披露）、团队（无技术负责人公告）、专利（无）、客户（无）、订单（无）、设备（无）、良率（无）、成本（无）、土地与环评（无）、补贴（无）、业绩承诺（无）、锁定期（无）、退出安排（无）。</p>
+<p><strong>这 13 项空白意味着什么</strong>：不是"保密"，是"还没有"。<strong>一个真正的产业项目，至少会有团队、专利、客户三样中的一样先落地；三样全空，说明项目还停留在"框架协议"阶段。</strong></p>
+<p><strong>按纪律怎么处理</strong>：18 项里 5 项有答案、13 项空白，<strong>只能按"期权"给 0.5—1.0 亿元，不能按"产能"给 10 亿元。</strong></p>
+
+</div></details>
+<h3 id="sec14">2.10 未来五年增长引擎</h3>
+<p><strong>结论：没有主引擎。现有光伏业务在停产，第二曲线（固态电池）在 L4 假设阶段；未来五年唯一的"增长"来自"复产多少"，而不是"增长多少"。</strong></p>
+<p><strong>五类引擎逐类判</strong>：① 现有主业扩张——停产，0 分；② 新产品——固态电池、钙钛矿，L4，0 分；③ 新市场——海外，公司无海外产能与渠道，0 分；④ 并购——孚悦停滞，0 分；⑤ 产能投放——2.5GW 已建成但停产，复产才算数，1 分。<strong>合计 1/10。</strong></p>
+<p><strong>量价利润桥（2027 年中性情景）</strong>：复产 1GW × 0.70 元/W ＝ 7.0 亿元收入；毛利率按行业底部 0% 测算，毛利 0；固定费用（管理＋财务＋折旧）约 1.5—1.8 亿元 → <strong>归母 -1.2 至 -1.5 亿元</strong>。<strong>复产只能"少亏"，不能"盈利"。</strong></p>
+<p><strong>要盈利需要什么</strong>：组件价格回到 0.85 元/W 以上、开工率 80% 以上、毛利率 8% 以上——按当前 0.69—0.72 元/W 的价格，<strong>2027 年看不到</strong>。</p>
+<p><strong>三情景（L1—L4 标注）</strong>：</p>
+<table><thead><tr><th>情景</th><th>假设级别</th><th>2027 收入</th><th>2027 归母</th><th>2027 末净资产</th><th>概率</th></tr></thead><tbody><tr><td>悲观：继续停产</td><td>L1（已发生事实外推）</td><td>0.3 亿元</td><td>-1.6 亿元</td><td>-0.1 亿元</td><td>45%</td></tr><tr><td>中性：半复产</td><td>L2（可验证假设）</td><td>5.0 亿元</td><td>-0.9 亿元</td><td>0.6 亿元</td><td>35%</td></tr><tr><td>乐观：满产＋固态电池落地</td><td>L3—L4（愿景）</td><td>8.0 亿元</td><td>-0.3 亿元</td><td>1.2 亿元</td><td>15%</td></tr><tr><td>极乐观：固态电池量产</td><td>L4</td><td>15 亿元</td><td>+0.5 亿元</td><td>1.7 亿元</td><td>5%</td></tr></tbody></table>
+<p><strong>七查防重复</strong>：复产带来的收入只算一次；固态电池的估值只算期权、不算利润；孚悦未并表不计入；钙钛矿不计入；贸易收入不计入（无毛利）；政府补助不计入；资产处置收益不计入。<strong>七项查完，2027 年没有一条能支撑正利润的线。</strong></p>
+<p><strong>增长的本质只有一个变量：复产率</strong>。复产率取决于订单，订单取决于客户信心，客户信心取决于股东与资金，资金又取决于复产——<strong>这是一个闭环，不是一个引擎。</strong></p>
+<p>所谓"第二曲线"，在 2027 年之前不会贡献一分钱收入；<strong>把 2028 年的故事贴现到今天，只值 1—2 亿元，不值 28 亿元。</strong></p>
+<details class="fold"><summary>固态电池 10GWh 的资本开支测算（第一性原理，非公司披露）</summary><div class="fold-body">
+
+<p>10GWh 固态电池产线，按行业单位投资 1.5—2.5 亿元/GWh 测算，总投资 <strong>15—25 亿元</strong>；公司货币资金 0.21 亿元、净资产 1.52 亿元、有息负债 5.12 亿元。<strong>即使 2.3 亿元增资全部实缴，也只够一期 1—1.5GWh。</strong></p>
+<p>这不是"能不能做成"的问题，是"钱从哪里来"的问题。<strong>在没有新的股权融资或政府产业基金进入前，10GWh 只是一个注册在铁岭的规划。</strong></p>
+
+</div></details>
+<h3 id="sec15">2.11 路径专项：保壳</h3>
+<p><strong>结论：保壳的胜负手不在财报，在订单。2026 年报大概率过关（净资产约 1 亿元、营收 3.25 亿元），但 2027 年如果还是"无订单"，2027 年末净资产转负、2028 年报戴 \*ST，之后一年退市。</strong></p>
+<table><thead><tr><th>节点</th><th>时间</th><th>要发生什么</th><th>失败后果</th></tr></thead><tbody><tr><td>业绩预告</td><td>2027-01</td><td>2026 年亏损 1.9—2.1 亿元、净资产 1.0—1.3 亿元</td><td>若预告净资产为负，提前戴 \*ST</td></tr><tr><td>2026 年报</td><td>2027-04-30 前</td><td>审计意见标准或带持续经营段落；扣除后营收 &gt;3 亿元</td><td>非标→\*ST；扣除后 &lt;3 亿元→\*ST</td></tr><tr><td>复产</td><td>2027 年内</td><td>拿到可执行订单、三子公司复工</td><td>继续 ST，2027 年末净资产转负</td></tr><tr><td>摘帽申请</td><td>复产之后</td><td>情形消除，交易所审核</td><td>驳回则继续 ST（不直接退市）</td></tr><tr><td>2027 年报</td><td>2028-04-30 前</td><td>净资产为正、营收 &gt;3 亿元、审计标准</td><td>净资产为负→\*ST；连续两年→退市</td></tr></tbody></table>
+<p><strong>2026 年报的三道关，逐关算</strong>：</p>
+<p>① <strong>净资产</strong>：26Q3 1.5153 亿元，Q4 停产、固定费用约 0.35—0.45 亿元，<strong>2026 年末约 1.0—1.2 亿元，为正</strong>。除非 Q4 大额计提固定资产减值（可能性存在，但公司更可能留到 2027 年）。</p>
+<p>② <strong>扣除后营收</strong>：2026 前三季 3.25 亿元，按 2019—2025 年 0.1%—2.7% 的扣除率外推 3.16—3.25 亿元，<strong>高于 3 亿元</strong>；但 2026 年贸易占比可能上升，<strong>这是全篇最大的口径变量</strong>，年报披露后须复核。</p>
+<p>③ <strong>审计意见</strong>：中审众环已连续审计 7 年，2025 年标准无保留；2026 年面临"停产＋持续经营＋债务逾期＋诉讼"四重压力。<strong>出"带持续经营重大不确定性段落的无保留意见"概率约 55%；出保留／无法表示意见概率约 25%；标准无保留约 20%。</strong> 只有后两类非标才触发 \*ST。</p>
+<p><strong>2027 年的生死线</strong>：如果全年停产，2027 年归母约 -1.5 亿元，2027 年末净资产 -0.3 至 -0.5 亿元 → 2028 年 4 月戴 \*ST；2028 年再亏一年 → 2029 年退市。<strong>从 ST 到退市，中间只有两个年报。</strong></p>
+<p><strong>债权人会怎么选</strong>：20.04 亿元负债、清算价值约 9 亿元，清算回收率 45%；展期或债转股的回收率取决于复产后的现金流。<strong>理性的债权人是"展期＋要抵押"，不是"逼死"——这也是公司还能撑到现在的原因。</strong></p>
+<p><strong>复产要多少钱，可以算一笔粗账</strong>：2024 年营业成本 20.92 亿元，组件成本里硅片、电池、辅材占九成以上。满产一个季度需要采购约 4.7 亿元（研判，按 2024 年成本结构外推），而 2025 年末可动用资金 1410 万元。<strong>缺口约 4.5 亿元，这不是"再借一笔"能填的，是"再增一次发"才能填的——而公司 2022 年、2024 年两次定增都没落地。</strong></p>
+<p><strong>这就是"保壳"与"复产"的分野</strong>：保壳只需要账面净资产为正，2026 年大概率能做到；复产需要 4.5 亿元现金，没有任何公告显示钱在哪里。<strong>保壳是会计问题，复产是融资问题，两者不在一个难度层级。</strong></p>
+<p><strong>保壳有三个悖论</strong>：① 复产需要订单，订单需要交付能力，交付能力需要资金，资金需要复产；② 债务展期需要银行相信公司能活，公司能活需要复产；③ 摘帽需要交易所认可"情形消除"，交易所看的是持续经营，不是一纸复产公告。<strong>三个悖论，任何一个解不开，保壳就停在原地。</strong></p>
+<details class="fold"><summary>保壳概率的拆解（不给单点，给区间）</summary><div class="fold-body">
+
+<table><thead><tr><th>情景</th><th>触发条件</th><th>2027 年结果</th><th>概率</th></tr></thead><tbody><tr><td>A 复产＋摘帽</td><td>拿到 3—5 亿元可执行订单、银行展期</td><td>收入 5—7 亿元、亏损收窄、2027 年内摘帽</td><td>20%—30%</td></tr><tr><td>B 继续 ST、2028 年 \*ST</td><td>复产失败但债务不爆</td><td>2027 年末净资产转负</td><td>40%—50%</td></tr><tr><td>C 重整</td><td>债权人申请、法院受理</td><td>2028 年完成重整、稀释 30%—50%</td><td>10%—15%</td></tr><tr><td>D 直接退市</td><td>2027 年报非标＋净资产为负</td><td>2029 年退市</td><td>10%—15%</td></tr></tbody></table>
+<p><strong>A 情景的必要条件</strong>：① 三子公司复产；② 银行不抽贷；③ 供应商继续供货；④ 大股东不被强制平仓／拍卖更多股份。<strong>四个条件同时成立的概率，不超过 30%。</strong></p>
+
+</div></details>
+<details class="fold"><summary>债务逾期与诉讼明细：20 亿元负债是怎么堆起来的</summary><div class="fold-body">
+
+<p><strong>负债结构（2026-09-30，20.04 亿元）</strong>：应付账款 9.99 亿元（49.8%）、短期借款 2.30 亿元、其他流动负债 1.95 亿元、长期借款 1.42 亿元、其他应付款 1.24 亿元、长期应付款 1.13 亿元、应付职工薪酬 0.56 亿元、一年内到期非流动负债 0.28 亿元、应交税费 0.21 亿元、合同负债 0.18 亿元、递延收益 0.59 亿元、预计负债 0.05 亿元。</p>
+<p><strong>一半是供应商的钱</strong>：应付账款占负债总额近一半，<strong>这是"用供应商账期做融资"的典型结构</strong>——一旦停产，供应商立即停止供货并起诉，账期瞬间变成逾期。</p>
+<p><strong>已逾期 5,747.55 万元＝净资产 18.49%</strong>；连续 12 个月新增诉讼仲裁 4,987.73 万元＝净资产 16.04%。</p>
+<p><strong>两笔大的</strong>：若羌农商行 3,000 万元借款连带担保，本息合计 3,026.32 万元；南京秦淮巾帼小贷 945.09 万元。</p>
+<p><strong>读法</strong>：逾期金额单独看不大（0.57 亿元），但它等于净资产的 18.49%——<strong>对一家净资产只剩 1.52 亿元的公司，任何一笔 3,000 万元的判决都可能是压垮骆驼的最后一根稻草。</strong></p>
+
+</div></details>
+<h3 id="sec16">2.12 估值与潜在增长倍数</h3>
+<p><strong>结论：按资产法，公司价值 1.5—3.5 亿元；加上固态电池与钙钛矿的期权，上限 4.5 亿元；当前市值 29.90 亿元，是价值的 6.6—20 倍。潜在增长倍数 0.05—0.15，远小于 1。</strong></p>
+<table><thead><tr><th>估值方法</th><th>关键假设</th><th>价值（亿元）</th><th>对应每股（元）</th></tr></thead><tbody><tr><td>账面净资产法</td><td>归母净资产 1.52 亿元，PB 1.0</td><td>1.5</td><td>0.23</td></tr><tr><td>调整净资产法</td><td>固定资产／在建／长期应收按 30%—70% 折价</td><td>1.5—2.5</td><td>0.23—0.38</td></tr><tr><td>清算价值法</td><td>资产 9.4 亿元－负债 20.0 亿元</td><td><strong>-10.6（归零）</strong></td><td>0</td></tr><tr><td>期权法（固态电池）</td><td>10% 概率 × 10 亿元 × 贴现</td><td>0.5—1.0</td><td>0.08—0.15</td></tr><tr><td>期权法（钙钛矿）</td><td>5% 概率 × 4 亿元 × 贴现</td><td>0.1—0.2</td><td>0.02—0.03</td></tr><tr><td><strong>合计</strong></td><td>账面＋期权</td><td><strong>1.5—4.5</strong></td><td><strong>0.23—0.68</strong></td></tr></tbody></table>
+<p><strong>潜在增长倍数</strong>：1.5÷29.90＝0.05；4.5÷29.90＝0.15；中值 0.09。<strong>按纪律，倍数 &lt;1 判卖出。</strong></p>
+<p><strong>反向验证一：PS</strong>。29.90 亿元市值 ÷ 2026 前三季营收 3.25 亿元 ＝ 9.2 倍 PS；一家毛利率 -6.7%、已经停产的公司，给 9.2 倍 PS，等于把"复产＋转型"两件事都提前计入。</p>
+<p><strong>反向验证二：PB</strong>。29.90 亿元 ÷ 1.52 亿元净资产 ＝ 19.73 倍 PB；A 股光伏组件企业 PB 中位数约 1.5—2.5 倍，<strong>国晟是行业的 8—13 倍</strong>。</p>
+<p><strong>反向验证三：重置成本</strong>。2.5GW HJT 组件产线按 1.2 亿元/GW 重置，约 3 亿元；加上土地、厂房、配套，重置成本 4—5 亿元。<strong>市值 29.90 亿元，是重置成本的 6—7 倍。</strong></p>
+<p><strong>市场在为什么定价</strong>：29.90 亿元市值＝1.52 亿元净资产＋28.38 亿元"故事溢价"。故事溢价的内核，是固态电池 10GWh 的看涨期权。</p>
+<p>用期权思维拆：标的价值按 10 亿元算，行权价是 15—25 亿元资本开支，期限 3 年，波动率极高。<strong>这个期权的价值是 1—2 亿元，不是 28 亿元。</strong></p>
+<p><strong>想象空间为什么不进分子</strong>：固态电池 10GWh 需要 15—25 亿元资本开支，公司没有钱；钙钛矿 5MW 中试对应年产值 0.35 亿元；孚悦未并表。<strong>按"强"维 ≤1 分的想象空间不进分子，这是纪律。</strong></p>
+<details class="fold"><summary>三情景估值（含概率与稀释）</summary><div class="fold-body">
+
+<table><thead><tr><th>情景</th><th>2028 年假设</th><th>估值（亿元）</th><th>概率</th><th>期望值</th></tr></thead><tbody><tr><td>悲观：退市</td><td>净资产为负、退市整理</td><td>0—1</td><td>45%</td><td>0.2</td></tr><tr><td>中性：保壳＋微复产</td><td>收入 5 亿元、净利 -0.5 亿元、PB 3 倍</td><td>3—5</td><td>35%</td><td>1.4</td></tr><tr><td>乐观：固态电池一期投产</td><td>收入 10 亿元、净利 0.3 亿元、PE 30 倍</td><td>9—12</td><td>15%</td><td>1.6</td></tr><tr><td>极乐观：固态电池 10GWh</td><td>收入 30 亿元、净利 1.5 亿元、PE 25 倍</td><td>37</td><td>5%</td><td>1.9</td></tr><tr><td><strong>期望值</strong></td><td>—</td><td>—</td><td>100%</td><td><strong>5.1</strong></td></tr></tbody></table>
+<p><strong>期望值 5.1 亿元，对应每股 0.77 元，仍只有现价 4.53 元的 17%。</strong> 即使把极乐观情景的概率从 5% 提到 10%，期望值也只有 7 亿元左右，<strong>不到当前市值的三分之一</strong>。</p>
+
+</div></details>
+<details class="fold"><summary>估值敏感性：固态电池概率与贴现率</summary><div class="fold-body">
+
+<p><strong>概率敏感性</strong>（其他假设不变，期望值／亿元）：固态电池成功概率 5%→5.1；10%→6.0；15%→7.0；20%→8.0；25%→8.9；30%→9.9。</p>
+<p><strong>算一下"什么时候值 29.90 亿元"</strong>：要让期望值等于当前市值，固态电池成功概率需要到 <strong>70%</strong> 以上。<strong>这不是"乐观"，是"把尚未立项的项目当成必然成功"。</strong></p>
+<p><strong>贴现率敏感性</strong>：贴现率从 10% 升到 15%，期望值从 5.1 亿元降到 4.6 亿元；升到 20%，降到 4.2 亿元。<strong>贴现率翻倍，只让期望值跌 18%——说明价值的主体在近期资产，不在远期故事。</strong></p>
+<p><strong>清算价值敏感性</strong>：固定资产按 9.13 亿元账面、三折变现 2.74 亿元；在建工程 2.62 亿元、按零变现；无形资产 1.57 亿元、按三成 0.47 亿元。<strong>合计 9.0 亿元，仍低于 20.04 亿元负债，股东权益为零。</strong></p>
+<p><strong>读法</strong>：三个方向的敏感性都指向同一结论——<strong>除非固态电池几乎确定成功，否则 29.90 亿元无法用任何一组假设解释。</strong></p>
+
+</div></details>
+<hr>
+<h2 id="chap3">三、情绪分析</h2>
+<p><strong>结论：这是一只"符号换过四轮、每一轮都涨在故事上、跌在事实上"的票；当前符号是"固态电池＋太空光伏＋钙钛矿"，但 12-09 复牌一字跌停、封单 7368.66 万股，情绪已经反转。</strong></p>
+<p><strong>（1）主板映射</strong>：2026 年光伏板块的主线是"反内卷＋硅料涨价"，涨的是通威、大全、协鑫这类有硅料弹性的龙头；国晟是组件尾部产能，<strong>行业β向上时它排不到，行业出清时它先出局</strong>。ST 板块 2026 年的主线是"重整＋摘帽"，国晟既没有重整、也没有复产，<strong>两条主线都不沾</strong>。</p>
+<p><strong>（2）主题催化：新·大·强三维打分</strong>：</p>
+<p>① <strong>新</strong>——固态电池（10GWh）、钙钛矿（5MW 中试）、太空光伏（未证实），三个都是 2026 年市场愿意给溢价的新名词，<strong>3 分</strong>。</p>
+<p>② <strong>大</strong>——10GWh 固态电池对应 15—25 亿元资本开支、29.90 亿元市值，故事空间足够大，<strong>2 分</strong>。</p>
+<p>③ <strong>强</strong>——没有订单、没有产能、没有资金、没有技术披露，<strong>1 分</strong>。</p>
+<p><strong>合计 6/9，属"强题材"，但"已炒作度"已经拉满</strong>：2025-10 的 4.53 元到 2026-04 的 26.60 元，半年 +487%；再从 26.60 元跌到 4.53 元，-83%。<strong>同一符号已经走完一轮完整的"点火—加速—崩塌"，第二次讲同样的故事，边际效用递减。</strong></p>
+<p><strong>（3）历史类似行为（按时间倒序，只罗列不评判）</strong>：</p>
+<table><thead><tr><th>时期</th><th>炒作符号</th><th>结果</th></tr></thead><tbody><tr><td>2026-03—04</td><td>商业航天＋太空光伏＋钙钛矿</td><td>推至 26.60 元峰值，随后 -83%</td></tr><tr><td>2025-10—2026-02</td><td>固态电池＋储能＋锂电池</td><td>4.53→17.60 元，点火</td></tr><tr><td>2024—2025</td><td>转型 HJT＋控股股东拟变更</td><td>20.94 亿元收入峰值，毛利率 0.08%</td></tr><tr><td>2021—2022</td><td>海南国资＋免税预期</td><td>未兑现，控制权卖给国晟</td></tr><tr><td>2019—2020</td><td>碳中和＋环保＋PPP</td><td>园林收入见顶后崩塌</td></tr></tbody></table>
+<p>（依据：韭研公社异动整理表，603778 共 94 条；符号按时间归并，不逐条引用。）</p>
+<p><strong>读法</strong>：五轮符号，没有一轮兑现成利润。<strong>这不是"市场误解了公司"，是"公司需要下一个符号"</strong>——固态电池是第五轮，第十二次 ST 之后，市场还愿意给多少时间，看 12-09 的封单就知道。</p>
+<p><strong>情绪反转为什么不可逆</strong>：12-09 的跌停封单 7368.66 万股，等于 11.2% 的总股本在排队卖出；买方为零。<strong>这不是"情绪谨慎"，是"流动性消失"。</strong> 在封单消化之前，任何利好都无法转化为买盘。</p>
+<hr>
+<h2 id="chap4">四、技术分析</h2>
+<p><strong>结论：12-09 复牌一字跌停，收盘 4.53 元、成交 75.81 万股、封单 7368.66 万股（3.34 亿元，占流通盘 11.5%）；下跌没有完成，4.53 元不是底。</strong></p>
+<table><thead><tr><th>指标</th><th>数值</th><th>读法</th></tr></thead><tbody><tr><td>收盘价</td><td>4.53 元（2026-12-09）</td><td>跌停价，-9.94%</td></tr><tr><td>当日成交</td><td>75.81 万股／343 万元</td><td>换手 0.12%，无量跌停</td></tr><tr><td>跌停封单</td><td>7368.66 万股／3.34 亿元</td><td>占流通盘 11.5%，卖不出去</td></tr><tr><td>52 周高／低</td><td>26.60／4.53 元</td><td>自峰值 -83.0%</td></tr><tr><td>全历史月收盘分位</td><td>45.1%</td><td>仍在历史中位，不是"绝对底"</td></tr><tr><td>股东户数</td><td>110942 户（2026-09-30）</td><td>较 6 月末 +9.7%，下跌中分散</td></tr><tr><td>关键位</td><td>4.53／3.48／2.69 元</td><td>4.53 为跌停价，3.48 为 2025-09 平台，2.69 为历史低点</td></tr></tbody></table>
+<p><strong>为什么"跌了 83%"还不是底</strong>：① 4.53 元是跌停价，封单 7368.66 万股没有成交，<strong>价格还没有经过充分换手</strong>；② 全历史分位 45.1%，意思是历史上 45% 的月收盘比现在更低，<strong>估值分位并不极端</strong>；③ 股东户数在下跌中增加 9.7%，是散户接盘、筹码分散，<strong>不是主力吸筹</strong>。</p>
+<p><strong>跌停封单的含义</strong>：封单 3.34 亿元，是当日成交额 343 万元的 97 倍。<strong>按当日成交速度，卖单要 97 个交易日才能出完</strong>——价格发现功能已经失灵，下一个交易日大概率仍是跌停，直到封单被消化。</p>
+<p><strong>筹码与成本锚</strong>：国晟能源 2023-09 受让价 7.78 元、2022-11 受让价 4.12 元；司法拍卖 2600 万股的成交价未披露；现价 4.53 元，<strong>低于 7.78 元 42%、高于 4.12 元 10%</strong>。<strong>大股东的成本锚在 4.12—7.78 元之间，现价正好在中间——这不是"安全边际"，是"套牢盘密集区"。</strong></p>
+<p><strong>关键位</strong>：跌破 4.53 元（跌停价）看 3.48 元（2025-09 平台）；跌破 3.48 元看 2.69 元（历史低点）。<strong>在封单没有消化之前，任何"抄底"都是接飞刀。</strong></p>
+<p><strong>没有算的指标</strong>：MACD／KDJ／RSI 未计算——公司停牌与一字跌停导致日线数据不连续，硬算会失真；本报告只用月收盘与成交／封单数据做位置判断。<strong>不硬算，比算错好。</strong></p>
+<details class="fold"><summary>前复权月收盘序列（2025-09 至 2026-12，16 个点）</summary><div class="fold-body">
+
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="前复权月收盘：2026-04 见 26.60 元后连续 8 个月下跌"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">前复权月收盘：2026-04 见 26.60 元后连续 8 个月下跌</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">7.45</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">14.9</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">22.34</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">29.79</text><polyline points="70.0,228.3 107.1,220.5 145.4,168.4 182.6,124.0 220.9,158.8 259.2,143.4 293.9,69.4 332.2,57.6 369.3,130.5 407.7,163.2 444.8,187.2 483.1,181.6 521.4,194.8 558.6,204.0 596.9,211.7 634.0,220.5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="228.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="218.3" font-size="10.5" fill="#334155" text-anchor="middle">3.48</text><circle cx="107.1" cy="220.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="145.4" cy="168.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="182.6" cy="124.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="220.9" cy="158.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="259.2" cy="143.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="293.9" cy="69.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="332.2" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="332.2" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">26.6</text><circle cx="369.3" cy="130.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="407.7" cy="163.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="444.8" cy="187.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="483.1" cy="181.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="521.4" cy="194.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="558.6" cy="204.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="596.9" cy="211.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="220.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="210.5" font-size="10.5" fill="#334155" text-anchor="middle">4.53</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">25/09</text><text x="145.4" y="272" font-size="11" fill="#334155" text-anchor="middle">25/11</text><text x="220.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/01</text><text x="293.9" y="272" font-size="11" fill="#334155" text-anchor="middle">26/03</text><text x="407.7" y="272" font-size="11" fill="#334155" text-anchor="middle">26/06</text><text x="483.1" y="272" font-size="11" fill="#334155" text-anchor="middle">26/08</text><text x="558.6" y="272" font-size="11" fill="#334155" text-anchor="middle">26/10</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">腾讯行情前复权月线</figcaption></figure></p>
+<p><strong>读数</strong>：上涨用了 6 个月（2025-10 至 2026-04），下跌也用了 8 个月（2026-04 至 2026-12），<strong>下跌时间已经超过上涨时间，但跌幅只完成了 83%——典型的"阴跌＋跌停"结构，不是"急跌见底"结构。</strong></p>
+
+</div></details>
+<hr>
+<h2 id="chap5">五、投资结论</h2>
+<p><strong>第一，结论表</strong>：</p>
+<table><thead><tr><th>要素</th><th>内容</th></tr></thead><tbody><tr><td><strong>判断</strong></td><td><strong>卖出</strong>（不建仓；持有者减仓）</td></tr><tr><td>主要理由</td><td>① 三家光伏子公司自 2026-09-08 因"无订单"停产，9.8.1 条 ST 已生效，复产无时间表（<a href="http://static.cninfo.com.cn/finalpage/2026-12-08/1225712843.PDF" target="_blank" rel="noopener">ST 公告</a>）；② 2026Q3 归母净资产仅 1.52 亿元、负债率 86.43%、货币资金 0.21 亿元、有息负债 5.12 亿元（<a href="http://static.cninfo.com.cn/finalpage/2026-10-30/1225642854.PDF" target="_blank" rel="noopener">三季报</a>）；③ 2025 年归母 -5.73 亿元、扣非 -5.71 亿元，扣非连续五年为负，累计亏损 9.27 亿元≈两轮股权融资 8.37 亿元（<a href="http://static.cninfo.com.cn/finalpage/2026-04-25/1225195250.PDF" target="_blank" rel="noopener">2025 年报</a>）；④ 大股东国晟能源 95.74% 股份被冻结、2600 万股被拍卖、欠付 1.48 亿元仲裁，无输血能力（<a href="http://static.cninfo.com.cn/finalpage/2026-12-01/1225698111.PDF" target="_blank" rel="noopener">权益变动</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-06-23/1225381187.PDF" target="_blank" rel="noopener">仲裁</a>）；⑤ 固态电池与孚悦两张牌均未兑现，10GWh 需 15—25 亿元资本开支，公司无力承担</td></tr><tr><td>失效条件</td><td>① 三子公司复产并拿到 ≥5 亿元可执行订单；② 2026 年报标准无保留＋净资产 &gt;1 亿元；③ 固态电池一期投产并拿到 ≥10 亿元股权／产业基金；④ 国资或产业资本接盘并注入盈利资产。<strong>四条中出现两条，本结论作废、重做</strong></td></tr><tr><td>参考买入区间</td><td><strong>不适用</strong>（本结论为不建仓／减仓；按你的口径，不给买入价）</td></tr><tr><td>目标区间</td><td><strong>不设目标价</strong>；估值锚 1.5—4.5 亿元（对应每股 0.23—0.68 元），仅为价值判断，不构成价格指引</td></tr><tr><td>可买卖时间窗口</td><td>结论有效至 <strong>2027-04-30</strong>（2026 年报）；2027-01 业绩预告是第一个复核点；复牌跌停打开不是入场信号</td></tr><tr><td>仓位建议</td><td><strong>0%</strong>；已持有者按 C 类事件博弈上限 3% 以内减仓，不加仓、不摊薄</td></tr><tr><td>最大风险</td><td>复产＋固态电池同时落地，市场再炒一轮"困境反转"（概率 &lt;10%，但一旦发生，空头会被逼仓）</td></tr></tbody></table>
+<p><strong>第二，反方观点与评判</strong>：</p>
+<p><strong>反方一："跌了 83%，利空出尽，该反弹了。"</strong> 评判：跌的是估值，不是基本面——2026Q3 营收 -27.74%、Q3 单季营收为负、停产未复产，基本面还在恶化；12-09 封单 7368.66 万股没有成交，<strong>下跌没有完成</strong>。不采信。</p>
+<p><strong>反方二："固态电池是第二曲线，10GWh 打开空间。"</strong> 评判：10GWh 需 15—25 亿元资本开支，公司货币资金 0.21 亿元、净资产 1.52 亿元；标的净资产 -283.38 万元、无经营；2.3 亿元增资是否实缴都未披露。<strong>这是"故事"，不是"产能"。</strong> 不采信。</p>
+<p><strong>反方三："净资产还有 1.52 亿元，不会退市。"</strong> 评判：固定资产 9.12 亿元，减值 17% 就抹平净资产；2027 年若继续停产，归母 -1.5 亿元，2027 年末净资产转负，2028 年报即 \*ST。<strong>1.52 亿元只够亏一年。</strong> 不采信。</p>
+<p><strong>反方四："中广核 10.43 亿元框架集采，订单会来的。"</strong> 评判：框架协议 2025 年就签了，2026 年 9 月仍因"无订单"停产——<strong>框架≠订单，中标≠排产</strong>。不采信。</p>
+<p><strong>一句话结论</strong>：<strong>这是一张"两轮融资亏光、一条产线停摆、一个大股东冻结"的壳，29.90 亿元市值买的是两张还没兑现的期权，按纪律卖出。</strong></p>
+<p><strong>为什么不能"等跌透了再买"</strong>：本结论不是"现在贵、以后便宜"，是"按资产法只值 1.5—4.5 亿元"。<strong>即使股价再跌 50%，市值仍有 15 亿元，是价值上限的 3.3 倍</strong>——这不是价格问题，是价值问题。</p>
+<p><strong>免责声明</strong>：本报告基于公开公告与公开数据，供研究参考，不构成投资建议；据此操作，风险自担。</p>
+<hr>
+<h2 id="chap6">附录</h2>
+<h3 id="sec17">附录 A · 待核实／需补充清单</h3>
+<p><strong>结论：六项待核实里，第 1、2 项决定 2026 年报会不会直接 \*ST，其余四项只影响叙事、不影响结论。</strong></p>
+<table><thead><tr><th>序号</th><th>事项</th><th>现状</th><th>影响</th><th>复核时点</th></tr></thead><tbody><tr><td>1</td><td>2026 年"扣除后营业收入"</td><td>三季报不披露；按历史扣除率外推 3.16—3.25 亿元</td><td>若 &lt;3 亿元，2026 年报直接 \*ST</td><td>2027-04 年报</td></tr><tr><td>2</td><td>2026 年报审计意见</td><td>中审众环连续 7 年；停产＋持续经营＋诉讼</td><td>非标即 \*ST</td><td>2027-04</td></tr><tr><td>3</td><td>国晟能源 2600 万股拍卖成交价</td><td>拍卖公告与权益变动书均未披露</td><td>影响大股东成本锚与后续拍卖</td><td>下一次拍卖公告</td></tr><tr><td>4</td><td>铁岭环球 2.3 亿元增资是否实缴</td><td>公告未披露</td><td>影响固态电池可信度</td><td>2026 年报／进展公告</td></tr><tr><td>5</td><td>孚悦科技 100% 收购是否终止</td><td>2026-01-15 支付条件未满足，至 Q3 未并表</td><td>影响"第二曲线"叙事</td><td>2026 年报</td></tr><tr><td>6</td><td>国晟能源自身债务与冻结明细</td><td>仅披露 95.74% 股份被冻结、3.203 亿股累计冻结</td><td>影响"保壳有无外力"</td><td>后续公告</td></tr></tbody></table>
+<h3 id="sec18">附录 B · 关键信源链接</h3>
+<p><strong>结论：正文所有数字均可回下列原文逐条核对；年报十份全在，缺的是 2022 年那次收购的分标的作价。</strong></p>
+<details class="fold"><summary>附录 B 全表（20 条 PDF 直链，点开即原文）</summary><div class="fold-body">
+
+<table><thead><tr><th>资料</th><th>链接</th></tr></thead><tbody><tr><td>2015 年招股说明书</td><td>http://static.cninfo.com.cn/finalpage/2015-12-22/1201851187.PDF</td></tr><tr><td>2020 年非公开发行发行情况报告书</td><td>http://static.cninfo.com.cn/finalpage/2020-12-23/1208965117.PDF</td></tr><tr><td>2022-11-10 控制权变更提示性公告</td><td>http://static.cninfo.com.cn/finalpage/2022-11-10/1215060613.PDF</td></tr><tr><td>2022-11-10 支付现金购买资产公告</td><td>http://static.cninfo.com.cn/finalpage/2022-11-10/1215060587.PDF</td></tr><tr><td>2025-09-20 北京证监局行政监管措施</td><td>http://static.cninfo.com.cn/finalpage/2025-09-20/1224671780.PDF</td></tr><tr><td>2025-10-15 对外投资暨关联交易（固态电池）</td><td>http://static.cninfo.com.cn/finalpage/2025-10-15/1224712689.PDF</td></tr><tr><td>2025-11-26 收购孚悦科技 100% 股权</td><td>http://static.cninfo.com.cn/finalpage/2025-11-26/1224826074.PDF</td></tr><tr><td>2026-01-15 孚悦支付条件未满足</td><td>http://static.cninfo.com.cn/finalpage/2026-01-15/1224934327.PDF</td></tr><tr><td>2026-04-25 2025 年年度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-04-25/1225195250.PDF</td></tr><tr><td>2026-06-23 控股股东收到仲裁通知</td><td>http://static.cninfo.com.cn/finalpage/2026-06-23/1225381187.PDF</td></tr><tr><td>2026-07-18 2025 年报问询函回复</td><td>http://static.cninfo.com.cn/finalpage/2026-07-18/1225430226.PDF</td></tr><tr><td>2026-08-28 2026 年半年度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-08-28/1225523424.PDF</td></tr><tr><td>2026-10-30 2026 年三季度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-10-30/1225642854.PDF</td></tr><tr><td>2026-11-04 重要子公司临时停产</td><td>http://static.cninfo.com.cn/finalpage/2026-11-04/1225656513.PDF</td></tr><tr><td>2026-11-24 累计诉讼、仲裁</td><td>http://static.cninfo.com.cn/finalpage/2026-11-24/1225683870.PDF</td></tr><tr><td>2026-11-28 新增债务逾期</td><td>http://static.cninfo.com.cn/finalpage/2026-11-28/1225694133.PDF</td></tr><tr><td>2026-12-01 简式权益变动报告书</td><td>http://static.cninfo.com.cn/finalpage/2026-12-01/1225698111.PDF</td></tr><tr><td>2026-12-08 实施其他风险警示暨停牌</td><td>http://static.cninfo.com.cn/finalpage/2026-12-08/1225712843.PDF</td></tr><tr><td>2015—2024 年年度报告</td><td>见附录 D 逐份链接</td></tr></tbody></table>
+
+</div></details>
+<h3 id="sec19">附录 C · 反方观点与逻辑漏洞</h3>
+<p>已并入 §5"第二，反方观点与评判"，此处不重复。</p>
+<h3 id="sec20">附录 D · 资料覆盖台账（12 类，三态不合并）</h3>
+<details class="fold"><summary>资料覆盖台账（12 类）</summary><div class="fold-body">
+
+<table><thead><tr><th>资料类别</th><th>应有资料</th><th>已获取</th><th>已完整阅读</th><th>已分析</th><th>缺失原因</th></tr></thead><tbody><tr><td>历年年报</td><td>2015—2025 共 11 份</td><td>11 份</td><td>11 份（2269 页）</td><td>是（年度数据库 11 行＋分行业）</td><td>—</td></tr><tr><td>半年报</td><td>2026 年半年报</td><td>1 份（185 页）</td><td>是</td><td>是（H1 分部／现金流）</td><td>—</td></tr><tr><td>三季报</td><td>2026 年三季报</td><td>1 份（11 页）</td><td>是</td><td>是（Q3 单季倒算）</td><td>—</td></tr><tr><td>招股书</td><td>2015 年招股说明书</td><td>1 份（434 页）</td><td>是</td><td>是（募投、发行价、募资净额）</td><td>—</td></tr><tr><td>再融资文件</td><td>2020 年非公开发行</td><td>1 份（27 页）</td><td>是</td><td>是（总额／净额／用途）</td><td>2022、2024 两次定增未落地，无发行结果</td></tr><tr><td>债券文件</td><td>公司债／中票／短融</td><td>0</td><td>—</td><td>—</td><td>公司无存续债券，历年年报"债券相关情况"不适用</td></tr><tr><td>募资专项报告</td><td>2015—2021 各年度专项报告</td><td>0</td><td>—</td><td>—</td><td>未单独下载；以年报"募集资金"节与董事会决议替代</td></tr><tr><td>行业资料</td><td>2026 年光伏价格、装机、开工率</td><td>4 份公开资料</td><td>是</td><td>是（2.6 供需与价格）</td><td>行业月度数据未逐月拉取</td></tr><tr><td>竞争企业资料</td><td>东方日升、通威、隆基、晶科、天合</td><td>3 份公开资料</td><td>是</td><td>是（2.7 对比）</td><td>竞品年报未逐份下载，用公开报道与中报</td></tr><tr><td>股东资料</td><td>控制权变更、权益变动、拍卖、仲裁</td><td>5 份</td><td>是</td><td>是（2.8 股东演变）</td><td>国晟能源上层股权未穿透</td></tr><tr><td>重整资料</td><td>法院文书、投资协议</td><td>0</td><td>—</td><td>—</td><td>未进入重整程序，不适用</td></tr><tr><td>其他</td><td>问询函回复、监管措施、停产、诉讼、债务逾期</td><td>8 份</td><td>是</td><td>是（2.11 保壳、段一·3）</td><td>—</td></tr></tbody></table>
+<p>（"已获取"指能指到 URL 或本地路径；"已完整阅读"指逐节读过并在数据库有对应行；"已分析"指结论已进入正文。）</p>
+
+</div></details>
+<h3 id="sec21">版本记录</h3>
+<details class="fold"><summary>版本记录</summary><div class="fold-body">
+
+<table><thead><tr><th>版本</th><th>修订日</th><th>主要改动</th></tr></thead><tbody><tr><td>第 1 次修改</td><td>2026-12-10</td><td>首版。深度档：2015—2025 共 11 份年报全读、招股书与 2020 年非公开发行文件全读、2026 一季报／半年报／三季报全读；建立年度数据库、募资四口径、六层穿透、经营质量五问、股东演变、保壳路径与估值；结论卖出，潜在增长倍数 0.05—0.15</td></tr></tbody></table>
+
+</div></details>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
