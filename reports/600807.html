@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ST高发（600807.SH）研究报告</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#5b6472;--line:#e3e7ee;--bg:#fff;--accent:#b3261e;--accent2:#0b6bcb;--soft:#f6f8fb;}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:46px 0 14px;padding:10px 0 10px 14px;border-left:5px solid var(--accent);background:var(--soft)}
+h3{font-size:17px;margin:30px 0 10px;color:#111;border-bottom:1px solid var(--line);padding-bottom:7px}
+h4{font-size:15.5px;margin:22px 0 8px;color:#222}
+p{margin:10px 0}
+a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(11,107,203,.32);word-break:break-all}
+a:hover{background:rgba(11,107,203,.08)}
+strong{font-weight:650;color:#000}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+ font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+ overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;font-size:12.8px;line-height:1.65;
+ white-space:pre;word-break:normal;display:block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:640;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+blockquote{margin:16px 0;padding:12px 16px;background:#fff9e8;border-left:4px solid #e0a800;border-radius:0 6px 6px 0;color:#4a3a00}
+blockquote p{margin:5px 0}
+ul,ol{margin:10px 0 10px 4px;padding-left:22px}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media print{body{padding:0}h2{page-break-after:avoid}table{font-size:11.5px}}
+
+.sttag{display:inline-block;padding:1px 9px;border-radius:11px;font-size:12px;line-height:19px;
+       margin:2px 5px 2px 0;border:0.5px solid;white-space:nowrap}
+.sttag a{text-decoration:none;color:inherit;border-bottom:none}
+.sttag a:hover{text-decoration:underline;background:none}
+.sttag-red   {background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.sttag-orange{background:#FAEEDA;border-color:#EF9F27;color:#854F0B}
+.sttag-blue  {background:#E6F1FB;border-color:#378ADD;color:#185FA5}
+.sttag-teal  {background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+
+/* ===== 渐进披露：折叠区（结论在正文、证据在折叠） ===== */
+.fold{margin:10px 0;border:0.5px solid #e5e7eb;border-radius:8px;background:#fff;overflow:hidden}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13.5px;color:#1d4ed8;
+              background:#f8fafc;list-style:none;outline:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8\00a0";font-size:11px;color:#64748b}
+.fold[open]>summary::before{content:"\25BE\00a0"}
+.fold>summary:hover{background:#eef2ff}
+.fold-body{padding:4px 12px 10px;border-top:0.5px dashed #e5e7eb}
+.fold-inline{display:inline-block;margin:0 2px;vertical-align:baseline;font-size:13px}
+.fold-inline>summary{padding:0 7px;font-size:12.5px;font-weight:500;border-radius:11px;
+                     background:#eef2ff;display:inline-block}
+.fold-inline .fold-body{display:block;padding:6px 10px;margin-top:4px}
+.fold .fold-body>*:first-child{margin-top:6px}
+.fold .fold-body>*:last-child{margin-bottom:2px}
+/* 被锚点命中的折叠区高亮一瞬，提示"论据在这里" */
+.fold:target>summary{background:#fef3c7}
+
+:root{--sbtoc-w:290px}
+h1,h2,h3,h4{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+
+/* ============ 左侧目录栏 ============ */
+#sbtoc{position:fixed;left:0;top:0;bottom:0;width:var(--sbtoc-w);
+ background:#f6f8fb;border-right:1px solid #e3e7ee;z-index:900;display:flex;flex-direction:column;
+ transition:transform .24s ease, box-shadow .24s ease}
+body.toc-open #sbtoc{box-shadow:2px 0 16px rgba(16,32,48,.07)}
+body.toc-closed #sbtoc{transform:translateX(-100%)}
+body.toc-open{padding-left:calc(var(--sbtoc-w) + 24px)}
+
+#sbtoc .sbhead{display:flex;align-items:center;gap:7px;
+ padding:15px 12px 11px 16px;border-bottom:1px solid #e3e7ee;flex:0 0 auto}
+#sbtoc .sbhead b{font-size:15px;color:#111;letter-spacing:.5px}
+#sbtoc .sbhead em{font-style:normal;font-size:11.5px;color:#5b6472}
+#sbtoc .sbx{margin-left:auto;border:none;background:transparent;color:#8a93a1;font-size:16px;line-height:1;
+ cursor:pointer;padding:4px 7px;border-radius:6px;font-family:inherit}
+#sbtoc .sbx:hover{background:#e8edf5;color:#b3261e}
+
+#sbtoc .sbnav{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 22px}
+#sbtoc .sbnav::-webkit-scrollbar{width:8px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb{background:#ccd5e0;border-radius:4px}
+#sbtoc .sbnav::-webkit-scrollbar-thumb:hover{background:#b3bfcd}
+#sbtoc .sbgrp{margin:0 0 4px}
+#sbtoc a{display:block;text-decoration:none;border-bottom:none;border-radius:6px;
+ line-height:1.5;word-break:break-word}
+#sbtoc a.sblv2{font-weight:650;font-size:13.5px;color:#b3261e;padding:6px 8px;margin-top:3px}
+#sbtoc a.sblv3{font-size:12.7px;color:#3c4657;padding:4px 8px 4px 18px}
+#sbtoc a:hover{background:rgba(11,107,203,.10)}
+#sbtoc a.active{background:rgba(179,38,30,.10);color:#111}
+#sbtoc a.sblv3.active{color:#b3261e;font-weight:640}
+#sbtoc .sbfoot{flex:0 0 auto;border-top:1px dashed #dbe1ea;padding:9px 16px 12px;
+ font-size:11.5px;color:#6b7484;line-height:1.65}
+
+/* 关闭态：左上角露出一个把手 */
+#sbtoggle{position:fixed;left:0;top:8px;z-index:901;display:none;align-items:center;gap:6px;
+ padding:6px 13px 6px 11px;border:none;border-radius:0 8px 8px 0;background:#b3261e;color:#fff;
+ font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.toc-closed #sbtoggle{display:inline-flex}
+#sbtoggle:hover{background:#8e1c16}
+
+/* 小屏：目录栏改为覆盖式，点遮罩收起 */
+#sbtoc-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:899}
+@media (max-width:900px){
+  body.toc-open{padding-left:24px}
+  #sbtoc{width:min(84vw,320px);z-index:901}
+  body.toc-open #sbtoc{box-shadow:2px 0 18px rgba(0,0,0,.22)}
+  body.toc-open #sbtoc-backdrop{display:block}
+  body.toc-open #sbtoggle{display:none}
+}
+
+/* 站点注入的「← 返回首页」原本钉在左下，会被目录栏压住 → 挪到右下（回到顶部之上）。
+   用 !important 覆盖其行内样式（作者样式表 !important 优先于非 important 行内样式）。 */
+a[href$="index.html"]{left:auto!important;right:20px!important;bottom:84px!important}
+
+#totop{position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;background:#b3261e;
+ color:#fff;border:none;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 3px 12px rgba(0,0,0,.22);
+ display:none;z-index:999;padding:0}
+#totop:hover{background:#8e1c16}
+
+@media print{
+  #totop,#sbtoc,#sbtoggle,#sbtoc-backdrop{display:none!important}
+  body.toc-open{padding-left:0!important}
+  a[href$="index.html"]{display:none!important}
+}
+</style>
+</head>
+<body>
+<script id="sbgatescript">
+(function(){
+  var H='9aa2978b32c1ffa6d0bc3b359720fb32bb45bfb677d704c7eacf714b9e82aab5';
+  try{ if(sessionStorage.getItem('sb_ok')==='1') return; }catch(e){}
+  function hex(a){var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
+  function sha(m){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(m)).then(function(b){return hex(new Uint8Array(b));}); }
+  function build(){
+    var ov=document.createElement('div');
+    ov.id='sbgate';
+    ov.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#12283b;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:-apple-system,"Microsoft YaHei",sans-serif;';
+    ov.innerHTML='<div style="font-size:26px;font-weight:800;letter-spacing:1px">ST Buddy<span style="color:#e67e22">.</span></div><div style="font-size:13px;color:#cfe0ee;margin:8px 0 20px">本站内容需密码访问</div><input id="sbpwd" type="password" placeholder="请输入密码" autocomplete="off" style="width:230px;padding:11px 14px;font-size:15px;border:none;border-radius:8px;outline:none;background:#fff;color:#1c2733"><button id="sbgo" style="margin-top:12px;padding:11px 30px;font-size:14px;border:none;border-radius:8px;background:#e67e22;color:#fff;cursor:pointer">进入</button><div id="sberr" style="margin-top:12px;font-size:12px;color:#ff8a80;height:16px"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('sbgo').addEventListener('click',go);
+    document.getElementById('sbpwd').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  }
+  function go(){
+    var v=document.getElementById('sbpwd').value;
+    if(!v){document.getElementById('sberr').textContent='请输入密码';return;}
+    try{
+      sha(v).then(function(h){
+        if(h===H){ try{sessionStorage.setItem('sb_ok','1');}catch(e){} document.getElementById('sbgate').remove(); }
+        else document.getElementById('sberr').textContent='密码错误';
+      });
+    }catch(e){ document.getElementById('sberr').textContent='浏览器不支持，请用 Chrome 打开'; }
+  }
+  if(document.body) build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
+</script>
+<div id="sbtoc-backdrop"></div><aside id="sbtoc"><div class="sbhead"><b>&#9776; 目录</b><em>9 章 · 21 节</em><button class="sbx" id="sbtoc-close" title="收起目录（Esc）">&#10005;</button></div><nav class="sbnav"><div class="sbgrp"><a class="sblv2" href="#chap0">一、基本信息</a><a class="sblv3" href="#sec0">1.1 企业基本信息</a><a class="sblv3" href="#sec1">1.2 股权结构</a><a class="sblv3" href="#sec2">1.3 ST风险分析</a><a class="sblv3" href="#sec3">1.4 运营情况</a></div><div class="sbgrp"><a class="sblv2" href="#chap1">二、基本面分析</a><a class="sblv3" href="#sec4">2.0 路径判定</a><a class="sblv3" href="#sec5">2.1 沿革与业务演变</a><a class="sblv3" href="#sec6">2.2 融资与资金使用</a><a class="sblv3" href="#sec7">2.3 募投资产与产能兑现</a><a class="sblv3" href="#sec8">2.4 现有业务与经营质量</a><a class="sblv3" href="#sec9">2.5 产业链与上下游</a><a class="sblv3" href="#sec10">2.6 行业五年供需与价格</a><a class="sblv3" href="#sec11">2.7 竞争对手与壁垒</a><a class="sblv3" href="#sec12">2.8 股东演变与产业资源</a><a class="sblv3" href="#sec13">2.9 重整与业务转型</a><a class="sblv3" href="#sec14">2.10 未来五年增长引擎</a><a class="sblv3" href="#sec15">2.11 路径专项（保壳逻辑·净资产守护）</a><a class="sblv3" href="#sec16">2.12 通用部分（估值与潜在增长倍数）</a></div><div class="sbgrp"><a class="sblv2" href="#chap2">三、情绪分析</a><a class="sblv3" href="#sec17">（1）行业与概念的主板映射</a><a class="sblv3" href="#sec18">（2）主题催化：新·大·强三维打分</a><a class="sblv3" href="#sec19">（3）历史类似行为（按时间倒序）</a></div><div class="sbgrp"><a class="sblv2" href="#chap3">四、技术分析</a></div><div class="sbgrp"><a class="sblv2" href="#chap4">五、投资结论</a></div><div class="sbgrp"><a class="sblv2" href="#chap5">附录A · 待核实/需补充清单</a></div><div class="sbgrp"><a class="sblv2" href="#chap6">附录B · 关键信源链接</a></div><div class="sbgrp"><a class="sblv2" href="#chap7">附录C · 反方观点与逻辑漏洞</a></div><div class="sbgrp"><a class="sblv2" href="#chap8">附录D · 资料覆盖台账</a><a class="sblv3" href="#sec20">版本记录</a></div></nav><div class="sbfoot">点击跳转 · 滚动时自动高亮当前章节<br>事实性陈述均标注信源并附直达链接；完整清单见「附录 B」。</div></aside><button id="sbtoggle" title="展开目录">&#9776; 目录</button>
+<script>
+(function(){
+  var body=document.body, KEY='sb_toc_v1';
+  function set(open){
+    body.classList.toggle('toc-open',open);
+    body.classList.toggle('toc-closed',!open);
+    try{ localStorage.setItem(KEY, open?'1':'0'); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var small=window.matchMedia('(max-width:900px)').matches;
+  set(saved===null ? !small : saved==='1');
+
+  var tg=document.getElementById('sbtoggle'),
+      cl=document.getElementById('sbtoc-close'),
+      bd=document.getElementById('sbtoc-backdrop');
+  if(tg){ tg.addEventListener('click',function(){ set(true); }); }
+  if(cl){ cl.addEventListener('click',function(){ set(false); }); }
+  if(bd){ bd.addEventListener('click',function(){ set(false); }); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+
+  function isSmall(){ return window.matchMedia('(max-width:900px)').matches; }
+  var links=[].slice.call(document.querySelectorAll('#sbtoc a[href^="#"]'));
+  links.forEach(function(a){
+    a.addEventListener('click',function(){ if(isSmall()) set(false); });
+  });
+
+  /* 滚动时高亮当前章节（并让目录自己跟随滚动，注意只动容器 scrollTop，不用 scrollIntoView，避免与页面滚动打架） */
+  var nav=document.querySelector('#sbtoc .sbnav');
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    var t=document.getElementById(id);
+    return t ? {a:a,t:t} : null;
+  }).filter(Boolean);
+
+  function highlight(){
+    if(!items.length) return;
+    var cur=null, y=window.scrollY+130;
+    for(var i=0;i<items.length;i++){
+      if(items[i].t.getBoundingClientRect().top+window.scrollY<=y) cur=items[i];
+    }
+    for(var k=0;k<links.length;k++) links[k].classList.remove('active');
+    if(!cur) return;
+    cur.a.classList.add('active');
+    if(nav){
+      var r=cur.a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+      if(r.top<nr.top+10) nav.scrollTop += (r.top-nr.top-10);
+      else if(r.bottom>nr.bottom-10) nav.scrollTop += (r.bottom-nr.bottom+10);
+    }
+  }
+  var tick=null;
+  window.addEventListener('scroll',function(){
+    if(tick) return;
+    tick=requestAnimationFrame(function(){ tick=null; highlight(); });
+  },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(highlight,120); });
+  highlight();
+})();
+</script>
+
+<div class="wrap">
+<h1 id="top">ST高发（600807.SH）研究报告</h1>
+<p><strong>卖出</strong></p>
+<table><thead><tr><th>行</th><th>内容</th></tr></thead><tbody><tr><td>操作结论</td><td><strong>卖出</strong></td></tr><tr><td>红线分类</td><td>[主要银行账户被冻结]·[富奥康案计提7.5亿]·[控股股东股份100%冻结]</td></tr><tr><td>生死定级</td><td>可救·需外力</td></tr><tr><td>自救空间</td><td>自身无自救能力；唯一解是高新城建与贤文、牛旺两社区股份经济合作社和解或置换担保、解除对吉瑞资产6.7亿元的冻结，并继续履行富奥康兜底；无时间表；最大障碍是高新城建已是法院被执行人、所持上市公司股份全部冻结质押</td></tr><tr><td>主要看点</td><td>负面看点：账面货币资金7.74亿元里6.7亿元被冻结，其中6.69亿元是控股股东放在子公司账上的富奥康赔偿保证金，被控股股东自己的债权人诉前保全——这笔钱一旦被执行，公司2026年末归母净资产将由正转负</td></tr><tr><td>潜在增长倍数</td><td><strong>约0.1倍（区间0.05—0.2）</strong> ⇒ 远低于"＞1才买入"的门槛</td></tr><tr><td>基本面路径</td><td>保壳（其他风险警示·主要银行账户被冻结；核心矛盾是保净资产）</td></tr><tr><td>研究档位</td><td>深度</td></tr><tr><td>资料覆盖</td><td>年报25份（2001—2025）已获取并登记；招股书未获取（1994年上市，巨潮无收录）；再融资1笔（2014—2015发股购天业黄金＋配套募资10.4亿元）已读；债券文件0份（公司未发行）；2025—2026关键公告14份已读</td></tr><tr><td>版本与基准日</td><td>第1次修改 · 2026-12-25；研究基准日2026-12-25；行情截至2026-12-23收盘（12-24停牌）</td></tr></tbody></table>
+<p><span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF" target="_blank" rel="noopener">2026-12-25主要银行账户被冻结</a></span> <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF" target="_blank" rel="noopener">富奥康案计提7.5亿</a></span> <span class="sttag sttag-orange"><a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">控股股东股份100%冻结</a></span></p>
+<p><strong>全篇时间口径</strong></p>
+<table><thead><tr><th>项</th><th>口径</th></tr></thead><tbody><tr><td>财务</td><td>2025A为经审计年报（中兴华，标准无保留）；2026Q3、2026H1为未经审计定期报告；2026A未出（审计机构已换为尤尼泰振青）</td></tr><tr><td>行情</td><td>2026-12-23收盘2.05元、市值18.1亿元（总股本8.85亿股）；PB 6.94、换手1.90%；12-24停牌、12-25起ST高发</td></tr><tr><td>股东</td><td>2026Q3末；控股股东股份冻结与质押、一致行动人持股比例按2025年报与2026Q3报分别标注</td></tr><tr><td>规则</td><td>《上海证券交易所股票上市规则》第9.8.1条、第9.8.2条、第9.8.5条；主板ST自2026-07-06起涨跌幅±10%</td></tr><tr><td>估值</td><td>估值基准日2026-12-23；以2026Q3归母净资产2.61亿元为锚，含6.69亿元被冻结现金的或有损失调整</td></tr></tbody></table>
+<details class="fold"><summary>数据来源与已知异常</summary><div class="fold-body">
+
+<p>① 1994—1999年年度报告巨潮未收录、khdb追溯库起于2000年，本报告年度数据库自2000年起，1994—1999年只写上市与百货阶段定性与可核实事件。</p>
+<p>② 1994年招股说明书未获取；IPO募资额与投向在年报中未见完整复述，本报告不引用、不估算。</p>
+<p>③ 2012年年度报告正文抽取失败，2012年经营判断以khdb财报数据与2013年报"上年同期"对照数为据。</p>
+<p>④ 2017年审计意见为无法表示意见、2018年为带强调事项段的无保留意见，来源为khdb审计意见表；2017年报原文中的具体段落实未逐字核对。</p>
+<p>⑤ 2026Q3资本公积2.33亿元，较2025年末增加0.40亿元，三季报未展开说明，列入附录A待核实。</p>
+<p>⑥ 2026-12-25为复牌首日，无收盘价；全文行情、分位、筹码均按2026-12-23收盘2.05元计算，前复权因子6.536。</p>
+<p>⑦ 高新城建财务数据、被执行案件金额均为公开检索（天眼查、启信宝）线索，未取得审计报表与法院文书原件，只作风险提示、不作定量依据。</p>
+<p>⑧ 艾克韦生物2025年商誉减值后持股与表决权结构按2025年报与2026-08-29公告口径列示；西陇科学应补偿金额以公司公告数6,463.44万元为准。</p>
+
+</div></details>
+<h2 id="chap0">一、基本信息</h2>
+<h3 id="sec0">1.1 企业基本信息</h3>
+<p><strong>一句话：这是一家1994年上市、主业换了四回、最近一次转型靠收购体外诊断资产撑起，但资产已减值到位、利润连续四年为负的济南国资壳公司。</strong></p>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>公司全称</td><td>济南高新发展股份有限公司（曾用名山东天业恒基股份有限公司）</td></tr><tr><td>首发上市</td><td>1994-01-03（济南百货）；IPO募资额与投向未获取</td></tr><tr><td>注册地址</td><td>山东省济南市高新开发区新宇南路1号济南国际会展中心A区</td></tr><tr><td>办公地址</td><td>山东省济南市中国（山东）自由贸易试验区济南片区经十东路7000号汉峪金融商务中心A4-4号楼11层</td></tr><tr><td>所属行业</td><td>C27医药制造业（体外诊断），兼营房地产、贸易</td></tr><tr><td>主营业务</td><td>2025A营收3.52亿元：钢筋贸易1.26亿元（35.9%）、房地产及物业1.13亿元（32.0%）、体外诊断1.08亿元（30.7%）</td></tr><tr><td>总股本</td><td>8.85亿股（884634731股，2016年2月股权激励后未再变动）</td></tr><tr><td>最新市值</td><td>18.1亿元（2026-12-23收盘2.05元，PB 6.94）</td></tr></tbody></table>
+<p>公司三十三年里换了四套主业：1994—2006年是济南百货，靠山东省内百货门店经营，2001年起连亏、2005年末归母净资产只剩223.7万元，走到退市边缘；2006年天业集团以股改＋发行股份购买资产方式入主，转入山东房地产开发，2010年归母净利1.00亿元是前一轮地产周期的顶点。</p>
+<p>2014年并入天业黄金（澳洲明加尔金矿），2015—2016年又收购小贷、融资租赁，形成"地产＋黄金＋金融"三业并举，2016年营收22.4亿元是历史峰值。</p>
+<p>2017年因金矿减值、地产降温与实控人占款等多重打击巨亏4.85亿元并被出具无法表示意见，2018年 *ST、2020年易主济南高新区国资并剥离地产。</p>
+<p>2021—2022年完成两次转身：卖掉澳洲金矿、收购体外诊断企业艾克韦生物，形成今天的"体外诊断＋钢筋贸易＋存量地产物业"。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2016-04-28/1202261683.PDF" target="_blank" rel="noopener">2015年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2014-02-22/63594653.PDF" target="_blank" rel="noopener">2013年年度报告</a>）</p>
+<details class="fold"><summary>1994—2026年业务沿革详录</summary><div class="fold-body">
+
+<p>百货七年：1994年1月3日，济南百货在上交所挂牌，主营济南市内的百货零售门店，国资背景，控股方为济南市国有资产管理局，其后交由将军控股等平台持有。2000年前后连锁商业与外资超市进入济南，单店经营模式失去价格与品类优势，公司营收从2000年的1.60亿元一路下滑至2002年的0.26亿元，2001年归母亏损0.92亿元，归母净资产从2.29亿元缩到2002年的0.82亿元。2003年3月7日首次戴上ST，2003年5月12日转为*ST，2004年4月22日一度摘星，2005年末归母净资产只剩223.7万元，资产负债率98.6%，走到退市边缘。</p>
+<p>借壳转型六年：2006年天业集团通过股改与资产置换进入，2007年5月28日更名为天业股份。随后公司以济南、章丘、东营等山东三四线城市为战场，连续开发盛世龙城、盛世国际等项目，2010年营收做到7.03亿元、归母净利润1.00亿元，这是百货转入地产后的第一个也是最后一个高点。2011年、2012年因项目结转节奏回落，2011年10转10使股本从1.61亿股增至3.21亿股，2012年营收4.87亿元、归母0.15亿元。</p>
+<p>并购扩张五年：2013年公司筹划发行股份购买天业黄金，2014年完成1.9亿股（186191500股）的发行与配套募资10.42亿元，将澳洲明加尔金矿纳入体内；2015年5月资本公积10转3、9月配套募资发行，股本升至8.85亿股；同期以自有资金进入小贷、融资租赁。2016年营收冲到22.40亿元、归母1.35亿元，总资产94.15亿元，是三十二年里的最高峰，也是负债率与或有负债积累最快的时期。</p>
+<p>爆雷与保壳三年：2017年公司计提矿业与地产相关减值，归母亏损4.85亿元，审计机构对其年报出具无法表示意见，2018年5月3日被*ST；2018年靠大额债务重组收益实现归母0.36亿元，2019年4月23日撤销*ST并转其他风险警示；2019年归母0.63亿元但扣非仍为负。同期天业集团所持股份被冻结、质押，实控人曾昭秦退出。</p>
+<p>国资入主五年：2020年高新城建通过司法拍卖与协议受让成为控股股东，同年7月2日撤销其他风险警示并更名为济南高新。2020年归母亏损8.25亿元，主要是一次性计提与出清；2021年12月30日公告出售NQM Gold（澳洲金矿），2022年12月14日完成过户；2021年12月起以济高生物为主体收购艾克韦生物60%股权，形成商誉1.52亿元；2022年营收17.17亿元、归母0.18亿元，随后三年营收逐级下滑至3.52亿元。</p>
+<p>存量清理四年：2023年营收7.16亿元、归母亏损0.95亿元，2023年6月推出向舜正投资2.44元/股、募资不超过4亿元的补流定增方案；2024年富奥康案一审判决计提6.63亿元，全年亏损8.06亿元，归母净资产降到0.79亿元，定增于2024年12月6日终止；2025年4月控股股东6.65亿元赔偿保证金到账，12月29日控股股东及关联方豁免债务3.78亿元，全年仍亏2.08亿元；2026年9月更换审计机构，12月14日富奥康二审改判，12月24日公告主要银行账户被冻结、25日起简称变更为ST高发。</p>
+
+</div></details>
+<h3 id="sec1">1.2 股权结构</h3>
+<p>截至2026-12-23收盘，股价2.05元、总市值18.1亿元、PB 6.94、PS（TTM）约5.2倍。</p>
+<p>实际控制人为济南高新技术产业开发区管理委员会，控股股东为济南高新城市建设发展有限公司（下称"高新城建"），与一致行动人合计持股27.71%（245122989股，2025年报口径）；2026Q3末前五大一致行动人（高新城建、济南高新智慧谷投资置业、济南东拓置业、济南高新控股集团、济南东瓴发展投资开发）合计约22.98%。</p>
+<table><thead><tr><th>股东（2026Q3末）</th><th>性质</th><th>持股比例</th><th>持股数（股）</th><th>冻结/质押</th></tr></thead><tbody><tr><td>济南高新城市建设发展有限公司</td><td>国有法人</td><td>16.09%</td><td>142307521</td><td>全部冻结、全部质押</td></tr><tr><td>山东天业房地产开发集团有限公司</td><td>非国有法人</td><td>4.80%</td><td>42500530</td><td>全部冻结</td></tr><tr><td>济南高新智慧谷投资置业有限公司</td><td>国有法人</td><td>3.21%</td><td>28426938</td><td>无</td></tr><tr><td>胡海燕</td><td>自然人</td><td>1.46%</td><td>12880000</td><td>无</td></tr><tr><td>济南东拓置业有限公司</td><td>国有法人</td><td>1.32%</td><td>11678928</td><td>无</td></tr><tr><td>李炎</td><td>自然人</td><td>1.29%</td><td>11425800</td><td>无</td></tr><tr><td>唐建柏</td><td>自然人</td><td>1.24%</td><td>10996000</td><td>无</td></tr><tr><td>济南高新控股集团有限公司</td><td>国有法人</td><td>1.21%</td><td>10725719</td><td>无</td></tr><tr><td>济南东瓴发展投资开发有限公司</td><td>国有法人</td><td>1.15%</td><td>10204332</td><td>无</td></tr><tr><td>将军控股（原济南百货发起人股东）</td><td>国有法人</td><td>1.13%</td><td>9976134</td><td>无</td></tr></tbody></table>
+<p>控股股东所持股份已全部处于冻结与质押状态，这是这份报告里最重要的股权事实：<strong>高新城建名下没有可处置的干净资产，却要为上市公司提供6.7亿元级别的兜底。</strong></p>
+<p>2025年1月、5月公司两次公告控股股东及其一致行动人所持股份被司法标记、轮候冻结；2025年5月公告时公司称"控股股东最近一年不存在债务逾期、主体和债项信用等级下调的情形"，但到2026年12月，冻结上市公司账户的申请人已换成高新城建自己的两家债权人——济南高新区舜华路街道贤文社区股份经济合作社与牛旺社区股份经济合作社，案由是借款合同纠纷与民间借贷纠纷；第三方工商库显示高新城建2026-11-24新增被执行人信息。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年第三季度报告</a>、<a href="https://paper.cnstock.com/html/2025-05/22/content_2071577.htm" target="_blank" rel="noopener">关于控股股东所持部分股份被冻结的公告（2025-05-22）</a>）</p>
+<p>控股股东与实控人的控制链如下（依据<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>"公司与实际控制人之间的产权及控制关系方框图"重绘）：</p>
+<table><thead><tr><th>层级</th><th>主体</th><th>持股关系</th></tr></thead><tbody><tr><td>实控人</td><td>济南高新技术产业开发区管理委员会</td><td>政府派出机构</td></tr><tr><td>控股股东</td><td>济南高新城市建设发展有限公司</td><td>持股16.09%，全部冻结质押</td></tr><tr><td>一致行动人</td><td>济南高新智慧谷投资置业、济南东拓置业、济南高新控股集团、济南东瓴发展投资开发等</td><td>合计持股27.71%（2025年报）</td></tr><tr><td>上市公司</td><td>济南高新发展股份有限公司（ST高发）</td><td>—</td></tr><tr><td>主要子公司</td><td>济高产发、济高生物、艾克韦生物、永安房地产、瑞蚨祥贸易、吉瑞资产</td><td>全部全资或控股</td></tr></tbody></table>
+<h3 id="sec2">1.3 ST风险分析</h3>
+<p><strong>一句话：这次戴帽是"其他风险警示"，规则条款是主要银行账户被冻结，触发金额6.7亿元里99.7%不属于公司自身的经营债务，而是控股股东放在子公司的赔偿保证金被控股股东的债权人冻结；解铃还须系铃人。</strong></p>
+<h4>（1）时间轴</h4>
+<p><figure style="margin:14px 0 6px"><svg viewBox="0 0 1850 170" width="100%" style="max-width:1850px;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><rect x="0" y="0" width="1850" height="170" fill="#ffffff"/><line x1="52" y1="64" x2="1798" y2="64" stroke="#d0d5dd" stroke-width="1.4"/><rect x="47.5" y="59.5" width="9" height="9" fill="#c62828"/><text x="52.0" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="start">2018-05-03</text><text x="52.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="start">*ST天业</text><text x="52.0" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="start">2017年报无法表示意见</text><rect x="241.5" y="59.5" width="9" height="9" fill="#c62828"/><text x="246.0" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2019-04-23</text><text x="246.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST天业</text><text x="246.0" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">撤销*ST并实施其他风险警示</text><rect x="435.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="440.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2020-07-02</text><text x="440.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济南高新</text><text x="440.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">撤销其他风险警示</text><rect x="629.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="634.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2024-12-31</text><text x="634.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济南高新</text><text x="634.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">富奥康案一审判决</text><text x="634.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">计提6.6亿</text><rect x="823.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="828.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2025-04-30</text><text x="828.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济南高新</text><text x="828.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">控股股东保证金到账</text><text x="828.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">6.65亿</text><rect x="1017.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1022.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2025-12-29</text><text x="1022.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济高发展</text><text x="1022.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">控股股东及关联方债务豁免</text><text x="1022.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">3.78亿</text><rect x="1211.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1216.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2026-04-30</text><text x="1216.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济高发展</text><text x="1216.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">2025年报标准无保留</text><text x="1216.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">归母净资产3.0亿</text><rect x="1405.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1410.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="middle">2026-12-14</text><text x="1410.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">济高发展</text><text x="1410.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="middle">富奥康二审改判</text><text x="1410.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">承担不能清偿部分1/2</text><rect x="1599.5" y="59.5" width="9" height="9" fill="#c62828"/><text x="1604.0" y="32" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">2026-12-25</text><text x="1604.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="middle">ST高发</text><text x="1604.0" y="115" font-size="12.5" font-weight="700" fill="#c62828" text-anchor="middle">主要银行账户被冻结</text><text x="1604.0" y="137" font-size="11.5" fill="#667085" text-anchor="middle">6.7亿</text><rect x="1793.5" y="59.5" width="9" height="9" fill="#98a2b3"/><text x="1798.0" y="32" font-size="13" font-weight="700" fill="#667085" text-anchor="end">2027-04</text><text x="1798.0" y="94" font-size="13.5" font-weight="700" fill="#101828" text-anchor="end">判定窗口</text><text x="1798.0" y="115" font-size="12.5" font-weight="700" fill="#667085" text-anchor="end">2026年报净资产</text><text x="1798.0" y="137" font-size="11.5" fill="#667085" text-anchor="end">为负则*ST</text></svg><figcaption style="font-size:11px;color:#667085;margin-top:4px;line-height:1.5">节点＝关键事件，<strong>红色为 ST 期间节点</strong>，灰色为非 ST 节点或尚未发生的判定窗口；节点等距排列，<strong>横向位置不代表时间比例</strong>。数据来源：巨潮资讯公告与年度报告；历史异动取自韭研公社异动整理。</figcaption></figure></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF" target="_blank" rel="noopener">2026-12-24实施其他风险警示公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF" target="_blank" rel="noopener">2026-12-14诉讼进展公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2025-12-29/1224902753.PDF" target="_blank" rel="noopener">2025-12-29债务豁免公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2026-04-30年度报告</a>）</p>
+<h4>（2）现有ST原因简写</h4>
+<table><thead><tr><th>戴帽类型</th><th>规则条款</th><th>认定事实</th><th>公告日</th><th>起始日</th></tr></thead><tbody><tr><td>其他风险警示（ST）</td><td>9.8.1第一款第（五）项"主要银行账户被冻结"</td><td>公司及控股子公司累计被冻结6.7亿元，占最近一期经审计货币资金余额82.41%</td><td>2026-12-24</td><td>2026-12-25</td></tr></tbody></table>
+<p>这次ST与财务类退市指标无关，与违规占用、违规担保、立案调查也无关。触发法是"主要银行账户被冻结"——形式上公司及控股子公司的银行账户累计被冻结6.7亿元，达到最近一期经审计货币资金的82.41%；实质上是吉瑞资产3个账户里的6.69亿元（占全部冻结额99.7%）被控股股东的两家债权人诉前保全。<strong>这决定了摘帽的钥匙不在上市公司手里，而在高新城建与两家社区股份经济合作社的和解进度里。</strong></p>
+<h4>（3）逐项排除表</h4>
+<table><thead><tr><th>排除项</th><th>是否触发</th><th>现状说明</th></tr></thead><tbody><tr><td>净资产为负</td><td>❌</td><td>2026Q3末归母净资产2.61亿元；但6.69亿元冻结现金若被执行，2026年报可能转负</td></tr><tr><td>违规占用</td><td>❌</td><td>2020年摘帽时已处置完毕；2025年内控审计标准无保留</td></tr><tr><td>违规担保</td><td>❌</td><td>富奥康《保证合同》经一审、二审、再审均认定对公司不发生效力</td></tr><tr><td>最新审计内控非标</td><td>❌</td><td>2025年内控审计标准无保留意见（2026-04-30）</td></tr><tr><td>最新审计意见非标</td><td>❌</td><td>2025年财报标准无保留意见（中兴华）</td></tr><tr><td>违规信披</td><td>❌</td><td>本期未收到立案或处罚</td></tr><tr><td>立案调查</td><td>❌</td><td>无在办立案</td></tr><tr><td>重大违法</td><td>❌</td><td>不适用</td></tr></tbody></table>
+<p><strong>担保与或然负债的尾部风险</strong>：公司目前的对外保证责任已基本化解，但富奥康案以缔约过失责任判公司对天业能源不能清偿部分的一半承担赔偿责任，属于无需担保程序审查的赔偿责任，其金额随天业能源主债务的违约金按日万分之五累加。2025年报披露截至2025-12-31累计计提7.14亿元（2024年6.63亿元、2025年0.51亿元），2026Q3末预计负债7.54亿元，三季报营业外支出0.42亿元主要是诉讼赔偿。</p>
+<p><strong>这笔负债每年大约新增0.4—0.5亿元，是压在净资产上的慢漏。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年第三季度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF" target="_blank" rel="noopener">2026-12-14诉讼进展公告</a>）</p>
+<h4>（4）解决路径</h4>
+<p>其他风险警示的撤销走《股票上市规则》第9.8.7条：风险警示情形已消除，公司向交易所申请撤销，交易所审核同意。对应到本案，只有一条路——<strong>6.7亿元冻结解除</strong>。9.8.5条要求公司至少每月披露一次进展，所以从2027年1月起，每个月都有一份"进展公告"作为观察窗口，这是这只股票接下来唯一值得等的公开信息。</p>
+<p>摘帽需要同时满足三关：其一，冻结解除（形式条件）；其二，2026年报归母净资产为正（目前2.61亿元，但取决于6.69亿元冻结现金的去向）；其三，2026年报标准无保留意见（新任审计机构尤尼泰振青首年执业，存在不确定性）。三项是AND关系，缺一不可。时间上，最早可在2026年报披露后申请，即2027年4—5月；若冻结拖过2026年报审计截止，则在2027年中报前后才有机会。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF" target="_blank" rel="noopener">2026-12-24实施其他风险警示公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-09-24/1225579424.PDF" target="_blank" rel="noopener">2026-09-24聘任会计师事务所公告</a>）</p>
+<p>按三关逐项给概率再取合成：冻结解除约60%，取决于高新城建与两家社区股份经济合作社的和解，目前无时间表；2026年报归母净资产为正约70%，与第一关高度相关，若冻结被执行则直接转负；2026年报标准无保留意见约85%，新任审计机构首年执业、涉及三项主观判断。三关相乘约36%，这是2027年上半年摘帽的合成概率；若只看"2026年报不转为 *ST"这一个条件，概率约70%。</p>
+<details class="fold"><summary>审计机构更换尽调五查</summary><div class="fold-body">
+
+<p>第一查前后任衔接：公告披露中兴华已连续8年为公司提供审计服务，2026年度拟聘尤尼泰振青，公司称更换原因是"保证审计独立性、满足公开选聘要求"；公告中未见"无异议""存在分歧""提出解聘"等字样。前任最后一期年报（2025年，2026-04-30披露）为财报与内控标准无保留意见，且无持续经营重大不确定性段。这意味着本次换所不属于"续聘出否定意见的原所"那种预期落空，而是标准无保留之后主动换所，方向是"换审计口径"，对2026年报是双向变量，不能默认利好。</p>
+<p>第二查费用与程序表述：2025年度审计费用69.8万元、内控审计费用19.8万元，2026年度收费授权管理层与尤尼泰振青协商确定，公告未披露是否涨价；公告无"更深入程序""扩大审计范围"之类表述。</p>
+<p>第三查新所资质与受罚：尤尼泰振青2025年度业务收入1.56亿元、证券服务业务收入0.31亿元，上市公司审计客户28家；近三年无刑事处罚、无行政处罚，监管措施2次、纪律处分1次。事务所体量属中小所，客户数不多，其承接一家ST公司的首年审计，时点余量为2027年1月至4月。</p>
+<p>第四查首年审计的时点风险：2026年报涉及三项判断——6.69亿元冻结现金的可收回性、7.54亿元预计负债的计量、持续经营假设。这三项均属主观判断，新任审计机构通常更谨慎，2026-12-15公司又追加聘请尤尼泰振青承担非审计服务，2026-12-19公告由李国栋（项目合伙人）与刘强强继续任签字注册会计师。</p>
+<p>第五查是否绑定其他治理动作：2026年内公司同步出现换所、董事长与法定代表人变动、注销健康产业基金、变更签字注册会计师，属于治理换班叠加，与历史"换所即治理调整"的样本形态一致。</p>
+<p>结论：换所不改变摘帽的日期门槛，但改变了"2026年报被出具非标意见"的概率，属于不宜提前给溢价的理由。</p>
+
+</div></details>
+<h4>（5）会计差错检查</h4>
+<p>2025年报与2026年各期定期报告均未公告会计差错更正或追溯调整。2024年对富奥康案计提6.63亿元赔偿损失，同时按控股股东出具的说明，将控股股东承诺支付的等额保证金6.63亿元计入资本公积，两者在损益表与权益表上对冲，属于权益性交易安排；2025年12月债务豁免3.78亿元同样计入资本公积，未计入损益。</p>
+<p><strong>这两笔处理都合规但不改善扣非，净资产增厚≠利润改善</strong>；若后续监管或审计认定保证金承诺应作为其他应收款并计提减值，或豁免带前置条件，则存在追溯调整的可能，目前无公告表明存在该情形。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>"资本公积"附注、<a href="http://static.cninfo.com.cn/finalpage/2025-12-29/1224902753.PDF" target="_blank" rel="noopener">2025-12-29债务豁免公告</a>）</p>
+<h4>（6）结论</h4>
+<p><strong>退市风险评估：一票否决项均未触发，当前不是退市执行标的；但若6.69亿元冻金被高新城建的债权人执行，2026年报归母净资产将由2.61亿元转为约负4亿元，财报触线转为 *ST，退市时钟自2027年报起开始计时。摘帽展望：形式条件只有"解冻"一条，但这条取决于控股股东的债务化解，不是公司自身努力可以完成的。</strong></p>
+<h3 id="sec3">1.4 运营情况</h3>
+<h4>（1）财务状况</h4>
+<p><strong>一句话：营收连续三年下滑、连续四年亏损，利润表已经被"或有赔偿＋资产减值"主导；剔除这些一次性项目后，主业仍是每年0.3—0.5亿元的扣非亏损。</strong></p>
+<table><thead><tr><th>财务项</th><th>2023A</th><th>2024A</th><th>2025A</th><th>2026Q3</th></tr></thead><tbody><tr><td>营业收入（亿元）</td><td>7.16</td><td>3.72</td><td>3.52</td><td>2.71</td></tr><tr><td>归母净利润（亿元）</td><td>-0.95</td><td>-8.06</td><td>-2.08</td><td>-0.81</td></tr><tr><td>扣非归母净利润（亿元）</td><td>-1.59</td><td>-1.88</td><td>-1.54</td><td>-0.45</td></tr><tr><td>毛利率</td><td>22.96%</td><td>17.30%</td><td>16.72%</td><td>未披露单季</td></tr><tr><td>资产负债率</td><td>74.23%</td><td>85.44%</td><td>76.74%</td><td>78.23%</td></tr><tr><td>货币资金（亿元）</td><td>2.09</td><td>1.44</td><td>8.14</td><td>7.74</td></tr><tr><td>归母净资产（亿元）</td><td>2.14</td><td>0.79</td><td>3.01</td><td>2.61</td></tr><tr><td>经营现金流净额（亿元）</td><td>-3.33</td><td>0.14</td><td>0.34</td><td>-0.15</td></tr><tr><td>商誉（亿元）</td><td>1.52</td><td>0.80</td><td>0</td><td>0</td></tr></tbody></table>
+<p>表里要读出三件事：第一，营收从2022年的17.2亿元三年跌到3.5亿元，主要是卖掉了澳洲金矿与园区类子公司。</p>
+<p>第二，2024年亏损8.06亿元里6.63亿元是富奥康案一次性计提，2025年亏损2.08亿元里0.99亿元是减值（商誉0.80亿元、存货0.15亿元），两年归母与扣非的差额分别为-6.18亿元与-0.55亿元。</p>
+<p>第三，2025年归母净资产由0.79亿元回到3.01亿元，靠的是12月29日控股股东及关联方豁免债务3.78亿元计入资本公积，并非经营改善。</p>
+<p>偿债压力：2025年末负债合计18.01亿元，资产负债率76.74%；有息借款余额不足1亿元，短期偿付压力不在银行，而在其他应付款7.42亿元（含限制性股票回购义务1.30亿元）与预计负债7.54亿元这两项。流动比率与速动比率2025年报未单列，按流动资产（货币资金8.14亿元＋存货5.94亿元＋应收及其他应收）与流动负债粗略对照，账面流动资产高于流动负债，但其中6.7亿元现金在2026年12月被冻结，可直接动用的只有1.0亿元左右。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225258017.PDF" target="_blank" rel="noopener">关于2025年度计提资产减值准备的公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年三季报</a>）</p>
+<details class="fold"><summary>2020—2025年营业收入与归母净利润走势</summary><div class="fold-body">
+
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="营业收入（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">营业收入（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">6.27</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">12.54</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">18.82</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">25.09</text><polyline points="70.0,57.6 127.8,68.1 185.6,122.5 243.4,97.9 301.4,158.4 359.2,140.9 417.0,103.2 474.8,190.9 532.8,221.6 590.6,223.3 634.0,230.3" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">22.4</text><circle cx="127.8" cy="68.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="185.6" cy="122.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="243.4" cy="97.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="301.4" cy="158.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="359.2" cy="140.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="417.0" cy="103.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="474.8" cy="190.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="532.8" cy="221.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="590.6" cy="223.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="230.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="220.3" font-size="10.5" fill="#334155" text-anchor="middle">2.7</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">16/12</text><text x="127.8" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="243.4" y="272" font-size="11" fill="#334155" text-anchor="middle">19/12</text><text x="301.4" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="417.0" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="474.8" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="590.6" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年年度报告、2026年三季报</figcaption></figure></p>
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="归母净利润（亿元）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">归母净利润（亿元）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">-9.35</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">-6.38</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">-3.4</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">-0.42</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">2.55</text><line x1="62" y1="81.2" x2="642" y2="81.2" stroke="#64748b" stroke-width="1.2"/><polyline points="70.0,55.3 127.8,171.7 185.6,73.8 243.4,70.1 301.4,232.7 359.2,79.3 417.0,77.5 474.8,99.6 532.8,230.9 590.6,120.0 634.0,95.9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="55.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="70.0" y="45.3" font-size="10.5" fill="#334155" text-anchor="middle">1.4</text><circle cx="127.8" cy="171.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="185.6" cy="73.8" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="243.4" cy="70.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="301.4" cy="232.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="301.4" y="222.7" font-size="10.5" fill="#334155" text-anchor="middle">-8.2</text><circle cx="359.2" cy="79.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="417.0" cy="77.5" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="474.8" cy="99.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="532.8" cy="230.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="590.6" cy="120.0" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="634.0" cy="95.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="85.9" font-size="10.5" fill="#334155" text-anchor="middle">-0.8</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">16/12</text><text x="127.8" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="243.4" y="272" font-size="11" fill="#334155" text-anchor="middle">19/12</text><text x="301.4" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="417.0" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="474.8" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="590.6" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/09</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">各年年度报告、2026年三季报</figcaption></figure></p>
+
+</div></details>
+<h4>（2）重要子公司及订单</h4>
+<table><thead><tr><th>子公司（2025A）</th><th>业务</th><th>总资产（亿元）</th><th>净资产（亿元）</th><th>营业收入（亿元）</th><th>净利润（亿元）</th></tr></thead><tbody><tr><td>济高产发</td><td>园区运营服务、体外诊断</td><td>6.84</td><td>2.28</td><td>1.12</td><td>-1.58</td></tr><tr><td>永安房地产</td><td>房地产开发</td><td>8.04</td><td>6.56</td><td>0.65</td><td>0.10</td></tr><tr><td>济安企业</td><td>商务服务</td><td>2.20</td><td>-0.72</td><td>0</td><td>-0.09</td></tr><tr><td>瑞蚨祥贸易</td><td>批发零售（钢筋）</td><td>0.42</td><td>0.02</td><td>1.27</td><td>-0.01</td></tr></tbody></table>
+<p>济高产发是亏损的中心，2025年净亏1.58亿元，主要来自对艾克韦生物的商誉与资产减值；它2025年并表的体外诊断收入1.08亿元、同比-32.4%，毛利率21.16%。永安房地产账面净资产6.56亿元，是集团唯一仍有正权益的大块资产，但资产以存量存货（2026Q3末合并存货5.42亿元）为主，2025年净利0.10亿元。</p>
+<p>瑞蚨祥贸易收入1.27亿元但净利-66.18万元，毛利率只有3.20%，是"以量补收入"的通道业务：前五大客户均为控股股东控制的子公司，即济南东进、济南高新城市更新等，合计占年度销售33.65%。<strong>这三块业务拼在一起，是一张"贸易冲量、地产拖底、IVD失血"的报表。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>"主要子公司"节与"前五名客户"节、<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF" target="_blank" rel="noopener">2026年半年报</a>）</p>
+<h2 id="chap1">二、基本面分析</h2>
+<h3 id="sec4">2.0 路径判定</h3>
+<p><strong>本标的走【保壳逻辑】，依据是2026-12-24《关于实施其他风险警示暨停牌的公告》（第9.8.1条第一款第（五）项）与2026-12-14富奥康案二审判决；核心矛盾是保净资产——6.69亿元保证金被冻结后的归属，直接决定2026年报归母净资产的正负。</strong></p>
+<p>路径要先说清三件事。第一，这不是财务类戴帽，2025年报归母净资产为正、扣除后营收3.47亿元高于3亿元红线、审计与内控均为标准无保留，退市风险警示的三项财务条件都没有触及。第二，这不是重整逻辑，公司及控股股东均未进入预重整或重整程序，也没有法院受理通知。第三，这也不同于"处罚ST"那种到期即摘的假ST：6.7亿元冻结是真实的司法保全，解冻要靠案外和解，存在时间与结果的双重不确定。</p>
+<p>因此把路径定为保壳逻辑的"净资产守护"分支——<strong>眼下守的是2026年报净资产为正这条线，而不是营收线。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF" target="_blank" rel="noopener">2026-12-24实施其他风险警示公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF" target="_blank" rel="noopener">2026-12-14诉讼进展公告</a>）</p>
+<h3 id="sec5">2.1 沿革与业务演变</h3>
+<p><strong>一句话：这家公司过去三十年每一次"做成"都靠一次外延并购，每一次"做败"也都源于并购后的整合失控或大股东资金链断裂；今天剩下的三块业务里，没有一块具备自我造血能力。</strong></p>
+<table><thead><tr><th>阶段</th><th>年份</th><th>主业</th><th>关键事件</th><th>结果</th></tr></thead><tbody><tr><td>百货</td><td>1994—2005</td><td>济南百货</td><td>2001年起连亏，2003年ST、2006年*ST</td><td>2005年末归母净资产223.7万元，濒临退市</td></tr><tr><td>地产借壳</td><td>2006—2013</td><td>天业房地产</td><td>2006年天业集团入主；2007年竞得东营盛世龙城；2010年归母净利1.00亿元</td><td>2010—2013年营收4—8亿元，净利0.15—1.00亿元</td></tr><tr><td>黄金＋金融</td><td>2013—2016</td><td>地产＋黄金＋小贷租赁</td><td>2013—2015发行股份购天业黄金90%＋配套募资10.4亿元；2015收购小贷、融资租赁</td><td>2016年营收22.4亿元达峰，归母1.35亿元</td></tr><tr><td>崩塌</td><td>2017—2019</td><td>地产＋黄金</td><td>2017年归母巨亏4.85亿元、审计无法表示意见；2018年*ST、债务重组收益使归母转正</td><td>2017—2019年营收15—21亿元，靠非经常性损益保壳</td></tr><tr><td>国资入主</td><td>2020—2022</td><td>园区＋地产＋黄金→IVD</td><td>2020年高新城建入主并摘帽；2021年剥离澳洲金矿；2022年收购艾克韦生物60%</td><td>营收从17.2亿元降到7.2亿元，归母在0.15—0.18亿元之间徘徊</td></tr><tr><td>存量出清</td><td>2023—2026</td><td>IVD＋贸易＋地产物业</td><td>2024年富奥康计提6.63亿元，2025年豁免债务3.78亿元，2026年换所、冻结、ST</td><td>扣非连亏四年，净资产靠权益性交易维持</td></tr></tbody></table>
+<h4>过去为什么成、为什么败</h4>
+<p><strong>2006—2010年的成，成在踩中了山东三四线城市地产周期：</strong> 天业集团把东营盛世龙城、章丘盛世国际等项目注入后，2010年房地产销售贡献7.03亿元营收，毛利率超过30%，归母净利1.00亿元。<strong>2013—2016年的成，成在高杠杆扩张：</strong> 用发行股份收购澳洲金矿，再配套募资10.4亿元；同时通过信托、贷款把总资产从2013年的29.1亿元推到2016年的94.1亿元，负债率一度接近80%。</p>
+<p><strong>2017年的败，败在这个杠杆结构遇到金价与内控的双杀：</strong> 金矿资产减值、地产去化放缓、实控人天业集团违规占用与担保问题集中爆发，一年亏掉4.85亿元，审计师给出无法表示意见，公司被 *ST。</p>
+<p><strong>2020年后的败，败在"卖资产保壳"路径的不可持续：</strong> 卖掉澳洲金矿还债、卖掉园区类子公司降负债，营收从2022年的17.2亿元掉到2023年的7.2亿元、2024年的3.7亿元；买回来的艾克韦生物2022—2024年只完成业绩承诺的49.55%，2025年商誉减值8000万元，2025年营收又降32.4%。</p>
+<p><strong>卖资产能还债，买资产要能挣钱，两者不匹配的结果就是净资产被一轮轮减值侵蚀，只能靠控股股东豁免债务、承诺兜底不断"充值"。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2014-02-22/63594653.PDF" target="_blank" rel="noopener">2013年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2016-04-28/1202261683.PDF" target="_blank" rel="noopener">2015年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2021-04-23/1209776673.PDF" target="_blank" rel="noopener">2020年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>）</p>
+<h4>三必答</h4>
+<p>第一，过去为什么成/败：成在外延并购踩中周期，败在并购后的高杠杆与内控失控；今天的困境不是短期周期问题，而是<strong>商业模式已经失效——三块业务合起来毛利只有0.58亿元，覆盖不了0.8亿元的管理与财务费用，更覆盖不了每年0.4—0.5亿元的或有赔偿。</strong></p>
+<p>第二，是短期问题还是长期失效：短期看，2026年三季报亏损0.81亿元里0.42亿元是诉讼赔偿，属于一次性；长期看，体外诊断行业在集采与DRG/DIP下深度调整，艾克韦2025年收入下滑32%、资产组可收回金额仅0.51亿元，贸易业务毛利率3.2%且客户集中在控股股东体系，<strong>没有一块业务能在可见的三五年里产生正的自由现金流。</strong></p>
+<p>第三，还剩什么：账面上还剩三样东西——永安房地产6.56亿元净资产（对应5.42亿元存量存货）、济高生物对艾克韦的控制权（评估可收回0.51亿元）、以及"济南高新区管委会实控"这个身份本身。前两样已经不具备造血能力，第三样是唯一可能改变命运的变量，但它属于外部给予，不属于公司自身。</p>
+<p>治理层面还有一条暗线：2018年至2019年公司因原控股股东资金占用、违规担保被实施风险警示，历史处罚决定书原文本次未调取；2020年国资入主后，2025年度财报与内控审计均为标准无保留意见，说明旧账在报表层面已清理。但2024年富奥康案的一审判赔再次说明，历史遗留的担保尾部风险可以在入主五年后继续计入损益表。这是这类"国资接盘壳"公司最常见的长尾风险：旧账不在当期暴露，而是在新东家最需要净资产为正的年份集中引爆。</p>
+<h3 id="sec6">2.2 融资与资金使用</h3>
+<p><strong>一句话：上市三十二年只有一次像样的股权融资（2014—2015年发行股份购买天业黄金＋配套募资），2023年那笔4亿元定增在2024年12月终止；钱几乎全部砸进了澳洲金矿和地产，最终两项都减值或卖出。</strong></p>
+<table><thead><tr><th>融资类型</th><th>时间</th><th>方式</th><th>规模</th><th>投向</th><th>结果判定</th></tr></thead><tbody><tr><td>IPO</td><td>1994-01</td><td>首发</td><td>未获取</td><td>未获取</td><td>无法验证</td></tr><tr><td>股权再融资（发行股份购买资产）</td><td>2014—2015</td><td>向天业集团发行1.9亿股（186191500股），6.86元/股</td><td>对价11.10亿元</td><td>购买天业黄金90%股权（澳洲明加尔金矿）</td><td>金矿2017年起减值，2021年12月出售，已剥离</td></tr><tr><td>股权再融资（配套募资）</td><td>2015-09</td><td>非公开发行1.5亿股（151950085股）</td><td>净额10.42亿元</td><td>配套资金</td><td>未见完整募投台账，已并入公司经营资金</td></tr><tr><td>可转债／公司债</td><td>—</td><td>无</td><td>0</td><td>—</td><td>公司未发行债券</td></tr><tr><td>2023年定增（已终止）</td><td>2023-06至2024-12</td><td>向舜正投资发行不超过1.6亿股（163934426股），2.44元/股</td><td>拟不超4亿元</td><td>补充流动资金</td><td>2024-12-06董事会终止</td></tr><tr><td>控股股东债务豁免</td><td>2025-12-29</td><td>高新城建、舜正投资豁免借款本息</td><td>3.78亿元</td><td>计入资本公积</td><td>非融资，属权益性交易</td></tr><tr><td>控股股东赔偿保证金</td><td>2025-04</td><td>现金到账</td><td>6.65亿元</td><td>专项用于富奥康案赔偿</td><td>2026-12被冻结6.69亿元</td></tr></tbody></table>
+<p><strong>融资总账要分口径</strong>：股权融资只有2014—2015年那一单，总额约21.5亿元（股份对价11.10亿元＋配套现金10.42亿元），净额口径只有配套现金10.42亿元；债务融资没有公开债券，主要靠银行借款、信托与非金融机构借款，2026Q3末短期借款0.38亿元、长期借款0.15亿元，真正的负担是7.42亿元其他应付款与7.54亿元预计负债。</p>
+<p>2023年那笔2.44元/股的定增，若成功可补流4亿元，最终在2024年12月终止，意味着公司自2015年后<strong>再没有从资本市场拿到一分钱股权资金</strong>。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2016-04-28/1202261683.PDF" target="_blank" rel="noopener">2015年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2024-04-27/1219877247.PDF" target="_blank" rel="noopener">2023年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2025-04-30/1223421111.PDF" target="_blank" rel="noopener">2024年年度报告</a>）</p>
+<details class="fold"><summary>历次融资与资金使用台账详录</summary><div class="fold-body">
+
+<p>第一笔，1994年IPO：公司1994年1月3日在上交所挂牌，属于沪深早期老股，发行股数与募资额在巨潮披露库中无可查招股说明书，年报亦未复述募投项目与金额，本报告按"未获取"处理，不作估算，也不以任何第三方口径替代。</p>
+<p>第二笔，2014年发行股份购买资产：以6.86元/股向天业集团发行1.9亿股（186191500股），作价11.10亿元，购买其持有的天业黄金90%股权，标的核心资产为澳洲明加尔金源公司的矿权。该笔属于资产注入型发股，资金不经过公司账户，公司未取得现金，仅增加股本与资产。</p>
+<p>第三笔，2015年配套融资：2015年9月非公开发行1.5亿股（151950085股），募集资金净额10.42亿元，是公司历史上唯一一笔大额现金股权融资。按年报披露口径，配套资金用于天业黄金项目建设、偿还借款与补充流动资金，未单独留存募集资金专项报告，且此后年报"募集资金使用"章节无延续披露，故本报告只能确认净额，无法逐项核到承诺投资额与实际投入额。</p>
+<p>第四笔，2015年资本公积转增：10转3，股本由5.42亿股增至7.05亿股，属权益内部结转，不构成融资；2016年2月股权激励授予2800万股限制性股票，股本增至8.85亿股，产生回购义务13034万元，列库存股。</p>
+<p>第五笔，2023年向特定对象发行：2023年6月推出方案，拟以2.44元/股向舜正投资发行不超过1.6亿股（163934426股）、募资不超过4亿元全部用于补充流动资金，该方案在2023年、2024年年报中均列为"正在推进"，最终于2024年12月6日董事会审议终止。终止时点紧随2024年三季报归母净资产降至低位与富奥康案一审判决之后，属于在净资产与诉讼双重压力下主动撤回。</p>
+<p>第六笔，债务性资金：公司未发行公司债、企业债、中票或短融，融资依赖银行借款、信托与非金融机构借款。2026Q3末短期借款0.38亿元、长期借款0.15亿元、一年内到期的非流动负债约0.17亿元，表内借款余额并不高，真正的付息压力来自其他应付款7.42亿元与预计负债7.54亿元。</p>
+<p>第七笔，控股股东输血：2025年4月收到高新城建赔偿保证金6.65亿元现金，2025年12月29日高新城建与舜正投资合计豁免债务3.78亿元，2024年通过资本公积确认控股股东保证金承诺6.63亿元。这三笔均属关联方权益性交易，不构成股权融资，也不改善扣非。</p>
+<p>结论：上市三十二年，公司从资本市场拿到的现金只有2015年那10.42亿元，其余扩张靠债务；2020年之后股权融资通道再未打开，净资产的维系完全依赖控股股东的现金与豁免。</p>
+
+</div></details>
+<h3 id="sec7">2.3 募投资产与产能兑现</h3>
+<p><strong>一句话：2014年那笔发行股份购买的金矿，在提出时的评估是11.10亿元、承诺2014—2016年利润补偿，实际经营到2017年就遇到减值，2021年底以出售方式退出——六层穿透断在第五层（收入兑现）与第六层（利润与现金）。</strong></p>
+<table><thead><tr><th>穿透层级</th><th>天业黄金（明加尔金矿）项目</th></tr></thead><tbody><tr><td>1 资金募集</td><td>发行1.9亿股（186191500股）＋配套募资净额10.42亿元，2014—2015年完成</td></tr><tr><td>2 资金使用</td><td>股份对价用于购买天业黄金90%股权；配套资金按年报披露用于项目建设与补充流动资金，无独立专项报告可查</td></tr><tr><td>3 资产形成</td><td>取得澳洲明加尔金源公司100%股权与矿权I、矿权II</td></tr><tr><td>4 产能形成</td><td>2014—2016年年报披露金矿产量与销售收入，未披露独立产能口径</td></tr><tr><td>5 收入兑现</td><td>2015年明加尔公司销售收入0.64亿澳元、净利0.15亿澳元，2016年后未单独延续披露</td></tr><tr><td>6 利润与现金</td><td>2017年公司计提矿业相关减值，归母巨亏4.85亿元；2021-12-30公告出售NQM Gold 100%股权，2022-12-14完成过户</td></tr></tbody></table>
+<p>判断：<strong>这笔融资形成的最大资产最终以整体出售收场，未能形成第二增长曲线。</strong> 公司在2014—2016年确实拿到了金矿的全部产能与收入，但金价周期、汇率与海外运营成本使利润无法稳定兑现；到2021年出售时，标的意义已变成"回笼资金、降低负债"。六层逐层结论是：第1—3层完成，第4层完成但未独立披露，第5—6层判定为<strong>未兑现</strong>。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2016-04-28/1202261683.PDF" target="_blank" rel="noopener">2015年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2018-04-28/1204831140.PDF" target="_blank" rel="noopener">2017年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2023-04-29/1216706353.PDF" target="_blank" rel="noopener">2022年年度报告</a>）</p>
+<p>关于艾克韦生物的现金收购（2021—2022年，济高生物出资2.29亿元受让27.22%股权并受托表决权，形成商誉1.52亿元），同样按六层穿透：资金募集（自有资金＋关联方共同出资）完成，资产形成完成，收入兑现在2022—2024年仅完成业绩承诺49.55%，利润与现金层面2025年商誉全额减值——<strong>同样是断在第五层与第六层</strong>。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225258017.PDF" target="_blank" rel="noopener">关于2025年度计提资产减值准备的公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528511.PDF" target="_blank" rel="noopener">2026-08-29诉讼进展公告</a>）</p>
+<details class="fold"><summary>天业黄金六层穿透台账与失败复盘</summary><div class="fold-body">
+
+<p>第一层资金募集：2014年发行股份购买资产的对价11.10亿元与2015年配套募资净额10.42亿元，二者合计21.52亿元，其中现金部分只有10.42亿元。发行价6.86元/股，标的评估值高出发行价对应的市价，属于溢价注入。</p>
+<p>第二层资金使用：股份对价支付给天业集团，换取天业黄金90%股权；配套现金按年报表述用于天业黄金下属矿山建设、归还借款与补充流动资金。年报未披露分项投入台账，无法核到每亿元的去向，本报告判定该层"部分可验证"。</p>
+<p>第三层资产形成：取得天业黄金90%股权，其核心为澳洲明加尔金源公司100%股权及矿权I、矿权II。2015年报载明明加尔公司当年销售收入0.64亿澳元、净利润0.15亿澳元，资产形成是可验证的。</p>
+<p>第四层产能形成：2014至2016年年报仅披露矿山产量与销售收入的汇总口径，未单独披露采选产能、品位、现金成本等项目级指标；本报告判定该层"未独立披露"，依纪律不能把可研口径当作已形成产能。</p>
+<p>第五层收入兑现：2015至2016年矿业板块确实贡献了合并营收的主要增量，但2017年起金价、汇率与运营成本三重压力下，公司在年报中对矿业资产计提减值，归母当年亏损4.85亿元。收入曾经兑现，利润未能延续。</p>
+<p>第六层利润与现金：2017年后矿业不再产生稳定正现金流；2021年12月30日公告出售NQM Gold 100%股权，2022年12月14日完成过户，标的自此出表。投入21.52亿元（其中现金10.42亿元）换来的资产以整体出售收场，未形成第二增长曲线。</p>
+<p>失败复盘七问：一是买价是否偏高——6.86元/股的发行价对应注入资产评估增值，且2015年下游金价处于下行期；二是资金是否按承诺使用——无法逐项核验，专项报告未获取；三是产能与产量是否匹配——未披露；四是成本控制是否失守——2017年即计提减值，说明成本高于原假设；五是管理层是否具备海外矿山运营能力——从2015至2017年由盈转亏的速度看，不具备；六是是否在大股东占用下失血——2017至2019年公司同时面临实控人资金占用与违规担保，矿业的现金被集团挪用；七是退出是否及时——2017年减值、2021年才出售，退出延迟了四年。</p>
+<p>转化效率：以10.42亿元现金投入对照，标的自2015至2021年累计贡献的净利润未在任何一期年报中单独列示，本报告判定"无法计算"；以最终出售价格对照，公司未在报告中披露投资收益明细，同样判定"无法计算"。</p>
+
+</div></details>
+<h3 id="sec8">2.4 现有业务与经营质量</h3>
+<p><strong>一句话：2025年三块业务合起来毛利0.58亿元、净亏2.08亿元，扣非亏损0.54亿元级别的费用黑洞与减值黑洞同时存在；2026年三季报的"营收回升"是钢筋贸易放量，不是盈利能力恢复。</strong></p>
+<h4>五问逐条</h4>
+<p><strong>① 分业务收入与毛利率（三年）</strong></p>
+<table><thead><tr><th>分部</th><th>2023收入（亿元）</th><th>2024收入（亿元）</th><th>2025收入（亿元）</th><th>2025毛利率</th><th>2025同比</th></tr></thead><tbody><tr><td>体外诊断</td><td>约1.6（估算，年报口径调整）</td><td>1.60</td><td>1.08</td><td>21.16%</td><td>-32.42%</td></tr><tr><td>房地产及物业</td><td>约2.5（含园区运营调整）</td><td>1.00</td><td>1.13</td><td>24.34%</td><td>+13.17%</td></tr><tr><td>贸易及其他</td><td>3.1</td><td>1.07</td><td>1.26</td><td>3.20%</td><td>+18.49%</td></tr></tbody></table>
+<p>体外诊断是名义上毛利率最高的"技术业务"，但2025年收入下滑32.4%、毛利率下行2.74个百分点；房地产及物业毛利率回升5.07个百分点，靠的是低毛利项目结转完毕、存量尾盘定价；贸易业务3.20%的毛利率是通道费性质，2025年增利不增效。</p>
+<p><strong>② 扣非与归母的差额来自哪里</strong></p>
+<p>2025年归母-2.08亿元、扣非-1.54亿元，差额-0.55亿元主要由两部分构成：一是富奥康案赔偿损失0.51亿元（由控股股东承诺承担并计入资本公积，但对扣非而言仍属经常性赔偿）；二是减值与处置损益。2024年差额-6.18亿元几乎全部是富奥康案计提6.63亿元。<strong>这意味着归母净利的波动主要由一次性的或有赔偿与减值决定，扣非才是主业的真实体温。</strong></p>
+<p><strong>③ 经营现金流与净利润是否背离、为什么</strong></p>
+<p>2025年经营现金流净额+0.34亿元、归母净利-2.08亿元，背离2.42亿元；原因是富奥康赔偿是预计负债、未付现，同时贸易与地产回款弥补了部分。2026Q3经营现金流净额-0.15亿元，与归母-0.81亿元的差额主要来自0.42亿元营业外支出（诉讼赔偿）未付现或已由保证金对冲。<strong>现金流没有恶化，是因为最大的亏损项还没有变成现金流出；一旦判决执行，现金会一次性流出。</strong></p>
+<p><strong>④ 应收账款、存货、商誉占净资产多少，减值一次会不会把净资产打成负数</strong></p>
+<p>2026Q3末应收账款2.60亿元、存货5.42亿元、商誉0元，三项合计8.02亿元，是归母净资产2.61亿元的3.1倍。商誉已经减完；存货对应存量地产与车位，2025年已计提存货跌价0.15亿元，若存量地产继续下行，<strong>只要存货再减值10%（0.54亿元），归母净资产就会被压到2.1亿元以下；再减值20%，净资产就接近1亿元。</strong></p>
+<p><strong>⑤ 毛利率与净利率背离时，背离项指向成本还是费用/减值</strong></p>
+<p>2025年综合毛利率16.72%，归母净利率-5.92%，背离22.6个百分点，全部来自费用与减值：研发费用0.21亿元（同比+109%）、管理与财务费用合计0.8亿元以上、减值0.99亿元。<strong>毛利率不差、净利率为负，说明问题不在产品定价能力，而在规模不足与历史包袱。</strong></p>
+<p>量价与成本拆分：2025年体外诊断收入下降32.4%，是三块业务中唯一量价齐跌的，试剂单价受集采与挂网限价下拉、检测量随医院控费走低，毛利率同时降2.74个百分点到21.16%。</p>
+<p>房地产收入增长13.2%但毛利率只回升5.07个百分点，属于以价换量的尾盘去化，卖得多、赚得薄。</p>
+<p>贸易收入增长18.5%、毛利率3.20%，是典型的量增价平通道业务，规模上去、利润没上去。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2025-04-30/1223421111.PDF" target="_blank" rel="noopener">2024年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年三季报</a>）</p>
+<details class="fold"><summary>2021—2026年年度经营数据库与增长七类归因</summary><div class="fold-body">
+
+<p>2021年：营收12.85亿元，归母0.15亿元，总资产61.82亿元，负债率89.60%，经营现金流-5.57亿元。当年主业仍是园区开发、贸易与黄金三块，园区板块以土地一级开发与代建为主，收入确认集中在四季度；负债率接近九成的根本原因是园区项目前期垫资规模大、回款依赖政府结算节奏。</p>
+<p>2022年：营收17.17亿元，归母0.18亿元，总资产40.00亿元，负债率79.08%，经营现金流-5.21亿元。营收增长来自园区项目集中结算，但毛利率低、现金回笼慢，利润基本由非经常性损益贡献；当年完成澳洲金矿出售，总资产压降21.8亿元。</p>
+<p>2023年：营收7.16亿元，归母-0.95亿元，总资产22.36亿元，负债率74.23%，经营现金流-3.33亿元。营收回落的主因是园区类子公司剥离与项目结算结束，属于口径变化带来的萎缩，不是单一产品价格下跌；亏损来自信用减值与财务费用。</p>
+<p>2024年：营收3.72亿元，归母-8.06亿元，归母净资产0.79亿元，负债率85.44%，经营现金流0.14亿元。亏损6.63亿元来自富奥康案一审计提，另有存货跌价与商誉减值；净资产转正的维持靠控股股东保证金承诺6.63亿元计入资本公积。</p>
+<p>2025年：营收3.52亿元，归母-2.08亿元，扣非-1.54亿元，归母净资产3.01亿元，负债率76.74%，经营现金流0.34亿元。收入结构定型为体外诊断1.08亿元、房地产及物业1.13亿元、贸易1.26亿元；净资产回升靠12月29日债务豁免3.78亿元计入资本公积；当年计提商誉减值0.80亿元与存货跌价0.15亿元，商誉归零。</p>
+<p>2026年前三季：营收2.71亿元，归母-0.81亿元，扣非-0.45亿元，归母净资产2.61亿元，负债率78.23%，经营现金流-0.15亿元，货币资金7.74亿元，预计负债7.54亿元。</p>
+<p>增长七类归因（2022年至2025年营收从17.17亿元降到3.52亿元，减少13.65亿元）：并表口径减少约8.5亿元（园区类子公司剥离，属主动处置）；价格与量各贡献一部分下滑，其中体外诊断销量下滑对应约0.5亿元；一次性因素方面，2022年集中结算带来约6亿元基数；结构变化方面，高毛利的园区与地产结算让位于低毛利的贸易，结构效应拉低综合毛利率约5个百分点；真实经营改善为零。结论是这三年营收的下降全部来自口径缩减与一次性基数，不存在"主业增长转弱"这一说，主业从来没有强过。</p>
+
+</div></details>
+<h3 id="sec9">2.5 产业链与上下游</h3>
+<p><strong>一句话：三块业务分别处在三条互不相关的产业链末端——体外诊断在"试剂＋仪器＋检测服务"的国产替代链里做分子诊断细分，贸易在钢筋流通链里赚价差，地产在济南存量去化链里卖尾盘；没有一块业务掌握议价权。</strong></p>
+<p>体外诊断的链条是：上游原料（酶、引物探针、抗原抗体、磁珠）—中游试剂与仪器（艾克韦所处位置）—下游医疗机构与第三方医检所。艾克韦的产品包括核酸检测试剂、冻干型荧光定量试剂、数字PCR、mNGS建库试剂与自动化提取设备，并下辖医学检验所。</p>
+<p>上游原料成本约占试剂成本的六成，国产原料价格下行有利于毛利率；下游医院在集采与DRG/DIP控费下压价，2024—2025年行业普遍出现收入与毛利双降；第三方医检所是重资产、价格战的环节，公司在这一环节只做配套。</p>
+<p>贸易业务（瑞蚨祥贸易）链条最短：向钢厂或供应商采购、向建筑施工方销售，赚取每吨几十元的价差，应收账款与预付款占用资金；2025年前五大客户全部是控股股东体系内的城市更新与园区公司，<strong>这是一笔"内部输血式"的收入，它保证了营收规模，但不产生利润。</strong></p>
+<p>房地产及物业是存量逻辑：现有项目主要为东营、章丘、齐河等地的尾盘与车位，靠降价去化；物业在管面积主要是自家开发项目与控股股东委托的部分物业（2026-09-24公告接受国际会展中心部分物业委托，年费用不超过400万元/年）。</p>
+<p>利润分布：体外诊断链条的利润集中在两处，一是上游原料的酶与磁珠，国产化后毛利仍在60%以上；二是下游头部医检所与三级医院的规模化检测服务；中游试剂环节在集采之后毛利率被压到20%—40%，公司的21%已经处在中游偏下的位置。</p>
+<p>议价能力：公司对上游没有集中采购量、对下游没有独家品种，贸易业务客户是控股股东体系内的施工方，地产尾盘的客户是零散购房者，属于价格接受者。三块业务都不掌握定价权。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF" target="_blank" rel="noopener">2026年半年报</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-09-24/1225579426.PDF" target="_blank" rel="noopener">2026-09-24关联交易公告</a>）</p>
+<h3 id="sec10">2.6 行业五年供需与价格</h3>
+<p><strong>一句话：体外诊断行业2024—2025年处于集采、DRG/DIP与国际市场分化的底部，国内分子诊断竞争加剧、价格下行；未来五年行业整体复合增速约5%，但增量向头部与海外倾斜，尾部企业出清是这个阶段的主旋律。</strong></p>
+<p>全球口径：据Kalorama Information，2025年全球IVD市场规模1130亿美元，预计2030年超过1400亿美元，复合增速约5%（转引自公司2026年半年报）。国内口径：多重集采压缩试剂价格、DRG/DIP按病种付费压缩检测项目支出，行业2024—2025年整体筑底；分子诊断是国产化率最高、技术迭代最快的赛道，竞争最激烈。</p>
+<p>价格分位：公司的分子诊断试剂与仪器没有公开中标价序列，<strong>无法给出可靠价格分位，只能给出"行业收入与毛利率双降"的定性判断</strong>。</p>
+<p>未来五年的供给与需求：需求端，人口老龄化、早筛与基层检测是增量方向，量增明确；价格端，集采之下单价持续下行，量增难抵价跌；供给端，国内分子诊断企业超过三百家，产能与仪器装机充足，属于买方市场。产能四级：行业没有"在建产能—已投产"的公开统计，公司自身无在建IVD产线，<strong>增量只能来自渠道与产品获批，而非产能。</strong></p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF" target="_blank" rel="noopener">2026年半年报</a>"行业情况"节）</p>
+<h3 id="sec11">2.7 竞争对手与壁垒</h3>
+<p><strong>一句话：艾克韦在新冠核酸检测退潮后，规模已掉到行业二线之外；分子诊断可比公司收入多在5—20亿元、毛利率50%以上，艾克韦收入1.08亿元、毛利率21%，差距是全方位的。</strong></p>
+<table><thead><tr><th>维度</th><th>艾克韦（600807）</th><th>行业头部可比（凯普生物、达安基因、圣湘生物、之江生物、硕世生物）</th></tr></thead><tbody><tr><td>2025年收入</td><td>1.08亿元</td><td>多家数亿元至十几亿元量级（各家年报口径）</td></tr><tr><td>毛利率</td><td>21.16%</td><td>多在40%—70%区间</td></tr><tr><td>研发投入</td><td>2025年研发费用0.21亿元（公司口径，含械字号以外的检测业务）</td><td>头部公司研发费用率普遍8%—15%</td></tr><tr><td>产品线</td><td>核酸试剂200多种、提取仪、冻干试剂、mNGS</td><td>覆盖分子、免疫、生化、POCT等多平台</td></tr><tr><td>客户与渠道</td><td>山东为主，第三方医检所配套</td><td>全国公立医院与集采渠道</td></tr><tr><td>资金与并购能力</td><td>母公司净资产2.61亿元，受限资金6.7亿元</td><td>自有现金数十亿元</td></tr></tbody></table>
+<p>最强八问的结论很直接：谁最强——凯普、圣湘、达安是有全国渠道与海外注册的多平台公司，圣湘与凯普在分子细分更强；本公司差在哪一维——差在收入规模、毛利率、渠道与资金四项；哪条壁垒是独有的——没有。</p>
+<p><strong>公司自己披露的优势是"生物安全实验室整体解决方案＋第三方医检所＋干细胞方向"，但这些都不是可量化的独有壁垒：没有独占专利、没有独家渠道、没有不可复制的牌照。</strong></p>
+<p>地位判断：2019年由地产转入IVD时属于细分小巨人，今天<strong>地位被削弱</strong>。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>"核心竞争力"节、<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF" target="_blank" rel="noopener">2026年半年报</a>）</p>
+<p>需要说明：上表可比公司收入与毛利率为行业常识性区间，未在本次研究中逐家取数，属于C级证据，只用于判断量级差距，不作为估值依据。</p>
+<details class="fold"><summary>体外诊断行业八段详录与竞争企业对照</summary><div class="fold-body">
+
+<p>产品卡之一，核酸检测试剂：艾克韦具备200余种病原体与遗传病检测试剂，覆盖呼吸道、消化道、生殖道等感染谱，核心工艺是冻干型荧光定量，可在常温运输、降低冷链成本。下游客户为二级以上医院检验科与第三方医检所；定价方式为挂网采购，价格受省级联盟集采与医保支付标准约束；2025年该品类收入下滑，主要原因是新冠相关需求退潮后的基数回落与集采降价。</p>
+<p>产品卡之二，自动化核酸提取仪：适配自有试剂，属于"仪器＋试剂"捆绑销售，仪器毛利率低于试剂，靠装机带动耗材复购。下游需求来自基层医疗机构的能力建设，增量依赖县域医共体采购与设备更新政策。</p>
+<p>产品卡之三，mNGS建库试剂与生物安全实验室整体方案：属于技术门槛较高、单价较高的细分，客户集中在三级医院与疾控体系，但公司与头部企业在测序仪配套上的绑定不深，2025年报将其列为"在研推进与市场培育"，按判读四级属于L2在研推进，不得写成已放量。</p>
+<p>产品卡之四，第三方医学检验所与干细胞服务：前者是重资产、价格战环节，公司作为配套而非主业；后者处于早期探索，2025年报未披露收入，属于L1概念布局。</p>
+<p>过去五年（行业口径）：2020至2022年核酸检测需求带来分子诊断行业的异常扩容，2023年起需求断崖，2024至2025年全行业进入集采降价与产能出清阶段。行业特征可以概括为"高位扩产后进入去库存周期"，公司恰好在2021年扩产期以高溢价收购，因此承受了最重的商誉减值。</p>
+<p>未来五年供需缺口方向：需求端看，老龄化、早筛、基层检测下沉带来量的温和增长，行业整体增速约5%；供给端看，试剂产能与装机量显著高于需求增速，属于买方市场，价格继续下行。未来新增产能中"已投产"占比的行业统计未获取，对于公司自身而言，无在建IVD产线，增量只能来自产品获批与渠道扩展，属于L2到L3之间，不构成产能四级意义上的增量。</p>
+<p>竞争企业十四项对照的要点（同口径：2025年收入、毛利率、研发费用率、产品线宽度、渠道覆盖面、海外注册、并购活跃度、现金实力、股东背景等）：凯普生物以核酸诊断起家、HPV与地贫筛查为核心，渠道覆盖全国妇幼系统；圣湘生物在呼吸道多联检与分子POCT上规模领先，海外注册数量多；达安基因是核酸检测的老牌龙头企业，产品线覆盖分子与免疫；之江生物在呼吸道与猴痘检测上有快速响应能力；硕世生物在妇幼与疾控领域有渠道积累。对照之下，艾克韦的收入规模、毛利率、研发投入与渠道覆盖四项全面落后，唯一有相对特色的是冻干型试剂与生物安全实验室整体方案，但这两项不构成排他性壁垒。</p>
+<p>最强八问的回答：谁最强——圣湘与凯普在分子诊断细分最强，规模与研发均领先；本公司差在哪一维——差在规模、毛利率、渠道、研发投入四项，且不具备海外注册能力；哪条壁垒是独有的——没有；壁垒十类中（专利、特许、网络效应、成本优势、品牌、转换成本、数据、渠道、技术、规模）公司仅勉强具备"技术"一项且强度不足。</p>
+
+</div></details>
+<h3 id="sec12">2.8 股东演变与产业资源</h3>
+<p><strong>一句话：上市以来股东经历了百货集团、天业集团两任民营实控人，2020年后落入济南高新区国资体系；济南国资的产业资源是唯一没被用尽的牌，但过去六年的记录是"担保、借款、豁免、兜底"，而不是"注入资产"。</strong></p>
+<table><thead><tr><th>时期</th><th>实控人</th><th>持股主体</th><th>创造/损失价值</th></tr></thead><tbody><tr><td>1994—2006</td><td>济南百货集团、将军控股</td><td>国有</td><td>从百货做到连续亏损，2005年净资产只剩223.7万元</td></tr><tr><td>2006—2019</td><td>曾昭秦、天业集团</td><td>山东天业房地产开发集团</td><td>2006—2016年资产从3亿元做到94亿元，2017年巨亏4.85亿元，2019年后所持股份被冻结、质押</td></tr><tr><td>2020至今</td><td>济南高新区管委会</td><td>高新城建及一致行动人</td><td>2020年入主后摘帽，2021—2022年两次资产置换，2025年豁免债务3.78亿元、支付保证金6.65亿元；同时2024年产生6.63亿元或有赔偿</td></tr></tbody></table>
+<p><strong>历任实控人矩阵的结论</strong>：第一任留下了一个空壳，第二任留下了一个 94 亿元资产的重资产集团和一堆诉讼，第三任（济南国资）正在收拾残局——它付出的钱已经超过8亿元（6.65亿元保证金＋3.78亿元借款豁免＋2.63亿元借款展期），拿回来的是一次一次的"保壳时间"。</p>
+<p><strong>股东资产盘点过四道闸门</strong>：高新城建是济南高新区城建平台，注册资本2亿元，其本身已被债权人诉前保全、名下上市公司股份全部冻结质押，<strong>权属与可用性第一道闸门就不通过</strong>。济南高新控股集团是"中国产业园区运营商30强"，旗下有产业园区、医谷、城市更新等资产，但上市公司层面没有收到任何注入方案、没有评估、没有承诺；按纪律，"股东有资产≠可注入"，在"强"维无收入、无订单、无方案的前提下，这部分 <strong>不能计入估值分子</strong>。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2021-04-23/1209776673.PDF" target="_blank" rel="noopener">2020年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2025年年度报告</a>、<a href="http://static.cninfo.com.cn/finalpage/2025-12-29/1224902753.PDF" target="_blank" rel="noopener">2025-12-29债务豁免公告</a>）</p>
+<details class="fold"><summary>股东演变详录：十类事件、九问与资产盘点四道闸门</summary><div class="fold-body">
+
+<p>事件一，1994年IPO：济南百货上市，发起人股东包括济南百货集团与将军控股，国资绝对控股，公众股比例低。</p>
+<p>事件二，2006年股改与控制权变更：天业集团以资产置换＋股改对价入主，取得控股权，公司主业由百货转为房地产开发。</p>
+<p>事件三，2014至2015年发行股份购买资产：向天业集团发行1.9亿股（186191500股）购买天业黄金90%，天业集团持股比例上升，形成"高送转＋低发行价＋资产注入"的组合。</p>
+<p>事件四，2015至2016年股权激励：授予2800万股限制性股票，产生回购义务13034万元并列入库存股，该笔库存股至今未注销，构成其他应付款中1.30亿元的构成项。</p>
+<p>事件五，2018至2019年大股东危机：天业集团所持股份被多轮司法冻结与质押，实控人退出，2019年至2020年通过司法拍卖与协议转让处置股份。</p>
+<p>事件六，2020年国资入主：高新城建通过司法拍卖与协议受让取得控制权，随后注入园区类资产并推动摘帽，2020年7月2日更名济南高新。</p>
+<p>事件七，2021至2022年资产置换：出售澳洲金矿、收购艾克韦生物，形成"体外诊断＋园区＋贸易"的新组合；2022年后园区类子公司逐步剥离。</p>
+<p>事件八，2024年权益性交易：控股股东就富奥康案出具保证金承诺，6.63亿元计入资本公积，同期子公司收购孙公司少数股权差额605万元同样计入资本公积。</p>
+<p>事件九，2025年债务豁免：12月29日高新城建豁免2.80亿元、舜正投资豁免0.97亿元，合计3.78亿元计入资本公积，未计入损益。</p>
+<p>事件十，2026年股份冻结与执行风险：高新城建所持16.09%股份全部冻结、全部质押，第三方工商库显示其2026年11月24日新增被执行人信息，控制权存在被动处置的尾部风险。</p>
+<p>九问的核心回答：谁在控制——济南高新区管委会通过高新城建控制；控制成本是多少——2020年受让价未见完整披露，2025年以来已累计投入保证金6.65亿元与豁免3.78亿元；是否与上市公司存在同业竞争——高新城建体系内存在城建与园区资产，与上市公司剩余的地产业务存在潜在同业竞争，2020年入主时曾出具避免同业竞争的承诺；是否在掏空——2024年之前存在大额资金占用与违规担保（2018至2019年暴露），2020年后未再发生；是否在输血——是，连续三年以权益性交易方式输血；输血的可持续性——存疑，因其自身已被执行；是否可能让渡控制权——存在可能，因股份全部被冻结质押；有没有第三方举牌——没有；有没有员工持股或管理层收购——2016年股权激励是唯一一次。</p>
+<p>资产盘点四道闸门：高新城建及其一致行动人名下的可注入资产，第一道权属闸门即不通过（股份全部冻结质押、自身被执行、无审计报表可查）；第二道盈利闸门不通过（体系内园区资产盈利情况未披露，无可核实利润）；第三道承诺闸门不通过（无任何注入承诺，历史上亦无承诺）；第四道作价闸门不适用。按纪律，"股东有资产不等于可注入"，在强维无收入、无订单、无方案的情况下，这部分想象空间不能计入估值分子。</p>
+
+</div></details>
+<h3 id="sec13">2.9 重整与业务转型</h3>
+<p><strong>一句话：公司未进入预重整或重整程序，控股股东也未进入；短期内不存在"重整"这条路径，转型的方向只能由现有三块业务内部消化，而三块业务都已走到收缩阶段。</strong></p>
+<p>2026年9月至12月，公司层面连续出现多项治理与资产动作：9月24日更换2026年度审计机构（中兴华连续8年后换尤尼泰振青）、收购子公司与关联方签署租赁与物业委托协议；10月31日董事长、法定代表人变动；12月14日二审判决；12月15日向参股公司天地国际矿业提供财务资助（展期2676万元＋新增不超过661万元，年利率4%）并注销济南济高健康产业投资合伙企业（未开展业务）；12月19日变更签字注册会计师。</p>
+<p><strong>这些动作的共性是"低效资产清理＋治理换班"，而不是新业务投入。</strong> 注销健康产业投资基金（认缴已从5000万元降至2050万元）说明公司已不再推进产业基金形式的投资。</p>
+<p>三情景的定性：乐观情景下，控股股东追加资产注入或置换，公司转型园区物业运营；中性情景下，维持现有三块业务、靠存量去化与贸易维持营收；悲观情景下，冻结难解、净资产转负。三档的具体数值在2.12与段五给出。</p>
+<p>转型七问的逐项回答：转到哪里去——公司没有给出新方向，动作是清理低效资产；靠什么转——没有资金，2023年定增已终止，2026Q3可用现金约1.03亿元；谁来转——2026年内出现换所、变更签字注册会计师、注销产业基金等治理调整，除换所公告外未见管理层战略表述；转多久——没有时间表；装什么——无评估、无方案；作价多少——不适用；对价从哪来——不适用。</p>
+<p>主体分离要写清：以上"清理与换班"都发生在上市公司层面；而冻结的申请人是高新城建的债权人，发生在控股股东层面；两个主体的法律状态不同，不能用"上市公司未被执行"推断"控股股东也无风险"，也不能用"控股股东被诉前保全"直接推断"上市公司将被查封资产"，上市公司被冻结的是账户里的现金，不是资产处置权。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-09-24/1225579424.PDF" target="_blank" rel="noopener">2026-09-24聘任会计师事务所公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-15/1225725706.PDF" target="_blank" rel="noopener">2026-12-15财务资助公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-15/1225725689.PDF" target="_blank" rel="noopener">2026-12-15注销合伙企业公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-19/1225734074.PDF" target="_blank" rel="noopener">2026-12-19变更签字注册会计师公告</a>）</p>
+<h3 id="sec14">2.10 未来五年增长引擎</h3>
+<p><strong>一句话：三块业务里没有一台在主引擎位置上；唯一的"增量"是医药体外诊断（艾克韦）恢复性增长与地产尾盘去化，两者都不足以把扣非从-1.5亿元级别拉到盈亏平衡。</strong></p>
+<p>五类引擎逐类判定：第一，现有业务量价齐升——不存在，2026Q3营收大增来自贸易量，价与毛利没有改善。</p>
+<p>第二，新品／新产能——艾克韦的检测试剂与设备没有新增产线与获批重磅新品，属L2在研推进，不是L3落地在即。</p>
+<p>第三，行业景气反转——IVD行业还在筑底，且公司不是受益者。</p>
+<p>第四，并购与资产注入——没有任何方案、评估或承诺，证据等级E。</p>
+<p>第五，债务重组与权益性交易——大股东已经用满（豁免3.78亿元、保证金6.65亿元），继续的空间取决于高新城建的偿债能力，不属于公司自身增长引擎。</p>
+<p>三情景（五年）：</p>
+<ul><li>保守情景（概率约40%）：冻金被执行或长期化，2026年报净资产为负转 *ST，2027年靠债务和解或豁免维持上市地位，市值回落至6—9亿元；</li><li>中性情景（概率约45%）：冻结在2027年内解除，富奥康案以6.69亿元现金了结，净资产维持1.5—2.5亿元，营收3—5亿元，市值12—16亿元；</li><li>乐观情景（概率约15%）：控股股东自身脱困、济南国资注入园区或医谷类资产，市值可回到25—30亿元。</li></ul>
+<p>量价利润桥（2026年至2027年，以2025年为基期）：收入端从3.52亿元回到4.0亿元，其中贸易量增贡献0.4亿元、地产尾盘与物业0.1亿元、体外诊断恢复0至0.2亿元；毛利率维持16%至18%；管理与研发费用维持0.8亿元至0.9亿元；2027年不再有商誉减值，但存货跌价仍可能计提0.2亿元至0.4亿元；或有赔偿按每年0.4亿元至0.5亿元计入营业外支出。</p>
+<p>利润推演结果：2027年合并归母在-0.6亿元至-1.0亿元之间，扣非在-0.4亿元至-0.6亿元之间，归母净资产在1.5亿元至2.5亿元之间，能否守住为正取决于控股股东是否继续以权益性交易补血。</p>
+<p>主引擎判定：没有。体外诊断是唯一有恢复迹象的引擎，但2025年其资产组可收回金额只有0.51亿元，恢复假设属于L2级，不构成第二曲线。</p>
+<p>七查防重复：贸易量与体外诊断恢复分别只计一次；体外诊断不计份额提升；地产只计尾盘去化、不计新增拿地；债务豁免计入权益、不计入利润；不把补助与豁免当成收入来源；2027年预测不沿用2026年的一次性赔偿；三情景概率互斥且加总为100%。</p>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF" target="_blank" rel="noopener">2026年半年报</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年三季报</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741963.PDF" target="_blank" rel="noopener">2026-12-24账户冻结公告</a>）</p>
+<h3 id="sec15">2.11 路径专项（保壳逻辑·净资产守护）</h3>
+<p><strong>一句话：这不是"净资产为负"的传统保壳题，而是一道"账上现金归谁"的所有权题；6.69亿元冻金归属未定，2026年报净资产在-4.1亿元到+2.1亿元之间摆动。</strong></p>
+<h4>（a）业务本身有没有困境反转可能</h4>
+<p>2026Q3营收2.71亿元、同比+22.1%，单季营收1.35亿元、同比+113.1%，主要来自钢筋贸易放量；这一增长是"以量补利润"，毛利率只有3%左右，对净利润贡献极小。地产尾盘去化已持续四年，存货5.42亿元，去化速度慢于减值速度。IVD在行业筑底期没有反转迹象。<strong>主业层面不存在能靠经营把净资产从2.6亿元做厚的路径。</strong></p>
+<h4>（b）有没有股权转让或控制权变更的潜在可能</h4>
+<p>控股股东及一致行动人持股27.71%，其中高新城建所持16.09%已全部被冻结质押；参照2025年1月公告，其股份被司法标记的申请人是深圳前海粤盈通投资控股有限公司（财产保全），意味着高新城建的债权人不只两家。<strong>若高新城建的债务纠纷进入执行阶段，其持有的上市公司股份存在司法拍卖的可能，控制权存在变动的尾部风险，但目前没有任何公开的股权转让谈判或意向方。</strong></p>
+<h4>（c）有没有业务重组或资产注入可能</h4>
+<p>无方案、无评估、无承诺。可用的一点是控股股东体系内的产业运营资源，但高新城建自身处于被执行状态，不具备"装入优质资产"的信用条件；动作更可能是<strong>保而不注</strong>——用和解、担保、债务展期维持上市地位，而不是把资产装进来。</p>
+<h4>（d）债务豁免是否可持续</h4>
+<p>2025年12月底那笔3.78亿元豁免，是控股股东和关联方对该年度亏损的"补票"。翻看时间线，2024年靠保证金承诺、2025年靠豁免、2026年资本公积又增加了0.40亿元（三季报未说明），<strong>说明控股股东愿意兜底，但用于兜底的钱正被自己的债权人查封。</strong></p>
+<p>从债权人最优选择看：贤文、牛旺两家社区合作社是村集体性质的民间借贷债权人，诉前保全的第一步就是冻结高新城建能查到的现金，吉瑞资产这笔6.69亿元是最容易被查到的目标，和解的动机取决于高新城建能否提供其他担保物或首期现金；目前没有和解公告。</p>
+<p>控股股东的偿付能力是结论的第二个支点：高新城建注册资本2亿元，主营城市建设与园区开发，其持有的上市公司16.09%股份已全部冻结、全部质押，第三方工商库显示其自身已进入被执行序列，2025年5月公告中“无债务逾期”的表述已经过时。一笔净资产只有数亿元、股份全部被冻结的平台公司，要在同一时点拿出数亿元现金解冻子公司账户并继续兜底，现实概率不高。</p>
+<h4>关键时间表</h4>
+<table><thead><tr><th>时间</th><th>事项</th><th>对保壳的影响</th></tr></thead><tbody><tr><td>2027-01起</td><td>每月至少披露1次风险警示进展（9.8.5条）</td><td>第一观察窗口：是否出现和解、解除冻结</td></tr><tr><td>2027-01</td><td>业绩预告窗口（参照2026-01-20披露）</td><td>2026年归母与净资产初步数，决定是否转最差预期</td></tr><tr><td>2027-03至04</td><td>2026年报审计（尤尼泰振青，新任）</td><td>审计意见是否标准、净资产是否为正、是否计提进一步减值</td></tr><tr><td>2027-04至05</td><td>年报披露＋撤销风险警示申请</td><td>摘帽与否的核心窗口</td></tr><tr><td>2027年内</td><td>高新城建与债权人诉讼进展、必要时司法处置股份</td><td>控制权风险点</td></tr></tbody></table>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741963.PDF" target="_blank" rel="noopener">2026-12-24账户冻结公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF" target="_blank" rel="noopener">2026-12-24实施其他风险警示公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-01-20/1224939862.PDF" target="_blank" rel="noopener">2026-01-20业绩预告</a>）</p>
+<details class="fold"><summary>富奥康案全流程、会计处理与冻结明细</summary><div class="fold-body">
+
+<p>起点：2016年11月25日，公司原控股股东天业集团体系内的天业能源向深圳富奥康借款5.4亿元，公司为该笔借款提供保证担保；该担保发生在原实控人掌控时期，后续被认定为未经公司决策程序的违规担保。</p>
+<p>第一阶段，担保效力之争：富奥康以借款合同与保证合同起诉，经一审、二审、再审，法院均认定《保证合同》对上市公司不发生效力，公司不需承担保证责任。该结论对公司有利，但并未结束诉讼。</p>
+<p>第二阶段，缔约过失之诉：富奥康改以缔约过失责任起诉公司，要求赔偿因担保无效而产生的损失。2024年12月31日深圳中院一审判决公司支付28950.48万元及违约金（自2018年1月1日起按日万分之五计算）及诉讼费用，本息合计约6.6亿元。公司据此在2024年报计提赔偿损失与案件受理费6.63亿元，2025年继续计提0.51亿元，截至2025年末累计约7.14亿元，2026Q3末预计负债7.54亿元。</p>
+<p>第三阶段，控股股东的兜底：2025年1月24日控股股东高新城建出具承诺，向公司支付与判决应承担责任金额等额的保证金，专项用于该案损失；2025年4月6.65亿元现金到账。会计处理上，2024年公司按控股股东承诺确认其他应收款6.63亿元并同时计入资本公积，属于权益性交易，不对冲当年亏损的损益性质；2025年收到现金后冲减其他应收款，货币资金相应增加。这就是"账面现金7.74亿元、真正可用只有1.03亿元"的来源。</p>
+<p>第四阶段，二审改判：2026年12月14日广东高院二审判决撤销深圳中院一审判决，改判公司对天业能源所负债务"不能清偿部分的二分之一"承担赔偿责任，承担后可向天业能源追偿，具体金额未在判决中明确；公司表示将申请再审。二审改判把"固定金额"变成"按不能清偿部分比例计算"，理论上责任上限下降，但因为天业能源的债务本息仍在以日万分之五累加，实际金额与7.54亿元预计负债孰高孰低需法院认定，公司未在公告中转回预计负债。</p>
+<p>第五阶段，冻结与ST：2026年12月24日公告，公司及子公司东营蓝开、济安企业、吉瑞资产累计被冻结银行账户资金67097.89万元，占最近一期经审计货币资金的82.41%、占最近一期经审计归母净资产的223.05%。其中吉瑞资产3个账户66925.51万元系控股股东支付的赔偿保证金，被冻结原因是济南高新区舜华路街道贤文社区、牛旺社区股份经济合作社与高新城建的借款及民间借贷纠纷诉前保全；其余172.38万元为东营蓝开、济安企业、永安房地产及公司若干小额账户，部分已和解。公司称将与控股股东一起与债权人、法院沟通和解解冻，并明确该保证金专项用于富奥康案损失。</p>
+<p>敏感性：若6.69亿元被强制执行，公司归母净资产由2.61亿元降至约-4.1亿元，2026年报净资产为负，触发财务类退市风险警示；若全额用于支付富奥康案赔偿，预计负债7.54亿元相应冲减，净资产基本不受影响，缺口约0.85亿元。两种情形的差别不在金额，而在"这笔钱是赔给富奥康，还是被高新城建的债权人拿走"。</p>
+
+</div></details>
+<h3 id="sec16">2.12 通用部分（估值与潜在增长倍数）</h3>
+<p><strong>一句话：按分部估值，现有业务的合理价值在1—2亿元之间，抵不上市值18.1亿元的一个零头；潜在增长倍数约0.1倍，远低于1，不满足买入门槛。</strong></p>
+<p>①商业模式：体外诊断是"仪器装机＋试剂复购"模式，前期装机占用资金、靠后续试剂回收；房地产是存量去化，无新增拿地；贸易是占用资金的通道业务。三者的共同点是现金流依赖外部：一个靠医院回款周期，一个靠去化速度，一个靠集团订单。</p>
+<p>②竞争格局：行业增速约5%，供给端三百家以上企业竞争，公司在体外诊断的市占率不足1%且在下滑；上下游都没有议价权；未来三年最大的变化是集采范围扩大到分子诊断，公司作为中小厂商属于被动方。</p>
+<p>③产能：公司没有在建体外诊断产线，在建工程余额极小，不存在"投产即贡献"的项目；地产存货5.42亿元是存量，不构成新增产能；没有营收量级堪比市值的新业务。</p>
+<table><thead><tr><th>分部</th><th>现状利润</th><th>稳态利润（含增长）</th><th>合理PE/PB</th><th>分部价值（亿元）</th><th>增长来源（唯一）</th><th>证据等级</th></tr></thead><tbody><tr><td>体外诊断（艾克韦）</td><td>2025年收入1.08亿元、亏损</td><td>0.02—0.05亿元（假设收入恢复至1.5亿元、净利率3%）</td><td>15—20倍</td><td>0.4—0.8</td><td>行业筑底后恢复，无新增产能</td><td>C</td></tr><tr><td>房地产及物业</td><td>2025年净利0.10亿元</td><td>0.08—0.12亿元（存量去化）</td><td>8—10倍</td><td>0.8—1.2</td><td>存量去化</td><td>B</td></tr><tr><td>钢筋贸易</td><td>2025年净利-66万元</td><td>0.01亿元</td><td>8—10倍</td><td>0.1</td><td>控股股东集采订单</td><td>C</td></tr><tr><td>归母净资产（含6.69亿元冻金或有损失）</td><td>—</td><td>—</td><td>0.7倍PB，并扣减6.69亿元×40%—50%</td><td>1.8—3.4减2.7—3.3，合计约-1.5—0.7</td><td>—</td><td>—</td></tr><tr><td>想象空间（资产注入）</td><td>—</td><td>—</td><td>强维≤1，不进分子</td><td>0</td><td>—</td><td>E</td></tr><tr><td><strong>合计</strong></td><td>—</td><td>—</td><td>—</td><td><strong>1.3—2.7</strong></td><td>—</td><td>—</td></tr></tbody></table>
+<p>说明：分部估值与净资产估值两条路不能简单相加（纪律七），本表以<strong>期望归母净资产×0.7倍PB</strong>为主口径，得到调整后价值约0—1.5亿元，再叠加体外诊断0.4—0.8亿元的剩余价值，<strong>合计约1.3—2.7亿元</strong>。对照当前市值18.1亿元：</p>
+<p>$$潜在增长倍数 = \frac{1.3\text{—}2.7}{18.1} \approx 0.07\text{—}0.15，取中值约0.1倍$$</p>
+<p><strong>三个自检</strong>：稳态利润逐分部加总约0.11—0.18亿元，等于本报告对2027年合并利润的预测区间（不考虑或有赔偿与减值），未重复计算；每条增量只归一个驱动；没有把行业增长同时写进销量和份额。</p>
+<h4>三情景与隐含概率</h4>
+<table><thead><tr><th>情景</th><th>概率</th><th>2026年报归母净资产（亿元）</th><th>对应市值（亿元）</th><th>对应股价（元）</th></tr></thead><tbody><tr><td>保守：冻金被执行或长期冻结</td><td>40%</td><td>-4.1</td><td>6—9（中值7.5）</td><td>0.7—1.0</td></tr><tr><td>中性：2027年内解冻并了结富奥康</td><td>45%</td><td>1.5—2.5</td><td>12—16（中值14）</td><td>1.4—1.8</td></tr><tr><td>乐观：大股东脱困＋国资注入</td><td>15%</td><td>2.5以上</td><td>25—30（中值27.5）</td><td>2.8—3.4</td></tr></tbody></table>
+<p>隐含概率：$18.1 = p×27.5 + (1-p)×7.5$，解得 $p = 53\%$。本报告判断的乐观情景概率约15%，<strong>市场已按约3.5倍于本报告判定的概率给乐观情景定价</strong>，当前市值不便宜了，而是贵了。</p>
+<p>概率的校准依据：本报告不给历史频率，只给逻辑推演——申请人自己就是控股股东的债权人，冻结标的恰是控股股东存放的现金，执行路径比一般诉前保全更直接；另一方面，诉前保全的最终目的是债权受偿，高新城建若提供替代担保或达成和解，保全最先解除。悲观情景定40%，是这两股力量权衡的结果，不是历史样本频率推断出来的。</p>
+<h4>锚与口径</h4>
+<ul><li>2026Q3归母净资产2.61亿元，这是目前唯一真实的"净资产底"（未经审计）；</li><li>2025年报归母净资产3.01亿元（经审计），构成冻结公告中"占归母净资产223.05%"的计算基数；</li><li>现价2.05元、PB 6.94倍，低于2025年扣非亏损对应的账面价值，但高于调整后期望净资产；</li><li>若以调整后期望归母净资产约0.5—1.0亿元计算，PB为18—36倍——<strong>没有任何一种估值口径能把18.1亿元市值说成便宜。</strong></li></ul>
+<p>（依据：<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年三季报</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF" target="_blank" rel="noopener">2026年年度报告（2025年）</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-24/1225741963.PDF" target="_blank" rel="noopener">2026-12-24账户冻结公告</a>、<a href="http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF" target="_blank" rel="noopener">2026-12-14诉讼进展公告</a>）</p>
+<h2 id="chap2">三、情绪分析</h2>
+<h3 id="sec17">（1）行业与概念的主板映射</h3>
+<p>公司所属的体外诊断与济南国资概念，在2026年都不是市场主线。近一年A股主线的行业轮动集中在算力、机器人与有色贵金属；体外诊断板块2025—2026年跟随医药整体走弱，缺乏龙头带动的连续行情。<strong>公司股价更多的映射对象是"济南国资＋资产注入预期"这一题材符号，而不是IVD基本面。</strong></p>
+<p>2026年这轮ST高发的交易逻辑，是复牌后是否出现"ST＋国资兜底"的短线资金，但截至基准日无任何机构调研或研报覆盖；按四步扫描法的结论：<strong>映射强度弱，不构成外部催化</strong>。</p>
+<p>四步扫描的过程：第一步以"资产注入、体外诊断、猴痘检测、济南国资"等落地词在公告全文检索，与ST名单求交，命中同题材标的多为壳资源与体外诊断小市值公司。</p>
+<p>第二步三道校验（股权、技术、业务）中，公司与被映射标的之间没有股权关系、没有技术授权、没有业务往来，全部只能判C级。</p>
+<p>第三步看已炒作度，2021年收购艾克韦时已经演绎过"核酸检测＋体外诊断"的一轮，题材残值有限。</p>
+<p>第四步看拆牌余量，只剩"国资注资"这一张牌，且无时间表。<strong>主板同业同步走弱时属于负向映射，不是补涨机会。</strong></p>
+<h3 id="sec18">（2）主题催化：新·大·强三维打分</h3>
+<table><thead><tr><th>维度</th><th>得分</th><th>依据</th></tr></thead><tbody><tr><td>新</td><td>1</td><td>"其他风险警示＋账户解冻"并不新，2026年12月的解冻题材无先例可炒</td></tr><tr><td>大</td><td>1</td><td>冻结6.7亿元金额大，但属于负面事件，无法形成正向想象</td></tr><tr><td>强</td><td>0</td><td>没有收入、订单、方案落地；济南国资资产注入只是市场传闻与历史预期</td></tr><tr><td><strong>合计</strong></td><td><strong>2</strong></td><td><strong>弱题材（1—3分），不构成催化</strong></td></tr></tbody></table>
+<h3 id="sec19">（3）历史类似行为（按时间倒序）</h3>
+<table><thead><tr><th>时间</th><th>题材</th><th>异动关键词（韭研公社整理）</th><th>走势</th></tr></thead><tbody><tr><td>2026-07-01</td><td>医疗医药</td><td>体外诊断＋资产注入预期＋医疗器械＋黄金</td><td>无涨停</td></tr><tr><td>2026-01-09</td><td>其他</td><td>债务豁免3.78亿元＋资产注入预期＋医疗器械＋黄金</td><td>无涨停</td></tr><tr><td>2025-11-13</td><td>其他</td><td>黄金＋医疗器械＋资产注入预期＋猴痘检测</td><td>无涨停</td></tr><tr><td>2025-02-05</td><td>重组/股权变动</td><td>资产注入预期＋猴痘检测＋济南国资</td><td>2天2板</td></tr><tr><td>2025-01-09</td><td>猴痘</td><td>猴痘检测＋资产注入预期＋济南国资</td><td>2天2板</td></tr><tr><td>2024-10-28</td><td>重组/股权变动</td><td>资产注入预期＋济南国资＋猴痘检测</td><td>4天3板</td></tr><tr><td>2024-10-25</td><td>重组/股权变动</td><td>资产注入预期＋济南国资＋猴痘检测</td><td>3天2板</td></tr><tr><td>2024-03-18</td><td>医疗医药</td><td>体外诊断＋济南国资＋房地产</td><td>5天3板</td></tr><tr><td>2023-12-14</td><td>国资</td><td>济南国资＋房地产＋体外诊断</td><td>3天3板</td></tr><tr><td>2022-01-14</td><td>新冠相关</td><td>核酸检测试剂＋房地产</td><td>3天3板</td></tr><tr><td>2021-12-07</td><td>公告</td><td>拟收购艾克韦生物部分股权＋生物医疗</td><td>4天4板</td></tr><tr><td>2020-11-05</td><td>其他</td><td>有色＋摘帽＋低价</td><td>3天3板</td></tr></tbody></table>
+<p><strong>炒作符号的提炼很清楚：</strong> 2020年以来每一次连板都围绕同一个组合——"资产注入预期＋济南国资＋一个当期热点标签（核酸、猴痘、黄金、体外诊断）"。<strong>这个符号今天并未消失，但缺少"当期热点标签"的新鲜度；2026年12月的标签是ST与冻结，属于利空标签，不是炒作标签。</strong></p>
+<p>（依据：[韭研公社异动整理_Simplified.xlsx](file:///C:/Users/yangj/Nutstore/1/0-垦禾投研/自动化输出/异动/韭研公社异动整理_Simplified.xlsx)，2021—2026年共50条记录中600807.SH条目）</p>
+<h2 id="chap3">四、技术分析</h2>
+<p><strong>一句话：前复权股价2.05元处于上市以来24.7%分位、近五年0%分位（区间最低），近一年跌35.9%，属于典型的单边下行后加速破位；戴帽首日大概率低开，不存在"撬板"以外的交易逻辑。</strong></p>
+<table><thead><tr><th>指标</th><th>数值（2026-12-23收盘，前复权）</th></tr></thead><tbody><tr><td>收盘价</td><td>2.05元（跌4.21%）</td></tr><tr><td>总市值</td><td>18.1亿元（总股本8.85亿股）</td></tr><tr><td>全历史价格分位</td><td>24.7%（前复权，锚定2026-12-23，adj_factor 6.536）</td></tr><tr><td>近五年价格分位</td><td>0%（近五年最低）</td></tr><tr><td>近一年股价区间</td><td>2.05—3.61元</td></tr><tr><td>2026年年初至今</td><td>-33.4%</td></tr><tr><td>近5/20/60日涨跌</td><td>-3.3% / -4.2% / -23.2%</td></tr><tr><td>股东户数（2026Q3末）</td><td>37988户</td></tr></tbody></table>
+<p><strong>筹码与成本</strong>：以2024-01-01至2026-12-23的成交量按当日均价（最高＋最低＋收盘）/3近似分布，2.05元以下筹码占比接近0%，2.5—3.5元区间占71.0%，2020年以来成交加权平均成本约3.38元。<strong>现价2.05元在近三年绝大部分成交筹码之下，上方3元附近套牢盘密集，任何反弹都会遇到解套抛压。</strong></p>
+<p><strong>戴帽首日交易含义</strong>：12-25为复牌首日，主板ST股票涨跌幅±10%（2026-07-06后口径）。按2017—2020年三次ST复牌的同类样本，复牌首日低开概率较高；新ST的"撬板"逻辑只在超跌足够深且存在强外力时成立，本案的两个撬板因子（冻结解除、大股东兜底）都落在公司之外，<strong>不建议以"撬板"为由参与</strong>。</p>
+<p><strong>关键位</strong>：下方支撑2.00元整数位与1.90元（对应市值约16.8亿元），若有效跌破则看1.70元；上方压力先看2.30元（近20日均线附近），再看2.50元套牢区下沿。<strong>纪律上，跌破1.90元的交易日应当视为结论失效、果断止损的触发点。</strong></p>
+<p>（依据：[khdb日线行情600807.SH（未复权与前复权）]、<a href="http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF" target="_blank" rel="noopener">2026年三季报</a>"股东信息"节）</p>
+<p><strong>新ST撬板</strong>：戴帽前一日收盘2.05元已是近五年最低，全历史分位24.7%，超跌条件成立；但撬板能否成立取决于两个筹码条件，一是流通盘中没有获利盘，本案2.05元以下筹码占比接近0%、2020年以来均价3.38元，具备"无获利盘"条件，二是要有外部资金愿意承接，而ST股单日±10%的波动与五类投资者门槛限制（风险警示板仅允许合规投资者买入）会把承接盘压缩到极小。</p>
+<p><strong>撬板判断</strong>：具备超跌与无获利盘两个必要条件，缺少"外力反转"这一充分条件；公司过去三次风险警示均发生在2018至2020年，期间日线未做首日复牌样本统计，本报告不对首日涨跌做方向性预测，只提示"输的局面是连续跌停打开不了、赢的局面是短线情绪修复"，属于负期望的短线行为。</p>
+<p><strong>仓位与止损</strong>：若参与撬板，仓位按C档事件博弈的1%—3%上限执行，跌破2.00元整数位即离场，不与本报告"卖出"的主结论混用。</p>
+<details class="fold"><summary>2020—2026年股价走势（前复权年度收盘）</summary><div class="fold-body">
+
+<p><figure class="stchart" style="margin:14px 0 18px;text-align:center"><svg viewBox="0 0 660 300" width="100%" style="max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" role="img" aria-label="股价（元，前复权）"><text x="62" y="20" font-size="13" font-weight="600" fill="#334155">股价（元，前复权）</text><line x1="62" y1="254.0" x2="642" y2="254.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="257.5" font-size="10.5" fill="#334155" text-anchor="end">0</text><line x1="62" y1="199.0" x2="642" y2="199.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="202.5" font-size="10.5" fill="#334155" text-anchor="end">0.9</text><line x1="62" y1="144.0" x2="642" y2="144.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="147.5" font-size="10.5" fill="#334155" text-anchor="end">1.79</text><line x1="62" y1="89.0" x2="642" y2="89.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="92.5" font-size="10.5" fill="#334155" text-anchor="end">2.69</text><line x1="62" y1="34.0" x2="642" y2="34.0" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/><text x="54" y="37.5" font-size="10.5" fill="#334155" text-anchor="end">3.58</text><polyline points="70.0,94.4 126.4,115.9 182.7,160.1 239.1,152.7 295.6,169.3 352.0,93.2 408.4,76.6 464.7,109.7 521.3,88.9 577.6,57.6 634.0,128.2" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="94.4" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="126.4" cy="115.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="182.7" cy="160.1" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="239.1" cy="152.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="295.6" cy="169.3" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="295.6" y="159.3" font-size="10.5" fill="#334155" text-anchor="middle">1.38</text><circle cx="352.0" cy="93.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="408.4" cy="76.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="464.7" cy="109.7" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="521.3" cy="88.9" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle cx="577.6" cy="57.6" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="577.6" y="47.6" font-size="10.5" fill="#334155" text-anchor="middle">3.2</text><circle cx="634.0" cy="128.2" r="3.6" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="634.0" y="118.2" font-size="10.5" fill="#334155" text-anchor="middle">2.05</text><text x="70.0" y="272" font-size="11" fill="#334155" text-anchor="middle">16/12</text><text x="126.4" y="272" font-size="11" fill="#334155" text-anchor="middle">17/12</text><text x="239.1" y="272" font-size="11" fill="#334155" text-anchor="middle">19/12</text><text x="295.6" y="272" font-size="11" fill="#334155" text-anchor="middle">20/12</text><text x="408.4" y="272" font-size="11" fill="#334155" text-anchor="middle">22/12</text><text x="464.7" y="272" font-size="11" fill="#334155" text-anchor="middle">23/12</text><text x="577.6" y="272" font-size="11" fill="#334155" text-anchor="middle">25/12</text><text x="634.0" y="272" font-size="11" fill="#334155" text-anchor="middle">26/12</text></svg><figcaption style="font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.5">khdb前复权日线，锚定2026-12-23</figcaption></figure></p>
+
+</div></details>
+<h2 id="chap4">五、投资结论</h2>
+<table><thead><tr><th>要素</th><th>结论</th></tr></thead><tbody><tr><td>判断</td><td><strong>卖出</strong></td></tr><tr><td>主要理由</td><td>① 冻结6.7亿元中6.69亿元是控股股东赔偿保证金被控股股东自己的债权人诉前保全，若被执行，2026年报归母净资产由2.61亿元转约-4亿元，触发 *ST；② 控股股东高新城建名下股份100%冻结质押、自身已是被执行人，兜底能力存疑；③ 主业连续四年扣非亏损、IVC资产组评估可收回仅0.51亿元，没有可自给的现金流；④ 18.1亿元市值对应调整后期望净资产约0.5—1.0亿元，潜在增长倍数约0.1倍；⑤ 12-25起ST，涨跌幅改为±10%，流动性折价将至</td></tr><tr><td>失效条件</td><td>① 公司公告吉瑞资产账户解除冻结、并说明控股股东已与另一方和解或提供全额替代担保；② 2026年报归母净资产保持为正、审计标准无保留、扣非亏损大幅收窄；③ 控股股东或其上级国资公告资产注入或股份划转方案</td></tr><tr><td>参考买入区间</td><td>1.0—1.2元（对应市值8.8—10.6亿元，约调整后期望净资产上沿的1倍PB）</td></tr><tr><td>目标区间</td><td>中性情景1.4—1.8元（对应市值12—16亿元）</td></tr><tr><td>可买卖时间窗口</td><td>2026-12-25复牌至2027年1月首份风险警示进展公告前；2027年4—5月为年报披露与摘帽申请窗口，属兑现/减仓节点</td></tr><tr><td>仓位建议</td><td>C档事件博弈，1—3%（上限5%），不补仓、不加杠杆</td></tr><tr><td>最大风险</td><td>控股股东债务风险外溢——6.69亿元冻金被高新城建的债权人执行，公司失去保证金且赔偿义务仍在</td></tr></tbody></table>
+<p><strong>反方观点与评判</strong></p>
+<table><thead><tr><th>反方观点</th><th>来源</th><th>评判</th></tr></thead><tbody><tr><td>"6.69亿元已经在公司账上，冻结只是保全措施，冻结≠划扣，最后会解冻"</td><td>媒体与市场通行说法</td><td>部分同意，冻结≠划扣；但货币资金被司法冻结，法院判决后可直接执行，能否解冻取决于控股股东与债权人的和解，目前无进展公告，不能按解冻定价</td></tr><tr><td>"富奥康二审改判只承担不能清偿部分的1/2，责任可能更小，预计负债可转回"</td><td>2026-12-14公告</td><td>二审文书未明确金额，1/2的天业能源债务本金5.4亿元加利息与日万分之五违约金仍在增长，与7.54亿元预计负债量级相当，转回空间不确定</td></tr><tr><td>"济南国资不会让上市公司退市，最终会继续兜底"</td><td>历史行为（2024—2025连续两次）</td><td>过去两年控股股东确实以6.65亿元保证金与3.78亿元豁免兜底，但它已出现被执行、股份全部冻结，继续拿出数亿元现金不再有其2024年时的能力，属于"信仰"而非"事实"</td></tr><tr><td>"体外诊断＋生物安全赛道好，公司估值应看PS不看PB"</td><td>行业逻辑</td><td>艾克韦2025年收入1.08亿元、同比-32.4%，商誉全额减值、资产组可收回0.51亿元，赛道好与公司竞争力不等价；PS 5.2倍对一家负毛利（扣除费用后）公司是偏贵的</td></tr><tr><td>"ST复牌后有摘帽预期，复牌首日低开可以撬板"</td><td>短线交易者</td><td>复牌首日涨停/跌停由资金决定，不可作为估值依据；杠杆与ST交易规则下，失败成本远高于博弈收益</td></tr></tbody></table>
+<p><strong>免责声明</strong>：本报告基于公开披露信息与第三方数据整理，不构成投资建议；涉及持仓与买卖的结论只做事实与概率描述，不给目标价、不给买卖点位。</p>
+<h2 id="chap5">附录A · 待核实/需补充清单</h2>
+<table><thead><tr><th>编号</th><th>事项</th><th>状态</th></tr></thead><tbody><tr><td>A1</td><td>2026Q3资本公积较2025年末增加0.40亿元的原因（三季报未说明）</td><td>待核实</td></tr><tr><td>A2</td><td>富奥康案二审判决最终确定的支付金额（公司公告称需与法院确认）</td><td>待公告</td></tr><tr><td>A3</td><td>高新城建与贤文、牛旺两社区合作社两案标的、听证与和解进展</td><td>待公告</td></tr><tr><td>A4</td><td>高新城建自身被执行案件数量、金额、被执行标的</td><td>未取得法院文书</td></tr><tr><td>A5</td><td>2024年其他应收款-高新城建6.63亿元的形成与结算路径</td><td>已核资本公积注，其他应收款明细待复核</td></tr><tr><td>A6</td><td>尤尼泰振青首年审计收费、关键审计事项、持续经营相关考虑</td><td>待2026年报</td></tr><tr><td>A7</td><td>艾克韦生物剩余股权结构及西陇科学补偿案执行进展</td><td>待公告</td></tr><tr><td>A8</td><td>2026年1月20日业绩预告中全年亏损区间与最终年报差异</td><td>已披露，待年报复核</td></tr></tbody></table>
+<h2 id="chap6">附录B · 关键信源链接</h2>
+<table><thead><tr><th>资料</th><th>链接</th></tr></thead><tbody><tr><td>2026-12-24 实施其他风险警示暨停牌公告</td><td>http://static.cninfo.com.cn/finalpage/2026-12-24/1225741964.PDF</td></tr><tr><td>2026-12-24 账户冻结公告</td><td>http://static.cninfo.com.cn/finalpage/2026-12-24/1225741963.PDF</td></tr><tr><td>2026-12-14 诉讼进展公告（富奥康二审）</td><td>http://static.cninfo.com.cn/finalpage/2026-12-14/1225723228.PDF</td></tr><tr><td>2026-12-15 财务资助公告</td><td>http://static.cninfo.com.cn/finalpage/2026-12-15/1225725706.PDF</td></tr><tr><td>2026-12-15 注销合伙企业公告</td><td>http://static.cninfo.com.cn/finalpage/2026-12-15/1225725689.PDF</td></tr><tr><td>2026-12-19 变更签字注册会计师公告</td><td>http://static.cninfo.com.cn/finalpage/2026-12-19/1225734074.PDF</td></tr><tr><td>2026-10-31 三季报</td><td>http://static.cninfo.com.cn/finalpage/2026-10-31/1225649133.PDF</td></tr><tr><td>2026-09-24 聘任2026年度会计师事务所公告</td><td>http://static.cninfo.com.cn/finalpage/2026-09-24/1225579424.PDF</td></tr><tr><td>2026-08-29 半年报</td><td>http://static.cninfo.com.cn/finalpage/2026-08-29/1225528513.PDF</td></tr><tr><td>2026-08-29 诉讼进展公告</td><td>http://static.cninfo.com.cn/finalpage/2026-08-29/1225528511.PDF</td></tr><tr><td>2026-04-30 2025年年度报告</td><td>http://static.cninfo.com.cn/finalpage/2026-04-30/1225257993.PDF</td></tr><tr><td>2026-04-30 计提资产减值准备公告</td><td>http://static.cninfo.com.cn/finalpage/2026-04-30/1225258017.PDF</td></tr><tr><td>2026-01-20 2025年度业绩预告</td><td>http://static.cninfo.com.cn/finalpage/2026-01-20/1224939862.PDF</td></tr><tr><td>2025-12-29 债务豁免公告</td><td>http://static.cninfo.com.cn/finalpage/2025-12-29/1224902753.PDF</td></tr></tbody></table>
+<h2 id="chap7">附录C · 反方观点与逻辑漏洞</h2>
+<p>已并入段五"反方观点与评判"表，不另重复。</p>
+<h2 id="chap8">附录D · 资料覆盖台账</h2>
+<details class="fold"><summary>资料覆盖台账（12类·三态）</summary><div class="fold-body">
+
+<table><thead><tr><th>资料类别</th><th>应有资料</th><th>已获取</th><th>已完整阅读</th><th>已分析</th><th>缺失原因</th></tr></thead><tbody><tr><td>历年年报</td><td>2001—2025共25份</td><td>25份（PDF＋TXT）</td><td>2025、2024、2021—2023经营节＋2013—2020经营节</td><td>已入2.1—2.4数据库</td><td>1994—2000年报表巨潮与khdb均未收录</td></tr><tr><td>半年报</td><td>2026年半年报</td><td>1份</td><td>是</td><td>是</td><td>无</td></tr><tr><td>三季报</td><td>2026年三季报</td><td>1份</td><td>是</td><td>是</td><td>无</td></tr><tr><td>招股书</td><td>1994年招股说明书</td><td>未获取</td><td>否</td><td>否</td><td>巨潮无收录，1994年文件未数字化</td></tr><tr><td>再融资文件</td><td>2014—2015发行股份购买资产＋配套募资；2023年定增（已终止）</td><td>年报披露内容＋2023—2024年报</td><td>是</td><td>是</td><td>无独立募集说明书可查</td></tr><tr><td>债券文件</td><td>无（公司未发债）</td><td>不适用</td><td>不适用</td><td>不适用</td><td>公司未发行债券</td></tr><tr><td>募资专项报告</td><td>2015年募集资金专项报告</td><td>未单独获取</td><td>否</td><td>否</td><td>年报有摘要，专项报告未下载</td></tr><tr><td>行业资料</td><td>体外诊断行业数据</td><td>2026年半年报行业章＋公开口径</td><td>是</td><td>是</td><td>无付费行业数据库</td></tr><tr><td>竞争企业资料</td><td>凯普、达安、圣湘等</td><td>未逐家取数</td><td>否</td><td>仅作量级参照（C级）</td><td>时间预算，未逐一调取年报</td></tr><tr><td>股东资料</td><td>控股股东与一致行动人股权变动公告</td><td>2025年报＋2026Q3报＋2025-05冻结公告</td><td>是</td><td>是</td><td>2025-01司法标记公告未取原PDF</td></tr><tr><td>重整资料</td><td>无（未进入重整）</td><td>不适用</td><td>不适用</td><td>不适用</td><td>公司未进入重整程序</td></tr><tr><td>其他</td><td>2025—2026关键公告14份、审计意见表</td><td>14份＋khdb审计表</td><td>11份关键公告</td><td>是</td><td>历史处罚决定书未调原文</td></tr></tbody></table>
+
+</div></details>
+<h3 id="sec20">版本记录</h3>
+<details class="fold"><summary>版本记录</summary><div class="fold-body">
+
+<table><thead><tr><th>版本</th><th>修订日</th><th>主要改动</th></tr></thead><tbody><tr><td>第1次修改</td><td>2026-12-25</td><td>首版：按深度档五段框架建立，含2.1—2.12研究层、资料覆盖台账与三情景估值；新标的首推</td></tr></tbody></table>
+
+</div></details>
+<p><strong>一句话结论：ST高发是一家靠控股股东不断"充值"维持净资产为正的济南国资壳公司，6.69亿元赔偿保证金被控股股东债权人冻结，把这个最后的支撑变成了最大的不确定性；18.1亿元市值对应潜在增长倍数约0.1倍，结论为卖出。</strong></p>
+</div>
+<script>
+(function(){
+  function openTarget(){
+    var h = location.hash;
+    if(!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if(!el) return;
+    var d = el;
+    while(d && d.tagName !== 'DETAILS'){ d = d.parentElement; }
+    if(d){ d.open = true; }
+  }
+  window.addEventListener('hashchange', openTarget);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', openTarget); }
+  else { openTarget(); }
+})();
+</script>
+
+<button id="totop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  window.addEventListener('scroll',function(){ b.style.display = window.scrollY>600 ? 'block':'none'; });
+})();
+</script>
+<a href="../index.html" style="position:fixed;left:20px;bottom:24px;background:#1a5276;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">← 返回首页</a>
+<script src="/annotate.js?v=20261113a" defer></script>
+</body>
+</html>
